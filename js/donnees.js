@@ -1,0 +1,175 @@
+/* Comptes, données personnelles et calculs de temps.
+   Tout l'accès au stockage passe par cet objet : c'est le seul fichier à remplacer
+   pour brancher une base de données en ligne. */
+const Donnees = (() => {
+  const CLE = 'campusdroit:';
+  const DEMO = 'demo@exemple';
+  /* Une valeur illisible est mise de côté, jamais écrasée. */
+  const lire = (k, d) => {
+    let t = null;
+    try { t = localStorage.getItem(CLE + k); return JSON.parse(t) ?? d; }
+    catch { if (t) try { localStorage.setItem(CLE + 'abime:' + k, t); } catch { /* mémoire bloquée */ } return d; }
+  };
+  const ecrire = (k, v) => {
+    try { localStorage.setItem(CLE + k, JSON.stringify(v)); return true; }
+    catch { window.dispatchEvent(new CustomEvent('stockage-plein')); return false; }
+  };
+  /* MISES À JOUR DU SITE. Règles pour ne jamais faire perdre de données :
+     - ne pas changer le préfixe CLE ni le nom des clés existantes ;
+     - pour une nouvelle donnée, ajouter une clé dans vide() : les anciens comptes la reçoivent avec sa valeur de départ ;
+     - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
+  const VERSION = 2;
+  const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [] });
+
+  /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
+  const K = [], H0 = [];
+  for (let n = 2; K.length < 64; n++) {
+    let premier = true;
+    for (let i = 2; i * i <= n; i++) if (n % i === 0) { premier = false; break; }
+    if (!premier) continue;
+    if (H0.length < 8) H0.push((Math.sqrt(n) % 1) * 4294967296 | 0);
+    K.push((Math.cbrt(n) % 1) * 4294967296 | 0);
+  }
+  function sha256(texte) {
+    const o = [...new TextEncoder().encode(texte)], bits = o.length * 8, h = H0.slice();
+    o.push(128); while (o.length % 64 !== 56) o.push(0);
+    for (let i = 7; i >= 0; i--) o.push(i > 3 ? 0 : (bits >>> (i * 8)) & 255);
+    const rot = (x, n) => (x >>> n) | (x << (32 - n)), w = new Int32Array(64);
+    for (let b = 0; b < o.length; b += 64) {
+      for (let i = 0; i < 64; i++) {
+        if (i < 16) { const j = b + i * 4; w[i] = (o[j] << 24) | (o[j + 1] << 16) | (o[j + 2] << 8) | o[j + 3]; continue; }
+        const a = w[i - 15], c = w[i - 2];
+        w[i] = w[i - 16] + (rot(a, 7) ^ rot(a, 18) ^ (a >>> 3)) + w[i - 7] + (rot(c, 17) ^ rot(c, 19) ^ (c >>> 10));
+      }
+      let [A, B, C, D, E, F, G, I] = h;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (I + (rot(E, 6) ^ rot(E, 11) ^ rot(E, 25)) + ((E & F) ^ (~E & G)) + K[i] + w[i]) | 0;
+        const t2 = ((rot(A, 2) ^ rot(A, 13) ^ rot(A, 22)) + ((A & B) ^ (A & C) ^ (B & C))) | 0;
+        I = G; G = F; F = E; E = (D + t1) | 0; D = C; C = B; B = A; A = (t1 + t2) | 0;
+      }
+      [A, B, C, D, E, F, G, I].forEach((v, i) => { h[i] = (h[i] + v) | 0; });
+    }
+    return h.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+  const empreinte = (mdp, sel) => { let h = sel + mdp; for (let i = 0; i < 3000; i++) h = sha256(h + sel); return h; };
+  const nouveauSel = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+
+  let cache = null;
+  const session = () => lire('session', null);
+  const compte = () => { const s = session(); return s === DEMO ? { prenom: 'Alex', nom: 'Martin', email: DEMO, demo: true } : s ? lire('comptes', {})[s] || null : null; };
+  const memeType = (a, b) => Array.isArray(a) === Array.isArray(b) && (a === null || (b !== null && typeof a === typeof b));
+  function convertir(o) {
+    const v = vide(), d = { ...v, ...o, version: o.version || 1 };
+    for (const k in v) if (!memeType(v[k], d[k])) d[k] = v[k];
+    for (let n = d.version + 1; n <= VERSION; n++) CONVERSIONS[n]?.(d);
+    d.version = Math.max(d.version, VERSION); return d;
+  }
+  const charger = () => convertir(lire('donnees:' + session(), {}));
+  const data = () => cache || (cache = charger());
+  /* Toujours relire avant d'écrire : deux onglets ouverts ne s'écrasent pas. */
+  function maj(fn) { if (!session()) return; cache = charger(); fn(cache); ecrire('donnees:' + session(), cache); }
+  window.addEventListener('storage', () => { cache = null; });
+
+  function inscrire({ prenom, nom, email, mdp }) {
+    email = email.trim().toLowerCase();
+    const c = lire('comptes', {});
+    if (c[email] || email === DEMO) throw Error('Un compte existe déjà avec cette adresse. Connecte-toi.');
+    const sel = nouveauSel();
+    c[email] = { prenom: prenom.trim(), nom: nom.trim(), email, sel, hash: empreinte(mdp, sel), cree: Date.now() };
+    if (!ecrire('comptes', c)) throw Error('Le navigateur refuse d’enregistrer le compte. Quitte la navigation privée et réessaie.');
+    ecrire('session', email); cache = null;
+  }
+  const verifier = (email, mdp) => { const c = lire('comptes', {})[email]; return !!c && c.hash === empreinte(mdp, c.sel); };
+  function connecter(email, mdp) {
+    email = email.trim().toLowerCase();
+    if (!verifier(email, mdp)) throw Error('Adresse ou mot de passe incorrect. Vérifie aussi que le compte a été créé sur cet appareil.');
+    ecrire('session', email); cache = null;
+  }
+  const deconnecter = () => { localStorage.removeItem(CLE + 'session'); cache = null; };
+  function modifierCompte(ch) { const c = lire('comptes', {}), s = session(); if (c[s]) { Object.assign(c[s], ch); ecrire('comptes', c); } }
+  function changerMdp(ancien, neuf) {
+    if (!verifier(session(), ancien)) throw Error('Le mot de passe actuel est incorrect.');
+    const sel = nouveauSel(); modifierCompte({ sel, hash: empreinte(neuf, sel) });
+  }
+  function supprimerCompte() {
+    const s = session(), c = lire('comptes', {}); delete c[s];
+    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:'].forEach(k => localStorage.removeItem(CLE + k + s)); deconnecter();
+  }
+  /* Vérifie une sauvegarde avant de toucher aux données. Renvoie les données nettoyées. */
+  function verifierSauvegarde(obj) {
+    const non = () => Error('Ce fichier n’est pas une sauvegarde CampusDroit.'), s = obj?.donnees, v = vide(), objet = x => x && typeof x === 'object' && !Array.isArray(x);
+    if (obj?.application !== 'CampusDroit' || !objet(s) || Object.keys(v).some(k => k in s && !memeType(v[k], s[k]))) throw non();
+    const d = convertir(JSON.parse(JSON.stringify(s))), id = x => String(x || '').replace(/[^\w-]/g, '');
+    d.agenda = d.agenda.filter(e => objet(e) && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.debut) && /^\d\d:\d\d$/.test(e.fin)).map((e, i) => ({ ...e, id: id(e.id) || 'i' + i, titre: String(e.titre || ''), type: ['cours', 'td', 'revision', 'examen'].includes(e.type) ? e.type : 'cours' }));
+    d.resultats = d.resultats.filter(r => objet(r) && Number.isFinite(r.score) && Number.isFinite(r.date));
+    d.cours = d.cours.filter(c => objet(c) && /^perso-[a-z0-9]+$/.test(c.id) && typeof c.texte === 'string' && CD.matieres.some(m => m.id === c.matiere)).map(c => ({ ...c, titre: String(c.titre || 'Sans titre') }));
+    const nombres = o => Object.fromEntries(Object.entries(o).filter(([, x]) => objet(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, n]) => Number.isFinite(n) && n >= 0))]));
+    d.temps = nombres(d.temps); d.tempsMat = nombres(d.tempsMat);
+    for (const k of ['fiches', 'reponses']) d[k] = Object.fromEntries(Object.entries(d[k]).filter(([, x]) => objet(x)));
+    d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
+    return d;
+  }
+  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
+  function importer(d) { if (!ecrire('donnees:' + session(), d)) throw Error('La mémoire du navigateur est pleine. Rien n’a été remplacé.'); cache = null; }
+  /* Demande au navigateur de ne pas effacer ces données quand il manque de place. */
+  const proteger = () => navigator.storage?.persist?.().catch(() => false);
+  const brouillon = { lire: () => lire('brouillon:' + session(), {}), ecrire: b => ecrire('brouillon:' + session(), b) };
+
+  /* ---------- Dates et temps ---------- */
+  const p2 = n => String(n).padStart(2, '0');
+  const jour = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  const plus = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+  const quart = d => d.getHours() * 4 + Math.floor(d.getMinutes() / 15);
+  function ajouterTemps(sec, matiere) {
+    const t = new Date(), j = jour(t), q = quart(t);
+    maj(d => {
+      const s = Math.min(sec, (t - d.dernierComptage) / 1000); // deux onglets ne comptent pas double
+      d.dernierComptage = +t;
+      if (s <= 0) return;
+      (d.temps[j] ||= {})[q] = Math.round((d.temps[j][q] || 0) + s);
+      if (matiere) (d.tempsMat[j] ||= {})[matiere] = Math.round((d.tempsMat[j][matiere] || 0) + s);
+    });
+  }
+  /* secondes étudiées un jour donné, entre deux quarts d'heure */
+  const total = (d, de = 0, a = 96) => { let s = 0; const t = data().temps[jour(d)] || {}; for (const q in t) if (+q >= de && +q < a) s += t[q]; return s; };
+  const periode = (decalage = 0) => Array.from({ length: 7 }, (_, i) => plus(new Date(), i - 6 - decalage * 7));
+  function serie() {
+    let n = 0, d = new Date();
+    if (total(d) < 60) d = plus(d, -1);
+    while (total(d) >= 60) { n++; d = plus(d, -1); }
+    return n;
+  }
+  const lundi = (d = new Date()) => plus(d, -((d.getDay() + 6) % 7));
+
+  function demo() {
+    ecrire('session', DEMO); cache = null;
+    const d = vide(), now = new Date(); let g = 11;
+    const r = () => (g = (g * 16807) % 2147483647) / 2147483647;
+    const mats = ['suretes', 'fiscal-1', 'dip-1', 'propriete-industrielle', 'marches-financiers'];
+    const force = [1, .75, 1.6, .55, 1.25, .5, .7];
+    for (let i = 34; i >= 0; i--) {
+      const x = plus(now, -i), j = jour(x); if (i === 5) continue;
+      const f = force[(x.getDay() + 6) % 7] * (i < 7 ? 1.15 : .85);
+      d.temps[j] = {}; d.tempsMat[j] = {};
+      const blocs = [[9 + r() * 2, 1.1 * f], [14 + r() * 2, 1.3 * f], [18.5 + r() * 2, .9 * f]];
+      blocs.forEach(([h, dur], b) => {
+        for (let q = Math.round(h * 4); q < Math.round((h + dur) * 4) && q < 96; q++) {
+          if (i === 0 && q >= quart(now)) break;
+          const s = Math.round(240 + r() * 660); d.temps[j][q] = s;
+          const m = mats[(b + x.getDay()) % 5]; d.tempsMat[j][m] = (d.tempsMat[j][m] || 0) + s;
+        }
+      });
+      if (i === 0 && !Object.keys(d.temps[j]).length) d.temps[j][Math.max(0, quart(now) - 1)] = 600;
+    }
+    const ex = [['qcm-cautionnement', 'qcm'], ['cas-cautionnement', 'cas'], ['question-protection-caution', 'question'], ['oral-suretes', 'oral'], ['commentaire-chmixte-2007', 'commentaire']];
+    [60, 45, 80, 35, 70, 75, 55, 80, 72, 85, 65, 90, 78, 80].forEach((score, i) => d.resultats.push({ ex: ex[i % 5][0], type: ex[i % 5][1], matiere: 'suretes', score, date: +plus(now, -27 + i * 2) }));
+    const l = lundi();
+    [[0, 'Droit des sûretés', '09:00', '11:00', 'cours'], [0, 'TD Droit fiscal', '14:00', '15:30', 'td'], [1, 'Marchés financiers', '10:00', '12:00', 'cours'], [2, 'Réviser les sûretés', '13:30', '16:00', 'revision'], [3, 'DIP 1', '08:00', '10:00', 'cours'], [4, 'Propriété industrielle', '09:00', '11:30', 'cours'], [4, 'Oral blanc', '16:00', '18:30', 'td'], [4, 'Réviser : cautionnement', '13:00', '17:30', 'revision'], [4, 'Déjeuner', '12:00', '13:30', 'td'], [5, 'Cas pratique', '10:00', '12:00', 'revision']]
+      .forEach(([n, titre, debut, fin, type], i) => d.agenda.push({ id: 'd' + i, titre, date: jour(plus(l, n)), debut, fin, type }));
+    d.agenda.push({ id: 'dx', titre: 'Partiel de droit des sûretés', date: jour(plus(now, 9)), debut: '09:00', fin: '12:00', type: 'examen' });
+    d.fiches['suretes-cautionnement'] = { statut: 'encours', vu: Date.now() }; d.objectif = 20;
+    ecrire('donnees:' + DEMO, d);
+  }
+  return { session, compte, data, maj, inscrire, connecter, deconnecter, modifierCompte, changerMdp, supprimerCompte, verifier, verifierSauvegarde, resume, importer, proteger, brouillon, demo, jour, plus, quart, total, periode, serie, lundi, ajouterTemps, sha256, p2 };
+})();

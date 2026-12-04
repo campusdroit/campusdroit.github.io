@@ -1,0 +1,183 @@
+/* Navigation, cadre de l'application et actions de l'utilisateur. */
+function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
+const App = (() => {
+  const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes cours'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
+  const PARENT = { jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', aide: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
+  let porte = 'connexion', dernierHash = null;
+  const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
+  const ex = () => CD.exercices.find(e => e.id === route().id), fi = () => CD.fiches.find(f => f.id === route().id);
+  const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, "'").toLowerCase();
+
+  function notifs() {
+    const D = Donnees.data(), j = Donnees.jour(new Date()), l = [], dans = Donnees.jour(Donnees.plus(new Date(), 14));
+    D.agenda.filter(e => e.type === 'examen' && e.date >= j && e.date <= dans).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => l.push([e.titre, 'Le ' + dateFr(e.date + 'T12:00', { weekday: 'long', day: 'numeric', month: 'long' }), '#/planning']));
+    const n = evtsDu(j).length; if (n) l.push([`${pluriel(n, 'événement')} aujourd’hui`, 'Voir le planning', '#/planning']);
+    const r = CD.fiches.filter(f => D.fiches[f.id]?.statut === 'revoir').length; if (r) l.push([`${pluriel(r, 'fiche')} à revoir`, 'Reprendre maintenant', '#/fiches?statut=revoir']);
+    if (Donnees.serie() && Donnees.total(new Date()) < 60) l.push(['Ta série continue ?', 'Révise au moins une minute aujourd’hui', prochainPas()]);
+    return l;
+  }
+  const cleNotifs = l => Donnees.jour(new Date()) + JSON.stringify(l);
+
+  function cadre() {
+    const c = Donnees.compte(), l = notifs(), neuf = l.length && Donnees.data().notifsVues !== cleNotifs(l);
+    return `<a class="saut" href="#vue" data-ancre="vue">Aller au contenu</a><div class="app"><aside class="cote"><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><nav class="nav" aria-label="Navigation principale">${NAV.map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}</nav>
+      <a class="promo" href="#/exercices?type=oral"><span class="m"><img src="img/logo.svg" alt="">CampusDroit</span><h2>Un sujet. <span>Un jury.</span></h2><p>Tire un sujet au sort et prépare ton oral en temps réel.</p><span class="fl">${ic('fleche')}</span><img src="img/sac.svg" alt=""></a></aside>
+      <div><header class="haut"><a class="logo tete-m" href="#/" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
+        <a class="puce" href="#/minuteur">${ic('minuteur')}<span data-mn="temps"></span></a><button class="cloche ${neuf ? 'neuf' : ''}" data-a="menu" data-v="notifs" aria-label="Notifications" aria-expanded="false">${ic('cloche')}</button>
+        <button class="profil" data-a="menu" data-v="profil" aria-label="Mon compte" aria-expanded="false"><b class="avatar">${esc((c.prenom[0] || '') + (c.nom[0] || '')).toUpperCase()}</b><span>${esc(c.prenom)} ${esc(c.nom)}<small>${c.admin ? 'Administration' : 'M1 Droit des affaires'}</small></span>${ic('bas')}</button>
+        <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden><a href="#/performances">Mes performances</a><a href="#/parametres">Paramètres</a><a href="#/sources">Sources officielles</a><a href="#/aide">Aide et avis</a>${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
+      ${Admin.bandeau(route().p)}${Modifs.annonce()}${c.demo ? '<div class="demo"><span>Mode démo : statistiques et planning fictifs.</span><button data-a="sortir">Créer mon compte</button></div>' : ''}<main id="vue" tabindex="-1" style="outline:0"></main></div></div>
+      <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
+  }
+  function rendre() {
+    Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); document.title = 'CampusDroit'; $('#racine').innerHTML = Vues.porte(porte); return; }
+    MesCours.charger(); const { p, id, q } = route(), neuf = location.hash !== dernierHash; dernierHash = location.hash;
+    $('#racine').innerHTML = cadre();
+    const connue = (p === 'accueil' || NAV.some(n => n[1] === p)) || PARENT[p], actif = PARENT[p] || p;
+    $$('[data-nav]').forEach(a => a.dataset.nav === actif && a.setAttribute('aria-current', 'page'));
+    const f = p === 'fiche' && fi(), e = p === 'exercice' && ex();
+    Minuteur.contexte(f || e ? { matiere: (f || e).matiere } : null);
+    if (f) { if (!Donnees.data().fiches[id]) Donnees.maj(d => { d.fiches[id] = { statut: 'encours' }; }); if (neuf || !Etat.flash) Etat.flash = { i: 0, r: false, ok: 0 }; }
+    if (e && e.type === 'qcm' && (neuf || !Etat.qcm)) Etat.qcm = { i: 0, rep: [] };
+    $('#vue').innerHTML = connue ? Vues[p](id, q) : Vues.perdu();
+    if (p === 'accueil') Vues.remplirAccueil();
+    if (f?.cartes?.length) $('#flash').innerHTML = Vues.flash(f);
+    if (e?.type === 'qcm') $('#qcm').innerHTML = Vues.qcm(e);
+    if (f) $$('.prose .rich, .prose .retenir, .prose .refs', $('#vue')).forEach(x => Liens.poser(x, f.matiere));
+    if (e) $$('.enonce .rich, #corrige', $('#vue')).forEach(x => Liens.poser(x, e.matiere));
+    if (p === 'jurisprudence') viser(q);
+    $$('[data-rep]').forEach(compterMots);
+    Minuteur.afficher(); if (neuf) scrollTo(0, 0);
+  }
+  function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
+  function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+  function dialogue(html) { const d = $('#dlg'); d.innerHTML = html; d.showModal(); }
+  function resultat(e, score) { Donnees.maj(d => { d.resultats.push({ ex: e.id, type: e.type, matiere: e.matiere, score: Math.round(score), date: Date.now() }); }); }
+  function erreur(form, t) { form.querySelector('.erreur')?.remove(); const p = document.createElement('p'); p.className = 'erreur'; p.setAttribute('role', 'alert'); p.textContent = t; form.prepend(p); p.scrollIntoView({ block: 'nearest' }); }
+
+  let aImporter = null;
+  const contenuDe = s => [['résultat', s.resultats], ['fiche suivie', s.fiches, 'fiches suivies'], ['copie', s.copies], ['cours importé', s.cours, 'cours importés'], ['événement', s.agenda]].filter(x => x[1]).map(([m, n, p]) => pluriel(n, m, p)).concat(s.temps >= 60 ? duree(s.temps) + ' de révision' : []).join(', ') || 'aucune donnée';
+  function confirmerImport(date) {
+    const q = date && !isNaN(new Date(date)) ? ' du ' + dateFr(date, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    dialogue(`<h2>Importer cette sauvegarde ?</h2><p>Sauvegarde${q} : ${contenuDe(Donnees.resume(aImporter))}.</p><p style="margin-top:9px">Elle remplacera ce qui est dans ton compte ici : ${contenuDe(Donnees.resume(Donnees.data()))}.</p><div class="actions" style="margin-top:20px"><button class="btn" data-a="importer-oui">Remplacer mes données</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
+  }
+  const A = {
+    demo() { Donnees.demo(); Etat.jour = 0; location.hash = '#/'; rendre(); },
+    porte(b) { porte = b.dataset.v; rendre(); },
+    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
+    plus() { dialogue(`<h2>Plus</h2><nav class="nav">${NAV.slice(4).map(([i, h, t]) => `<a href="#/${h}" data-a="fermer">${ic(i)}${t}</a>`).join('')}</nav><div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
+    fermer() { $('#dlg').close(); }, 'avis-autre'() { rendre(); },
+    jour(b) { Etat.jour = +b.dataset.n ? Etat.jour + +b.dataset.n : 0; const n = b.dataset.n; $('#jour').innerHTML = Vues.jour(); $(`#jour [data-n="${n}"]`).focus(); },
+    sem(b) { Etat.semaine = +b.dataset.n ? Etat.semaine + +b.dataset.n : 0; rendre(); },
+    statut(b) { Donnees.maj(d => { (d.fiches[b.dataset.id] ||= {}).statut = b.dataset.v; }); $$('[data-a=statut]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
+    imprimer() { print(); },
+    'flash-tourner'() { Etat.flash.r = !Etat.flash.r; $('#flash').innerHTML = Vues.flash(fi()); $('.flash').focus(); },
+    'flash-suite'(b) { const s = Etat.flash; s.ok += +b.dataset.ok; s.i++; s.r = false; $('#flash').innerHTML = Vues.flash(fi()); $('#flash button').focus(); },
+    'flash-debut'() { Etat.flash = { i: 0, r: false, ok: 0 }; $('#flash').innerHTML = Vues.flash(fi()); },
+    'qcm-debut'() { Etat.qcm = { i: 0, rep: [] }; $('#qcm').innerHTML = Vues.qcm(ex()); },
+    corrige(b) { const c = $('#corrige'); c.hidden = false; b.setAttribute('aria-expanded', 'true'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
+    note(b) {
+      Etat.notes[b.dataset.i] = +b.dataset.v; $$(`[data-a=note][data-i="${b.dataset.i}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
+      const B = ex().bareme, t = B.reduce((s, x) => s + x.points, 0), p = B.reduce((s, x, i) => s + x.points * (Etat.notes[i] || 0), 0);
+      $('#total').textContent = note(p / t * 100); const s = $('[data-a=enregistrer]'); s.dataset.score = p / t * 100; s.disabled = Object.keys(Etat.notes).length < B.length;
+    },
+    enregistrer(b) { resultat(ex(), +b.dataset.score); b.disabled = true; $$('[data-a=note]').forEach(x => { x.disabled = true; }); b.textContent = 'Note enregistrée'; toast('Note ajoutée à tes performances'); },
+    chrono(b) { const e = ex(); Minuteur.lancer(+b.dataset.min, TYPES[e.type].nom, e.matiere); },
+    tirer(b) { const e = ex(), n = e.sujets.length; let s; do s = Math.floor(Math.random() * n); while (n > 1 && s === Etat.oral[e.id]); Etat.oral[e.id] = s; rendre(); },
+    mode(b) { Minuteur.choisir(b.dataset.v); rendre(); },
+    mn() { Minuteur.basculer(); }, 'mn-reinit'() { Minuteur.reinit(); },
+    evt(b) {
+      const e = Donnees.data().agenda.find(x => x.id === b.dataset.id) || { titre: '', date: Donnees.jour(Etat.semaine ? Donnees.plus(Donnees.lundi(), Etat.semaine * 7) : new Date()), debut: '09:00', fin: '11:00', type: 'cours' };
+      dialogue(`<form class="form" data-f="evt" data-id="${e.id || ''}"><h2 style="margin:0">${e.id ? 'Modifier l’événement' : 'Ajouter un événement'}</h2><label class="champ">Titre<input name="titre" required maxlength="80" value="${esc(e.titre)}"></label><label class="champ">Type<select name="type">${[['cours', 'Cours'], ['td', 'TD ou autre'], ['revision', 'Révision'], ['examen', 'Examen']].map(([v, t]) => `<option value="${v}" ${v === e.type ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="champ">Date<input name="date" type="date" required value="${e.date}"></label><div class="duo"><label class="champ">Début<input name="debut" type="time" required value="${e.debut}"></label><label class="champ">Fin<input name="fin" type="time" required value="${e.fin}"></label></div><div class="actions"><button class="btn">Enregistrer</button><button type="button" class="btn gris" data-a="fermer">Annuler</button>${e.id ? `<button type="button" class="btn danger" data-a="evt-suppr" data-id="${e.id}">Supprimer</button>` : ''}</div></form>`);
+    },
+    'evt-suppr'(b) { Donnees.maj(d => { d.agenda = d.agenda.filter(e => e.id !== b.dataset.id); }); $('#dlg').close(); rendre(); toast('Événement supprimé'); },
+    exporter() {
+      Minuteur.solder(); const u = URL.createObjectURL(new Blob([JSON.stringify({ application: 'CampusDroit', date: new Date().toISOString(), donnees: Donnees.data() })], { type: 'application/json' }));
+      const a = document.createElement('a'); a.href = u; a.download = `campusdroit-${Donnees.jour(new Date())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+      Donnees.maj(d => { d.sauvegarde = Date.now(); }); rendre(); toast('Sauvegarde téléchargée. Garde ce fichier.');
+    },
+    'cours-suppr'(b) { dialogue(`<h2>Supprimer cette fiche ?</h2><p>Elle sera effacée de cet appareil. Ton document d’origine n’est pas touché.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="cours-suppr-oui" data-id="${esc(b.dataset.id)}">Supprimer la fiche</button><button class="btn gris" data-a="fermer">Annuler</button></div>`); },
+    'cours-suppr-oui'(b) { Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== b.dataset.id); d.fiches[b.dataset.id] = undefined; }); $('#dlg').close(); location.hash = '#/mes-cours'; rendre(); toast('Fiche supprimée'); },
+    async 'cours-ia'(b) {
+      const f = b.closest('form'), t = f.texte.value.trim(); if (t.length < 80) return toast('Ajoute d’abord le texte de ton cours.'); if (t.length > 60000) return toast('Ce texte est trop long pour l’IA. Découpe-le par chapitre.');
+      b.disabled = true; b.textContent = 'Rédaction en cours…';
+      const r = await fetch(CD.reglages.ia, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'fiche', titre: f.titre.value, texte: t }) }).then(x => x.ok ? x.json() : null).catch(() => null);
+      b.disabled = false; b.textContent = 'Clarifier avec l’IA'; if (!r?.texte) return toast('L’IA n’a pas répondu. Réessaie dans un instant.');
+      f.texte.value = r.texte; toast('Texte clarifié. Compare-le avec ton cours avant de créer la fiche.');
+    },
+    async 'texte-arret'(b) {
+      const z = b.closest('details,section'), d = z.querySelector('.integral'); if (d) { d.hidden = !d.hidden; b.textContent = d.hidden ? 'Lire l’arrêt ici' : 'Masquer l’arrêt'; return; }
+      b.disabled = true; try { const x = await Textes.charger(b.dataset.id); b.closest('.actions').insertAdjacentHTML('afterend', htmlArret(x)); b.textContent = 'Masquer l’arrêt'; } catch (e) { toast(e.message); } b.disabled = false;
+    },
+    async 'texte-article'(b) { b.disabled = true; try { const x = await Textes.charger('a-' + b.dataset.id); b.closest('[data-loi]').innerHTML = x.html; } catch (e) { b.disabled = false; toast(e.message); } },
+    'importer-oui'() { $('#dlg').close(); if (!aImporter) return; try { Donnees.importer(aImporter); aImporter = null; rendre(); toast('Sauvegarde importée'); } catch (e) { toast(e.message); } },
+    'choisir-import'() { $('[data-import]').click(); },
+    supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
+    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+  };
+  Object.assign(A, Admin.A);
+  const F = {
+    ...Admin.F,
+    inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); history.replaceState(null, '', '#/'); rendre(); },
+    connexion(v) { Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(v.mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
+    profil(v) { if (!Donnees.compte().demo) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); } Donnees.maj(d => { d.objectif = +v.objectif; }); rendre(); toast('Modifications enregistrées'); },
+    async mdp(v, f) { await Admin.changerMdp(v.ancien, v.neuf); Donnees.changerMdp(v.ancien, v.neuf); f.reset(); f.querySelector('.erreur')?.remove(); toast('Mot de passe changé'); },
+    avis: envoyerAvis,
+    cours(v, f) {
+      const texte = v.texte.trim(); if (texte.length < 80) throw Error('Le texte est trop court pour créer une fiche.');
+      const id = f.dataset.id || 'perso-' + Date.now().toString(36), l = { id, titre: v.titre.trim(), matiere: v.matiere, texte, maj: Date.now() };
+      if (texte.length + JSON.stringify(Donnees.data().cours || []).length > 3e6) throw Error('La mémoire de ton navigateur est presque pleine. Retire une ancienne fiche ou découpe ce cours.');
+      Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== id).concat(l); }); location.hash = '#/fiche/' + id; toast(f.dataset.id ? 'Fiche mise à jour' : 'Fiche créée');
+    },
+    libre(v) { Minuteur.choisir('libre', Math.round(+v.min)); rendre(); },
+    evt(v, f) { if (v.fin <= v.debut) throw Error('L’heure de fin doit être après l’heure de début.'); const id = f.dataset.id; Donnees.maj(d => { d.agenda = d.agenda.filter(e => e.id !== id); d.agenda.push({ ...v, id: id || 'e' + Date.now() }); }); $('#dlg').close(); rendre(); toast('Événement enregistré'); },
+    qcm(v, f) {
+      const s = Etat.qcm, e = ex(), q = e.questions[s.i];
+      if (s.rep[s.i]) { s.i++; if (s.i === e.questions.length) resultat(e, s.rep.filter(r => r.ok).length / s.i * 100); }
+      else { const c = $$('input:checked', f).map(x => +x.value); if (!c.length) throw Error('Choisis une réponse avant de valider.'); s.rep[s.i] = { choix: c, ok: c.length === q.bonnes.length && c.every(x => q.bonnes.includes(x)) }; }
+      const r = s.rep[s.i]; $('#qcm').innerHTML = Vues.qcm(e); (r ? $('#qcm .btn') : $('#qq') || $('#qcm .btn')).focus();
+    },
+  };
+
+  document.addEventListener('click', ev => {
+    const an = ev.target.closest('[data-ancre]'); if (an) { ev.preventDefault(); const c = document.getElementById(an.dataset.ancre); c.scrollIntoView({ behavior: 'smooth' }); if (c.id === 'vue') c.focus(); return; }
+    const b = ev.target.closest('[data-a]'); if (!ev.target.closest('.menu') && b?.dataset.a !== 'menu') fermerMenus(); if (!ev.target.closest('.rech') && $('.res')) $('.res').hidden = true;
+    if (b) A[b.dataset.a](b); else if (ev.target.closest('.menu a')) fermerMenus();
+    if (ev.target.closest('.res a')) { $('.res').hidden = true; $('#rech').value = ''; }
+  });
+  document.addEventListener('submit', ev => { const f = ev.target.closest('[data-f]'); if (!f) return; ev.preventDefault();
+    const b = $('button:not([type=button])', f); if (b?.disabled) return;
+    try { const r = F[f.dataset.f](Object.fromEntries(new FormData(f)), f); if (r?.then) { b.disabled = true; r.then(() => f.querySelector('.erreur')?.remove(), e => erreur(f, e.message)).finally(() => { b.disabled = false; }); } } catch (e) { erreur(f, e.message); }
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.dataset.periode) { Etat.per[t.dataset.periode] = +t.value; Vues.remplirAccueil(); }
+    if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); location.hash = `#/${p}?${q}`; }
+    if ('mnMat' in t.dataset) { Minuteur.solder(); Minuteur.poser({ ...Minuteur.etat(), matiere: t.value }); }
+    if ('import' in t.dataset && t.files[0]) t.files[0].text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); confirmerImport(o.date); }).catch(e => toast(e.message)).finally(() => { t.value = ''; });
+  });
+  document.addEventListener('input', ev => {
+    const t = ev.target;
+    if (t.dataset.note) Donnees.maj(d => { (d.fiches[t.dataset.note] ||= {}).note = t.value; });
+    if (t.dataset.rep) { Donnees.maj(d => { const r = d.reponses[t.dataset.rep] ||= {}; (r.champs ||= {})[t.dataset.k] = t.value; }); compterMots(t); }
+    if (t.id === 'rech') {
+      const r = $('.res'), s = sansAccent(t.value.trim()); r.hidden = !s; if (!s) return;
+      const l = [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'sources', 'Sources'], ['', 'aide', 'Aide et avis']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])]
+        .filter(x => sansAccent(x[0] + x[1] + x[3]).includes(s)).sort((a, b) => sansAccent(b[0]).includes(s) - sansAccent(a[0]).includes(s)).slice(0, 8);
+      r.innerHTML = l.map(x => `<a href="${x[2]}">${x[0]}<small>${x[1]}</small></a>`).join('') || `<p>Aucun résultat pour « ${esc(t.value)} ».</p>`;
+    }
+  });
+  document.addEventListener('keydown', ev => {
+    if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k' && $('#rech')) { ev.preventDefault(); $('#rech').focus(); }
+    if (ev.key === 'Escape') { fermerMenus(); if ($('.res')) $('.res').hidden = true; }
+    if (ev.key === 'Enter' && ev.target.id === 'rech') { const a = $('.res a'); if (a) { location.hash = a.hash; $('.res').hidden = true; ev.target.value = ''; } }
+  });
+  const b = document.createElement('div'); b.id = 'bulle'; b.hidden = true; document.body.append(b);
+  document.addEventListener('pointerover', ev => { const t = ev.target.closest('[data-bulle]'); b.hidden = !t; if (!t) return; b.textContent = t.dataset.bulle; const r = t.getBoundingClientRect(), l = b.offsetWidth / 2 + 6; b.style.left = Math.min(innerWidth - l, Math.max(l, r.left + r.width / 2)) + 'px'; b.style.top = Math.max(45, r.top) + 'px'; });
+  window.addEventListener('hashchange', () => { b.hidden = true; rendre(); });
+  let t, l = innerWidth; window.addEventListener('resize', () => { if (innerWidth === l) return; l = innerWidth; clearTimeout(t); t = setTimeout(() => { if (Donnees.compte() && route().p === 'accueil') { $('#jour').innerHTML = Vues.jour(); Vues.remplirAccueil(); } }, 120); });
+  window.addEventListener('stockage-plein', () => toast('Enregistrement impossible : la mémoire du navigateur est pleine ou bloquée.'));
+  return { rendre, dialogue, demarrer() { Modifs.appliquer(); rendre(); } };
+})();
+App.demarrer();

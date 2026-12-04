@@ -1,0 +1,9 @@
+/* RÉGLAGES DU SITE. Ce fichier est public : n’y mets ni adresse personnelle, ni mot de passe, ni clé secrète. */
+CD.reglages = {
+  // Code de réception des avis, donné par FormSubmit après activation. Il remplace l’adresse e-mail, qui n’apparaît nulle part.
+  avis: '',
+  // Facultatif : dépôt GitHub du site, « compte/dépôt ». Inutile avec une adresse en github.io : il est trouvé tout seul.
+  depot: '',
+  // Facultatif : adresse du petit serveur du dossier « serveur-ia ». Sans elle, l’assistant répond seulement avec le contenu du site.
+  ia: '',
+};
