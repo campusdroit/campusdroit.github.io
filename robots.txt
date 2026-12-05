@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://campusdroit.github.io/sitemap.xml

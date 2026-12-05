@@ -40,6 +40,7 @@ const App = (() => {
     if (f) { if (neuf || !Donnees.data().fiches[id]) Donnees.maj(d => { (d.fiches[id] ||= { statut: 'encours' }).vu = Date.now(); }); if (neuf || !Etat.flash) Etat.flash = { i: 0, r: false, ok: 0 }; }
     if (e && e.type === 'qcm' && (neuf || !Etat.qcm)) Etat.qcm = { i: 0, rep: [] };
     $('#vue').innerHTML = connue ? Vues[p](id, q) : Vues.perdu();
+    if (neuf) { const v = $('#vue'); v.classList.remove('entree'); void v.offsetWidth; v.classList.add('entree'); }
     if (p === 'accueil' || p === 'performances') Vues.remplirAccueil();
     if (f?.cartes?.length) $('#flash').innerHTML = Vues.flash(f);
     if (e?.type === 'qcm') $('#qcm').innerHTML = Vues.qcm(e);
@@ -116,6 +117,7 @@ const App = (() => {
     },
     async 'texte-article'(b) { b.disabled = true; try { const x = await Textes.charger('a-' + b.dataset.id); b.closest('[data-loi]').innerHTML = x.html; } catch (e) { b.disabled = false; toast(e.message); } },
     'importer-oui'() { $('#dlg').close(); if (!aImporter) return; try { Donnees.importer(aImporter); aImporter = null; rendre(); toast('Sauvegarde importée'); } catch (e) { toast(e.message); } },
+    installer: () => Installer.installer(),
     'choisir-import'() { $('[data-import]').click(); },
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
     'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
