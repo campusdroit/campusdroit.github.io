@@ -5,6 +5,22 @@ const Installer = (() => {
   const ios = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const safariMac = () => /Macintosh/.test(navigator.userAgent) && /Safari\//.test(navigator.userAgent) && !/Chrome|Chromium|Edg|Firefox/.test(navigator.userAgent) && !ios();
   if ('serviceWorker' in navigator && isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  /* Nouvelle version publiée pendant que l’application restait ouverte (fréquent sur iPhone, qui la garde en veille) :
+     on le signale au retour sur l’application ; la mise à jour se fait d’un toucher, sans rien perdre (les données restent sur l’appareil). */
+  let version = null, proposee = false;
+  const lireVersion = () => fetch('version.txt', { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => t?.trim() || null).catch(() => null);
+  if (isSecureContext && location.protocol === 'https:') {
+    lireVersion().then(v => version = v);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || proposee || !version) return;
+      lireVersion().then(v => {
+        if (!v || v === version || proposee) return; proposee = true;
+        const d = document.createElement('div'); d.className = 'maj-dispo'; d.setAttribute('role', 'status');
+        d.innerHTML = '<span>Une nouvelle version de CampusDroit est disponible.</span><button class="btn" type="button">Mettre à jour</button>';
+        d.querySelector('button').onclick = () => location.reload(); document.body.append(d);
+      });
+    });
+  }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; if (location.hash.startsWith('#/parametres')) App.rendre(); });
   addEventListener('appinstalled', () => { invite = null; if (location.hash.startsWith('#/parametres')) App.rendre(); });
   const NOTE_IOS = '<p class="nb g" style="text-align:left">Sur iPhone et iPad, l’application installée a sa propre mémoire, séparée de Safari. Avant d’installer, télécharge ta sauvegarde ci-dessous. Dans l’application, crée ton compte puis importe cette sauvegarde : tu retrouves tout.</p>';

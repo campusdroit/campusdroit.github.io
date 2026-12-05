@@ -1,4 +1,6 @@
 /* Navigation, cadre de l'application et actions de l'utilisateur. */
+/* Contenu d’exercice réaffiché (question suivante, carte retournée) : abréviations écrites en entier (js/abrev.js). */
+function remplirExo(sel, html) { const z = $(sel); z.innerHTML = html; Abrev.developper(z); }
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
   /* Menu : quatre grands usages, repliables. [icône, adresse, intitulé] ; l’adresse sert aussi de repère de rubrique active. */
@@ -58,8 +60,8 @@ const App = (() => {
     $('#vue').innerHTML = connue ? Vues[p](id, q) : Vues.perdu();
     if (neuf) { const v = $('#vue'); v.classList.remove('entree'); void v.offsetWidth; v.classList.add('entree'); }
     if (p === 'accueil' || p === 'performances') Vues.remplirAccueil();
-    if (f?.cartes?.length) $('#flash').innerHTML = Vues.flash(f);
-    if (e?.type === 'qcm') $('#qcm').innerHTML = Vues.qcm(e);
+    if (f?.cartes?.length) remplirExo('#flash', Vues.flash(f));
+    if (e?.type === 'qcm') remplirExo('#qcm', Vues.qcm(e));
     if (f) $$('.prose .rich, .prose .retenir, .prose .refs', $('#vue')).forEach(x => Liens.poser(x, f.matiere));
     if (e) $$('.enonce .rich, #corrige', $('#vue')).forEach(x => Liens.poser(x, e.matiere));
     if (p === 'jurisprudence') viser(q);
@@ -68,6 +70,7 @@ const App = (() => {
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
     Progres.apresRendu(p, id);
+    if (['fiche', 'exercice', 'examen'].includes(p)) Abrev.developper();
     Nav.apres(neuf);
   }
   const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
@@ -79,7 +82,6 @@ const App = (() => {
     return '#/' + (PARENT[p] ?? '');
   }
   Nav.garder('qcm', () => Etat.qcm); Nav.garder('flash', () => Etat.flash);
-  function dialogue(html) { const d = $('#dlg'); d.innerHTML = html; if (d.open) return; d.showModal(); const fini = Nav.etape(() => d.close(), () => d.open); d.addEventListener('close', fini, { once: true }); }
   function resultat(e, score) { Donnees.maj(d => { d.resultats.push({ ex: e.id, type: e.type, matiere: e.matiere, score: Math.round(score), date: Date.now() }); }); Progres.resultat(e, score); }
   function erreur(form, t) { form.querySelector('.erreur')?.remove(); const p = document.createElement('p'); p.className = 'erreur'; p.setAttribute('role', 'alert'); p.textContent = t; form.prepend(p); p.scrollIntoView({ block: 'nearest' }); }
 
@@ -106,11 +108,11 @@ const App = (() => {
     sem(b) { Etat.semaine = +b.dataset.n ? Etat.semaine + +b.dataset.n : 0; rendre(); },
     statut(b) { Donnees.maj(d => { (d.fiches[b.dataset.id] ||= {}).statut = b.dataset.v; }); Progres.marquer(b.dataset.id, b.dataset.v); $$('[data-a=statut]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
     imprimer() { print(); },
-    'flash-tourner'() { Etat.flash.r = !Etat.flash.r; $('#flash').innerHTML = Vues.flash(fi()); $('.flash').focus(); },
-    'flash-suite'(b) { const s = Etat.flash; s.ok += +b.dataset.ok; s.i++; s.r = false; $('#flash').innerHTML = Vues.flash(fi()); $('#flash button').focus(); },
-    'flash-debut'() { Etat.flash = { i: 0, r: false, ok: 0 }; $('#flash').innerHTML = Vues.flash(fi()); },
-    'qcm-erreurs'() { const e = ex(), k = Donnees.data().erreurs?.[e.id] || [], q = e.questions.filter(x => k.includes(cleQ(x))); Etat.qcm = { i: 0, rep: [], ...(q.length && { q }) }; $('#qcm').innerHTML = Vues.qcm(e); },
-    'qcm-debut'() { Etat.qcm = { i: 0, rep: [] }; $('#qcm').innerHTML = Vues.qcm(ex()); },
+    'flash-tourner'() { Etat.flash.r = !Etat.flash.r; remplirExo('#flash', Vues.flash(fi())); $('.flash').focus(); },
+    'flash-suite'(b) { const s = Etat.flash; s.ok += +b.dataset.ok; s.i++; s.r = false; remplirExo('#flash', Vues.flash(fi())); $('#flash button').focus(); },
+    'flash-debut'() { Etat.flash = { i: 0, r: false, ok: 0 }; remplirExo('#flash', Vues.flash(fi())); },
+    'qcm-erreurs'() { const e = ex(), k = Donnees.data().erreurs?.[e.id] || [], q = e.questions.filter(x => k.includes(cleQ(x))); Etat.qcm = { i: 0, rep: [], ...(q.length && { q }) }; remplirExo('#qcm', Vues.qcm(e)); },
+    'qcm-debut'() { Etat.qcm = { i: 0, rep: [] }; remplirExo('#qcm', Vues.qcm(ex())); },
     corrige(b) { const c = $('#corrige'); if (c.hidden) Nav.etape(() => { const x = $('#corrige'); if (x) x.hidden = true; $('[data-a=corrige]')?.setAttribute('aria-expanded', 'false'); }, () => !$('#corrige')?.hidden); c.hidden = false; b.setAttribute('aria-expanded', 'true'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
     note(b) {
       Etat.notes[b.dataset.i] = +b.dataset.v; $$(`[data-a=note][data-i="${b.dataset.i}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -172,7 +174,7 @@ const App = (() => {
       const s = Etat.qcm, e = ex(), Q = s.q || e.questions, q = Q[s.i];
       if (s.rep[s.i]) { s.i++; if (s.i === Q.length && !s.q) resultat(e, s.rep.filter(r => r.ok).length / s.i * 100); }
       else { const c = $$('input:checked', f).map(x => +x.value); if (!c.length) throw Error('Choisis une réponse avant de valider.'); s.rep[s.i] = { choix: c, ok: c.length === q.bonnes.length && c.every(x => q.bonnes.includes(x)) }; const ok = s.rep[s.i].ok, kq = cleQ(q); Donnees.maj(d => { const l = ((d.erreurs ||= {})[e.id] || []).filter(x => x !== kq); if (!ok) l.push(kq); if (l.length) d.erreurs[e.id] = l; else delete d.erreurs[e.id]; }); Progres.reponseQcm(e, q, c, ok); }
-      const r = s.rep[s.i]; $('#qcm').innerHTML = Vues.qcm(e); (r ? $('#qcm .btn') : $('#qq') || $('#qcm .btn')).focus();
+      const r = s.rep[s.i]; remplirExo('#qcm', Vues.qcm(e)); (r ? $('#qcm .btn') : $('#qq') || $('#qcm .btn')).focus();
     },
   };
 

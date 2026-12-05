@@ -20,9 +20,12 @@ const Guide = (() => {
     return '';
   };
   const ancre = s => 'g-' + plat(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const pdf = (cl = 'btn') => `<button class="${cl}" data-a="guide-pdf">${ic('imprimer')} Télécharger le guide en PDF</button>${Fichier.partageable() && !Fichier.ios ? `<button class="btn gris" data-a="guide-partager">Partager le guide</button>` : ''}`;
-  const fichier = mode => { Fichier.charger(PDF).then(b => Fichier[mode](b, PDF, 'Guide d’utilisation de CampusDroit')).catch(e => toast(e.message)); };
-  const A = { 'guide-pdf'() { fichier('enregistrer'); }, 'guide-partager'() { fichier('partager'); } };
+  const pdf = (cl = 'btn') => `<button class="${cl}" data-a="guide-pdf">${ic('imprimer')} Télécharger le guide en PDF</button>${Fichier.partageable() && !Fichier.fenetre() ? `<button class="btn gris" data-a="guide-partager">Partager le guide</button>` : ''}`;
+  const T = 'Guide d’utilisation de CampusDroit';
+  const A = {
+    'guide-pdf'() { if (Fichier.fenetre()) Fichier.enregistrer(Fichier.charger(PDF), PDF, T, PDF); else Fichier.charger(PDF).then(b => Fichier.enregistrer(b, PDF, T)).catch(e => toast(e.message)); },
+    'guide-partager'() { Fichier.charger(PDF).then(b => Fichier.partager(b, PDF, T)).catch(e => toast(e.message)); },
+  };
 
   /* Recherche : titres, résumés, textes et FAQ, sans tenir compte des accents ni des majuscules */
   const sans = s => plat(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
