@@ -2,7 +2,7 @@
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
   const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['methode', 'methodes', 'Méthodologie'], ['espace', 'espace', 'Espace de travail'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
-  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
+  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
   let porte = 'connexion', dernierHash = null;
   const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
   const ex = () => CD.exercices.find(e => e.id === route().id), fi = () => CD.fiches.find(f => f.id === route().id);
@@ -47,6 +47,7 @@ const App = (() => {
     if (f) $$('.prose .rich, .prose .retenir, .prose .refs', $('#vue')).forEach(x => Liens.poser(x, f.matiere));
     if (e) $$('.enonce .rich, #corrige', $('#vue')).forEach(x => Liens.poser(x, e.matiere));
     if (p === 'jurisprudence') viser(q);
+    if (p === 'guide') Guide.ouvrirFaq();
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
   }
