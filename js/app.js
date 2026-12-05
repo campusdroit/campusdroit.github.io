@@ -128,7 +128,7 @@ const App = (() => {
   const F = {
     ...Admin.F, ...Parcours.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
-    connexion(v) { Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(v.mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
+    connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!Donnees.compte().demo) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); } Donnees.maj(d => { d.objectif = +v.objectif; }); rendre(); toast('Modifications enregistrées'); },
     async mdp(v, f) { await Admin.changerMdp(v.ancien, v.neuf); Donnees.changerMdp(v.ancien, v.neuf); f.reset(); f.querySelector('.erreur')?.remove(); toast('Mot de passe changé'); },
     avis: envoyerAvis,
@@ -193,7 +193,7 @@ App.demarrer();
 
 /* Bouton pour voir ou masquer le mot de passe tapé, sur tous les champs de mot de passe. */
 (() => {
-  const oeil = i => { if (i.dataset.oeil) return; i.dataset.oeil = 1; const w = document.createElement('span'); w.className = 'mdp'; i.replaceWith(w); w.append(i); w.insertAdjacentHTML('beforeend', '<button type="button" class="mdp-voir" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>'); };
+  const oeil = i => { if (i.dataset.oeil) return; i.dataset.oeil = 1; Object.assign(i, { autocapitalize: 'none', spellcheck: false }); i.setAttribute('autocorrect', 'off'); /* « Afficher » passe le champ en texte : le clavier ne doit alors rien corriger */ const w = document.createElement('span'); w.className = 'mdp'; i.replaceWith(w); w.append(i); w.insertAdjacentHTML('beforeend', '<button type="button" class="mdp-voir" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>'); };
   const poser = () => document.querySelectorAll('input[type=password]:not([data-oeil])').forEach(oeil);
   new MutationObserver(poser).observe(document.body, { childList: true, subtree: true }); poser();
   document.addEventListener('click', e => { const b = e.target.closest('.mdp-voir'); if (!b) return; const i = b.previousElementSibling, v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Masquer' : 'Afficher'; b.setAttribute('aria-label', (v ? 'Masquer' : 'Afficher') + ' le mot de passe'); b.setAttribute('aria-pressed', v); i.focus(); });

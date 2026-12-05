@@ -75,22 +75,34 @@ const Donnees = (() => {
     email = email.trim().toLowerCase();
     const c = lire('comptes', {});
     if (c[email] || email === DEMO) throw Error('Un compte existe déjà avec cette adresse. Connecte-toi.');
+    if (mdp !== mdp.trim()) throw Error('Ton mot de passe commence ou finit par une espace : retire-la, elle serait difficile à retaper.');
     const sel = nouveauSel();
-    c[email] = { prenom: prenom.trim(), nom: nom.trim(), email, sel, hash: empreinte(mdp, sel), cree: Date.now() };
+    c[email] = { prenom: prenom.trim(), nom: nom.trim(), email, sel, hash: empreinte(norme(mdp), sel), cree: Date.now() };
     if (!ecrire('comptes', c)) throw Error('Le navigateur refuse d’enregistrer le compte. Quitte la navigation privée et réessaie.');
     ecrire('session', email); cache = null;
   }
-  const verifier = (email, mdp) => { const c = lire('comptes', {})[email]; return !!c && c.hash === empreinte(mdp, c.sel); };
+  /* Le mot de passe est comparé tel qu’il a été tapé, puis sous les formes qu’un clavier de téléphone peut produire à l’insu de l’étudiant :
+     codage différent des accents, espace ajoutée au bout, majuscule automatique sur la première lettre, verrouillage des majuscules.
+     Renvoie la forme reconnue, ou null. */
+  const norme = m => String(m).normalize('NFC');
+  const variantes = m => { const t = m.trim(), inv = x => [...x].map(ch => ch === ch.toLowerCase() ? ch.toUpperCase() : ch.toLowerCase()).join(''), prem = x => x && (x[0] === x[0].toLowerCase() ? x[0].toUpperCase() : x[0].toLowerCase()) + x.slice(1);
+    return [...new Set([m, norme(m), m.normalize('NFD'), t, norme(t), prem(norme(t)), inv(norme(t))])]; };
+  const reconnu = (c, mdp) => c && typeof c.hash === 'string' && typeof c.sel === 'string' ? variantes(String(mdp)).find(v => c.hash === empreinte(v, c.sel)) ?? null : null;
+  const verifier = (email, mdp) => reconnu(lire('comptes', {})[email], mdp) !== null;
   function connecter(email, mdp) {
     email = email.trim().toLowerCase();
-    if (!verifier(email, mdp)) throw Error('Adresse ou mot de passe incorrect. Vérifie aussi que le compte a été créé sur cet appareil.');
-    ecrire('session', email); cache = null;
+    const compte = lire('comptes', {})[email];
+    if (!compte) throw Error('Aucun compte avec cette adresse dans ce navigateur. Vérifie l’adresse. Un compte n’existe que dans le navigateur où il a été créé : sur iPhone et iPad, Safari et l’application installée sur l’écran d’accueil ont chacun leurs comptes, et la navigation privée ou l’effacement des données du site les supprime.');
+    const m = reconnu(compte, mdp);
+    if (m === null) throw Error('Mot de passe incorrect. Vérifie les majuscules et les accents, ou touche « Afficher » pour relire ce que tu as tapé.');
+    ecrire('session', email); cache = null; return m;
   }
   const deconnecter = () => { localStorage.removeItem(CLE + 'session'); cache = null; };
   function modifierCompte(ch) { const c = lire('comptes', {}), s = session(); if (c[s]) { Object.assign(c[s], ch); ecrire('comptes', c); } }
   function changerMdp(ancien, neuf) {
     if (!verifier(session(), ancien)) throw Error('Le mot de passe actuel est incorrect.');
-    const sel = nouveauSel(); modifierCompte({ sel, hash: empreinte(neuf, sel) });
+    if (neuf !== neuf.trim()) throw Error('Le nouveau mot de passe commence ou finit par une espace : retire-la.');
+    const sel = nouveauSel(); modifierCompte({ sel, hash: empreinte(norme(neuf), sel) });
   }
   function supprimerCompte() {
     const s = session(), c = lire('comptes', {}); delete c[s];
