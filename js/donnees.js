@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [] });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [] });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -107,6 +107,7 @@ const Donnees = (() => {
     const nombres = o => Object.fromEntries(Object.entries(o).filter(([, x]) => objet(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, n]) => Number.isFinite(n) && n >= 0))]));
     d.temps = nombres(d.temps); d.tempsMat = nombres(d.tempsMat);
     for (const k of ['fiches', 'reponses']) d[k] = Object.fromEntries(Object.entries(d[k]).filter(([, x]) => objet(x)));
+    d.erreurs = Object.fromEntries(Object.entries(d.erreurs).filter(([, x]) => Array.isArray(x)));
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }

@@ -24,7 +24,10 @@ const boutonsArret = ref => { const t = texteArret(ref); return liensArret(ref).
 /* Textes longs : un fichier par décision, chargé seulement quand on l’ouvre. */
 const Textes = { c: {}, a: {}, charger(id) { return this.c[id] ||= new Promise((ok, non) => { this.a[id] = ok; const s = document.createElement('script'); s.src = `textes/${id}.js`; s.onerror = () => { delete this.c[id]; s.remove(); non(Error('Le texte n’a pas pu être chargé. Vérifie ta connexion, puis réessaie.')); }; document.head.append(s); }); } };
 CD.decision = (id, x) => Textes.a[id]?.(x);
-const htmlArret = x => `<div class="integral rich"><h3>${esc(x.t)}</h3>${x.s?.length ? `<div class="sommaire"><h4>Sommaire officiel</h4>${x.s.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : ''}${x.l.map(l => `<p>${esc(l)}</p>`).join('')}<p class="nb"><a href="${x.u}" target="_blank" rel="noopener">Texte officiel</a></p></div>`;
+/* Les intitulés d’une décision deviennent des sous-titres. Le texte n’est pas modifié. */
+const intitule = (l, i) => l[i].length < 115 && l[i + 1] && !/[.;,»]$/.test(l[i]) && (/^\d+\s/.test(l[i + 1]) && /^[A-ZÀ-ÝŒ(«IVX]/.test(l[i]) && !/^\d/.test(l[i]) || /^(Faits et procédure|Examen d|[ÉE]noncé d|Réponse de la Cour|Portée et cons|Mise en œuvre|Moyens? |Recevabilité|Sur l[ea']s? (?:premier|second|deuxième|troisième|quatrième|moyen)|PAR CES MOTIFS|MOTIFS)/.test(l[i]));
+const lignesArret = x => x.l.map((l, i) => intitule(x.l, i) ? `<h4>${esc(l)}</h4>` : `<p>${esc(l)}</p>`).join('');
+const htmlArret = x => `<div class="integral rich"><h3>${esc(x.t)}</h3>${x.s?.length ? `<div class="sommaire"><h4>Sommaire officiel</h4>${x.s.map(l => `<p>${esc(l)}</p>`).join('')}</div>` : ''}${lignesArret(x)}<p class="nb"><a href="${x.u}" target="_blank" rel="noopener">Texte officiel</a></p></div>`;
 /* Les décisions détaillées, puis celles qui figurent seulement dans une fiche de cours. */
 const toutesDecisions = () => {
   const n = CD.arrets.length + '-' + CD.fiches.length; if (toutesDecisions.n === n) return toutesDecisions.l;

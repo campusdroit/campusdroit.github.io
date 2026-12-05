@@ -143,13 +143,23 @@ const MesCours = {
 Vues['mes-cours'] = (id) => {
   const c = MesCours.liste().find(x => x.id === id) || { titre: '', matiere: '', texte: '' }, l = MesCours.liste();
   return titre('Mes cours', 'Transforme ton cours en fiche : plan, points à retenir, articles, arrêts, pièges et cartes mémo.') + `<div class="atelier mc"><section class="carte"><h2>${c.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2><form class="form" data-f="cours" data-id="${c.id || ''}">
-    <label class="depot">${ic('livre')}<strong>Choisir un document</strong><span>Word (.docx), PDF, .txt ou .md</span><input type="file" data-cours accept=".docx,.pdf,.txt,.md"></label>
+    <label class="depot">${ic('livre')}<strong>Choisir un document</strong><span>Word (.docx), PDF, .txt ou .md, ou l’enregistrement audio d’un cours</span><input type="file" data-cours accept=".docx,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav"></label><p class="note" role="status" data-cours-etat hidden></p>
     <div class="duo"><label class="champ">Titre de la fiche<input name="titre" required maxlength="120" value="${esc(c.titre)}"></label><label class="champ">Matière<select name="matiere" required>${optsMatieres(c.matiere, 'Choisir')}</select></label></div>
     <label class="champ">Texte du cours<textarea name="texte" rows="16" required minlength="80" placeholder="Colle ton cours ici, ou choisis un document.">${esc(c.texte)}</textarea><small>Mets # devant un titre de partie, ## devant un sous-titre, - devant une puce.</small></label>
     <div class="actions"><button class="btn">${c.id ? 'Enregistrer' : 'Créer la fiche'}</button>${CD.reglages.ia ? '<button type="button" class="btn gris" data-a="cours-ia" title="Ton texte est envoyé à une IA (Anthropic). N’y mets pas de données personnelles.">Clarifier avec l’IA</button>' : ''}${c.id ? `<button type="button" class="btn danger" data-a="cours-suppr" data-id="${c.id}">Supprimer</button>` : ''}</div></form></section>
     <section class="carte form" style="align-content:start"><h2>Mes fiches</h2>${l.length ? l.map(x => `<div class="lc"><a href="#/fiche/${x.id}"><strong>${esc(x.titre)}</strong><span>${matiere(x.matiere).titre}</span></a><a class="btn gris" href="#/mes-cours/${x.id}">Modifier</a></div>`).join('') : '<p>Aucune fiche pour le moment. Elles apparaîtront ici et dans leur matière.</p>'}<p class="note">Ton document reste sur ton appareil. Vérifie les titres avant de créer la fiche : ils forment le sommaire.</p></section></div>`;
 };
+/* Enregistrement d’un cours : transcrit sur l’appareil, puis relu par l’étudiant avant de créer la fiche. */
+async function audioCours(f, n) {
+  const z = $('[data-cours-etat]', f), dit = t => { z.hidden = !t; z.textContent = t; }, b = $('button.btn', f), u = URL.createObjectURL(n);
+  const s = await new Promise(ok => { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => ok(a.duration); a.onerror = () => ok(0); setTimeout(() => ok(0), 8000); a.src = u; }); URL.revokeObjectURL(u);
+  if (s > 3600 && s < Infinity) return dit('Cet enregistrement dure plus d’une heure. Découpe-le en morceaux d’une heure au plus.');
+  b.disabled = true; try {
+    const t = await Transcription.lire(n, m => dit(m + '. Garde cette page ouverte.')), ph = t.split(/(?<=[.!?])\s+/), l = []; for (let i = 0; i < ph.length; i += 4) l.push(ph.slice(i, i + 4).join(' '));
+    f.texte.value = (f.texte.value.trim() ? f.texte.value.trim() + '\n' : '') + l.join('\n'); if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); dit('Transcription terminée. Relis-la : les noms, les articles et les mots techniques peuvent être mal reconnus. Ajoute # devant les titres.');
+  } catch (x) { dit(x.message); } b.disabled = false;
+}
 document.addEventListener('change', async e => {
-  const t = e.target; if (!('cours' in t.dataset) || !t.files[0]) return; const f = t.closest('form'), n = t.files[0];
+  const t = e.target; if (!('cours' in t.dataset) || !t.files[0]) return; const f = t.closest('form'), n = t.files[0]; if (n.type.startsWith('audio/') || /\.(m4a|mp3|wav|aac|ogg|opus|webm)$/i.test(n.name)) { t.value = ''; return audioCours(f, n); }
   try { toast('Lecture du document…'); f.texte.value = await Lecture.fichier(n); if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); toast('Texte importé. Vérifie les titres, puis crée la fiche.'); } catch (x) { toast(x.message.length < 160 ? x.message : 'Document illisible. Copie son texte, puis colle-le.'); } t.value = '';
 });
