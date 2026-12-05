@@ -272,7 +272,7 @@ const Espace = (() => {
   }
   addEventListener('hashchange', sync);
   addEventListener('storage', e => { if (e.key === null || e.key?.endsWith('session')) setTimeout(sync, 0); });
-  let rt = 0, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== lw) { lw = innerWidth; cacherBulle(); rendre(); } else positionner(); }, 120); });
+  let rt = 0, lw = innerWidth; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (innerWidth !== lw) { lw = innerWidth; cacherBulle(); rendre(); } else if (E) positionner(); }, 120); });
   document.addEventListener('click', e => { // « Ouvrir dans l’espace de travail » depuis n’importe quelle page
     const b = e.target.closest('[data-es=ajouter]'); if (!b || el?.contains(b)) return;
     const h = location.hash || '#/'; location.hash = '#/espace'; setTimeout(() => ouvrir(h), 0);

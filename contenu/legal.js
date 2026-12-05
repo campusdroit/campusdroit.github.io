@@ -44,14 +44,14 @@ CD.legal = {
           '**Liens vers d’autres sites** (Légifrance, EUR-Lex, Cour de cassation, Dalloz…). Rien n’est envoyé tant que tu ne cliques pas. Une fois sur ces sites, leurs propres règles s’appliquent.',
         ]],
         ['si', 'soutien', [['liste', [
-          '**Contribution volontaire — Stripe** (Stripe Payments Europe, Ltd., Irlande). Uniquement si tu choisis de contribuer : tu quittes CampusDroit pour la page de paiement de Stripe, où tu indiques tes coordonnées de paiement et ton adresse e-mail. **CampusDroit ne reçoit ni ne conserve ton numéro de carte.** L’éditrice voit dans son compte Stripe le montant, la date et les informations limitées que Stripe lui communique sur le paiement (par exemple l’adresse e-mail, le nom indiqué, le type de carte et ses quatre derniers chiffres). Stripe conserve les données de paiement selon ses obligations légales et applique sa propre politique de confidentialité.',
+          '**Contribution volontaire — Wero** (service de paiement de la European Payments Initiative). Uniquement si tu choisis de contribuer : le bouton ou le QR code t’envoie vers Wero, et le paiement se fait dans ton application bancaire. **CampusDroit ne demande, ne reçoit et n’enregistre aucune donnée** pour cela. Comme pour tout virement, l’éditrice reçoit la somme sur son compte Revolut avec les informations transmises par Wero et ta banque (en général ton nom et ton éventuel message). Wero et ta banque appliquent leurs propres politiques de confidentialité.',
         ]]]],
         ['p', 'Ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Leurs propres politiques de confidentialité s’appliquent.'],
         ['p', 'Les messages reçus par e-mail sont conservés par l’éditrice pendant {{conservation}}, puis supprimés.'],
 
         ['h', 'Cookies et traceurs'],
         ['p', 'CampusDroit **ne dépose aucun cookie** et n’utilise **aucun traceur** : pas de mesure d’audience, pas de publicité, pas de bouton de réseau social, pas de pixel de suivi. La police d’écriture est hébergée sur le site lui-même.'],
-        ['si', 'soutien', [['p', 'Si tu choisis de contribuer, la page de paiement de Stripe, sur le site de Stripe, utilise ses propres cookies, nécessaires à la sécurité du paiement.']]],
+        ['si', 'soutien', [['p', 'Si tu choisis de contribuer, les pages de Wero, hors de CampusDroit, appliquent leurs propres règles en matière de cookies.']]],
         ['p', 'Le stockage local décrit plus haut sert uniquement à faire fonctionner le service que tu utilises (ton compte et tes révisions). Il n’a pas besoin de ton consentement : c’est pourquoi le site n’affiche pas de bandeau « cookies ».'],
 
         ['h', 'Pourquoi ces données sont utilisées'],
@@ -60,7 +60,7 @@ CD.legal = {
           'Message du formulaire : répondre à ta question et améliorer le site, parce que tu as choisi de l’envoyer.',
           'Données techniques chez l’hébergeur : afficher le site et assurer sa sécurité.',
         ]],
-        ['si', 'soutien', [['p', 'Données de paiement (chez Stripe) : traiter ta contribution volontaire, à ta demande, et respecter les obligations comptables.']]],
+        ['si', 'soutien', [['p', 'Informations reçues avec une contribution (par Wero) : recevoir ta contribution volontaire, à ta demande. Elles ne servent à rien d’autre et ne sont pas réunies dans un fichier de contributeurs.']]],
         ['p', 'Tes données ne sont **ni vendues, ni louées, ni utilisées à des fins publicitaires ou de suivi marketing**.'],
 
         ['h', 'Combien de temps ?'],
@@ -116,8 +116,8 @@ CD.legal = {
         ['p', 'Le formulaire « Aide et avis » sert à poser une question ou à signaler un problème. N’y écris pas d’informations sensibles (santé, mots de passe…). Les messages abusifs ne reçoivent pas de réponse.'],
         ['si', 'soutien', [
           ['h', 'Contributions volontaires'],
-          ['p', 'Tu peux, si tu le souhaites, soutenir CampusDroit par une contribution d’un montant libre. Elle est **entièrement facultative** et **ne donne aucun avantage** : aucune fonctionnalité n’est réservée aux contributeurs. Le paiement est traité par Stripe, sur sa propre page ; CampusDroit ne reçoit pas tes coordonnées bancaires.'],
-          ['p', 'Ces contributions ne sont **pas des dons ouvrant droit à une réduction d’impôt** et ne donnent pas lieu à un reçu fiscal. Stripe t’envoie un reçu de paiement par e-mail. En cas d’erreur de montant, écris depuis [Aide et avis](#/aide) : l’éditrice examinera ta demande de remboursement.'],
+          ['p', 'Tu peux, si tu le souhaites, soutenir CampusDroit par une contribution d’un montant libre, choisi dans Wero. Elle est **entièrement facultative** et **ne donne aucun avantage** : aucune fonctionnalité n’est réservée aux contributeurs. Le paiement se fait directement avec Wero, depuis ton application bancaire ; CampusDroit ne demande aucune donnée bancaire ou personnelle.'],
+          ['p', 'Ces contributions ne sont **pas des dons ouvrant droit à une réduction d’impôt** et ne donnent pas lieu à un reçu fiscal. En cas d’erreur de montant, écris depuis [Aide et avis](#/aide) : l’éditrice examinera ta demande de remboursement.'],
         ]],
         ['h', 'Disponibilité'],
         ['p', 'Le site est fourni gratuitement, sans garantie de disponibilité permanente. Il peut évoluer, être interrompu ou modifié. Pour ne rien perdre, fais régulièrement une sauvegarde de tes données.'],

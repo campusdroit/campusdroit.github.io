@@ -13,7 +13,7 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.1',
+  version: '1.2',
   maj: '5 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
@@ -455,9 +455,10 @@ CD.guide = {
           '**Mes données** : télécharger ou importer une sauvegarde.',
           '**Mot de passe** : le changer (tu dois connaître l’actuel).',
           '**Aide et avis** et **Sources officielles**.',
+          '**Soutenir CampusDroit** : une contribution libre et facultative, par Wero. Elle ne donne aucun avantage : tout le site reste gratuit pour tous.',
           '**Session** : se déconnecter, ou **supprimer ton compte**.',
         ]],
-        ['p', 'En bas de chaque page : **Confidentialité**, **Mentions légales**, **Conditions d’utilisation** et **Contact**. Voir [[confidentialite|Confidentialité et données personnelles]].'],
+        ['p', 'En bas de chaque page : **Confidentialité**, **Mentions légales**, **Conditions d’utilisation**, **Contact** et **Soutenir le projet**. Voir [[confidentialite|Confidentialité et données personnelles]].'],
         ['img', 'guide', 'Le guide d’utilisation, ouvert depuis Paramètres : recherche, rubriques et PDF.'],
         ['attention', 'Supprimer ton compte efface toutes ses données de cet appareil. Fais d’abord une sauvegarde si tu veux pouvoir les retrouver.'],
       ],
@@ -613,6 +614,7 @@ CD.guide = {
     ['Comment changer de parcours ?', 'Mon compte → Mon parcours, puis Confirmer mon parcours. Rien n’est effacé.', 'matieres'],
     ['L’espace de travail recharge une fenêtre.', 'C’est normal au-delà de six fenêtres ouvertes : les plus anciennes se rechargent quand tu y reviens. Ferme celles dont tu n’as plus besoin.', 'espace'],
     ['L’administratrice peut-elle voir mes fiches ou mes résultats ?', 'Non. Il n’y a pas de base de données centrale : tout reste dans ton navigateur. Seuls les messages que tu envoies depuis Aide et avis lui parviennent.', 'confidentialite'],
+    ['Dois-je payer pour utiliser CampusDroit ?', 'Non. Tout le site est gratuit et le restera. La rubrique Soutenir CampusDroit permet seulement, si tu le souhaites, de faire une contribution libre par Wero ; elle ne donne aucun avantage.', 'parametres'],
     ['Le site utilise-t-il des cookies ?', 'Non : aucun cookie, aucune statistique, aucune publicité. Le stockage du navigateur sert seulement à faire fonctionner ton compte.', 'confidentialite'],
     ['Qui voit mes messages envoyés depuis Aide et avis ?', 'Seulement la personne qui gère le site. Les autres étudiants ne les voient pas.', 'contact'],
   ],
