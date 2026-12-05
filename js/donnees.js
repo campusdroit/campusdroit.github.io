@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [] });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {} });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -108,6 +108,8 @@ const Donnees = (() => {
     d.temps = nombres(d.temps); d.tempsMat = nombres(d.tempsMat);
     for (const k of ['fiches', 'reponses']) d[k] = Object.fromEntries(Object.entries(d[k]).filter(([, x]) => objet(x)));
     d.erreurs = Object.fromEntries(Object.entries(d.erreurs).filter(([, x]) => Array.isArray(x)));
+    d.voix = nombres(d.voix); d.approfs = Object.fromEntries(Object.entries(d.approfs).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(id)])); d.parcours = id('parcours' in s ? d.parcours : data().parcours);
+    if (!('approfs' in s)) d.approfs = data().approfs;
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }
@@ -169,7 +171,7 @@ const Donnees = (() => {
     [[0, 'Droit des sûretés', '09:00', '11:00', 'cours'], [0, 'TD Droit fiscal', '14:00', '15:30', 'td'], [1, 'Marchés financiers', '10:00', '12:00', 'cours'], [2, 'Réviser les sûretés', '13:30', '16:00', 'revision'], [3, 'DIP 1', '08:00', '10:00', 'cours'], [4, 'Propriété industrielle', '09:00', '11:30', 'cours'], [4, 'Oral blanc', '16:00', '18:30', 'td'], [4, 'Réviser : cautionnement', '13:00', '17:30', 'revision'], [4, 'Déjeuner', '12:00', '13:30', 'td'], [5, 'Cas pratique', '10:00', '12:00', 'revision']]
       .forEach(([n, titre, debut, fin, type], i) => d.agenda.push({ id: 'd' + i, titre, date: jour(plus(l, n)), debut, fin, type }));
     d.agenda.push({ id: 'dx', titre: 'Partiel de droit des sûretés', date: jour(plus(now, 9)), debut: '09:00', fin: '12:00', type: 'examen' });
-    d.fiches['suretes-cautionnement'] = { statut: 'encours', vu: Date.now() }; d.objectif = 20;
+    d.fiches['suretes-cautionnement'] = { statut: 'encours', vu: Date.now() }; d.objectif = 20; d.parcours = 'jae'; d.approfs = { jae: ['fiscal-approfondi-1', 'dip-approfondi-1'] };
     ecrire('donnees:' + DEMO, d);
   }
   return { session, compte, data, maj, inscrire, connecter, deconnecter, modifierCompte, changerMdp, supprimerCompte, verifier, verifierSauvegarde, resume, importer, proteger, brouillon, demo, jour, plus, quart, total, periode, serie, lundi, ajouterTemps, sha256, p2 };

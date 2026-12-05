@@ -43,7 +43,7 @@ const Admin = (() => {
     const j = await r.json(), t = j.content ? new TextDecoder().decode(D64(j.content.replace(/\s/g, ''))) : await (await api(FICHIER, { accept: 'application/vnd.github.raw+json' })).text();
     return { M: decoder(t), sha: j.sha };
   }
-  const nombre = (b = Modifs.brouillon()) => Object.keys(b.elements || {}).length + ('annonce' in b ? 1 : 0);
+  const nombre = (b = Modifs.brouillon()) => Object.keys(b.elements || {}).length + ('annonce' in b ? 1 : 0) + ('parcours' in b ? 1 : 0);
   const dire = t => { occupe = t; const z = $('#ad-etat'); if (z) z.innerHTML = etatHtml(); };
   async function publier() {
     if (occupe) return; const b = Modifs.brouillon(); if (!nombre(b)) return toast('Rien à publier.');
@@ -52,7 +52,7 @@ const Admin = (() => {
       let ok = false, maj;
       for (let essai = 0; essai < 3 && !ok; essai++) {
         const { M, sha } = await enLigne(); maj = Math.max(Date.now(), (M.maj || 0) + 1);
-        const N = { ...M, maj, elements: Modifs.fusion(M.elements || {}, b.elements) }; if ('annonce' in b) { if (b.annonce) N.annonce = b.annonce; else delete N.annonce; }
+        const N = { ...M, maj, elements: Modifs.fusion(M.elements || {}, b.elements) }; if ('annonce' in b) { if (b.annonce) N.annonce = b.annonce; else delete N.annonce; } if ('parcours' in b) { if (b.parcours) N.parcours = b.parcours; else delete N.parcours; }
         const qui = { name: 'CampusDroit', email: depot().split('/')[0] + '@users.noreply.github.com' };
         const r = await api(FICHIER, { method: 'PUT', body: JSON.stringify({ message: 'Modification des contenus', content: E64(new TextEncoder().encode(ENTETE + JSON.stringify(N) + ';\n')), sha, author: qui, committer: qui }) });
         ok = r.ok; if (!ok && r.status !== 409 && r.status !== 422) throw Error('GitHub n’a pas accepté la publication. Vérifie les droits de la clé.');
@@ -187,6 +187,7 @@ const Admin = (() => {
     const a = 'annonce' in Modifs.brouillon() ? Modifs.brouillon().annonce : CD.modifs?.annonce;
     return titre('Administration', 'Modifie les contenus, vérifie-les, puis publie-les.') + `<div class="deux"><section class="carte form" style="align-content:start"><h2>Publication</h2><div id="ad-etat" class="form">${etatHtml()}</div></section>
       <section class="carte"><form class="form" data-f="ad-annonce"><h2>Annonce aux étudiants</h2><label class="champ">Message en haut du site<textarea name="texte" rows="3" maxlength="300" placeholder="Par exemple : nouvelle fiche sur l’hypothèque.">${esc(a?.texte || '')}</textarea><small>Laisse vide pour ne rien afficher.</small></label><div><button class="btn gris">Enregistrer l’annonce</button></div></form></section></div>
+      <section class="carte form" style="margin-top:var(--ecart)"><h2>Parcours et épreuves</h2><p>${Parcours.liste().map(p => esc(p.nom) + (p.ferme ? ' (fermé)' : '')).join(', ') || 'Aucun parcours'}</p><div class="actions"><a class="btn clair" href="#/admin/parcours">Gérer les parcours</a></div></section>
       <section class="carte form" style="margin-top:var(--ecart)"><h2>Contenus</h2><div class="ad-f"><label class="champ">Type<select data-ad="t">${[['fiche', 'Fiches'], ['exercice', 'Exercices'], ['mot', 'Lexique'], ['arret', 'Jurisprudence']].map(([v, t]) => `<option value="${v}" ${F0.t === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="champ">Matière<select data-ad="m">${optsMatieres(F0.m, 'Toutes')}</select></label><label class="champ">Titre<input type="search" data-ad="q" value="${esc(F0.q)}" placeholder="Rechercher"></label></div><label class="ad-c"><input type="checkbox" data-ad="e" ${F0.e ? 'checked' : ''}> Seulement les contenus modifiés, ajoutés ou masqués</label>
       <div class="actions">${['fiche', 'qcm', 'cas', 'commentaire', 'question', 'notule', 'oral', 'mot', 'arret'].filter(g => F0.t === 'exercice' ? TYPES[g] : g === F0.t).map(g => `<a class="btn clair" href="#/admin/nouveau?g=${g}">Ajouter : ${NOMS[g]}</a>`).join('')}</div><div id="ad-liste" class="form">${listeHtml()}</div></section>`;
   }
@@ -204,8 +205,19 @@ const Admin = (() => {
       const g = q.get('g'), n = 'adm-' + Date.now().toString(36), ex = TYPES[g] && Modifs.modele(g), o = { matiere: F0.m, ...(g === 'fiche' || ex ? { id: n } : {}), ...(ex && { type: g, duree: ex.duree, ...(ex.bareme && { bareme: ex.bareme }), ...(g === 'oral' && { preparation: ex.preparation, passage: ex.passage }) }), ...(g === 'fiche' && { duree: 10 }) };
       return editeur((ex ? 'exercice' : g) + ':' + n, o, g, true);
     }
+    if (id === 'parcours') return parcours(q.get('id'));
     return accueil();
   };
+  /* ---------- Parcours : matières, approfondissements et épreuves ---------- */
+  const poserParcours = l => { const b = { ...Modifs.brouillon() }; delete b.envoi; if (JSON.stringify(l) === JSON.stringify(Parcours.publie())) delete b.parcours; else b.parcours = l; if (!Donnees.brouillon.ecrire(b)) throw Error('La mémoire du navigateur est pleine. Publie ou annule des modifications.'); };
+  function parcours(id) {
+    const L = Parcours.liste(), p = id === 'nouveau' ? { id: '', nom: '', epreuve: 'ecrit3', matieres: [], fixes: [], choix: [] } : L.find(x => x.id === id), opt = (l, v) => l.map(([k, t]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${t}</option>`).join(''), EP = Object.entries(Parcours.MODES);
+    if (!p) return titre('Parcours et épreuves', 'Les changements s’appliquent aux étudiants après la publication.', '<a class="btn gris" href="#/admin">Retour</a>') + `<section class="carte form">${L.map(x => `<div class="lc"><a href="#/admin/parcours?id=${x.id}"><strong>${esc(x.nom)}</strong><span>${pluriel(x.matieres.length, 'matière')}, ${x.choix.length ? `${pluriel(x.fixes.length, 'approfondissement imposé', 'approfondissements imposés')} et ${x.choix.length} au choix` : 'deux approfondissements imposés'}${x.ferme ? ', fermé' : ''}</span></a><a class="btn gris" href="#/admin/parcours?id=${x.id}">Modifier</a></div>`).join('')}<div class="actions"><a class="btn" href="#/admin/parcours?id=nouveau">Ajouter un parcours</a><button class="btn gris" data-a="ad-pc-origine">Revenir à la configuration de départ</button></div></section>`;
+    const role = m => p.fixes.includes(m) ? 'fixe' : p.choix.includes(m) ? 'choix' : (p.matieres.find(x => x[0] === m) || [])[1] || '';
+    dirty = false; return titre(p.nom ? `Parcours ${esc(p.nom)}` : 'Nouveau parcours', 'Indique pour chaque matière si elle est obligatoire et comment elle est évaluée.', '<a class="btn gris" href="#/admin/parcours">Retour</a>') + `<form class="carte form ed" data-f="ad-parcours" data-id="${p.id}"><div class="duo"><label class="champ">Nom du parcours<input name="nom" required maxlength="40" value="${esc(p.nom)}"></label><label class="champ">Épreuve des approfondissements<select name="epreuve">${opt(EP, p.epreuve)}</select></label></div>
+      ${[7, 8].map(s => `<h2>Semestre ${s}</h2><div class="pc-a">${CD.matieres.filter(m => m.semestre === s).map(m => `<label><span>${m.titre}</span><select name="m-${m.id}"><option value="">Hors parcours</option><optgroup label="Matière obligatoire">${opt(EP, role(m.id))}</optgroup><optgroup label="Approfondissement">${opt([['fixe', 'Approfondissement imposé'], ['choix', 'Approfondissement au choix']], role(m.id))}</optgroup></select></label>`).join('')}</div>`).join('')}
+      <label class="ad-c"><input type="checkbox" name="ferme" ${p.ferme ? 'checked' : ''}> Ne plus proposer ce parcours (les étudiants qui l’ont choisi le gardent)</label><div class="actions ed-fin"><button class="btn">Enregistrer</button>${p.id ? '<button type="button" class="btn danger" data-a="ad-pc-suppr">Supprimer</button>' : ''}</div></form>`;
+  }
   const bandeau = p => {
     if (!Donnees.compte()?.admin) return ''; const n = nombre(), m = location.hash.match(/^#\/(fiche|exercice)\/([\w-]+)/), c = m && m[1] + ':' + m[2], ok = c && !m[2].startsWith('perso-');
     return (n && p !== 'admin') || ok ? `<div class="demo"><span>${n ? `${pluriel(n, 'modification')} en attente de publication.` : 'Administration'}</span><span class="actions">${ok ? `<button data-a="ad-aller" data-h="#/admin/modifier?c=${encodeURIComponent(c)}">Modifier</button>` : ''}${n ? '<button data-a="ad-aller" data-h="#/admin">Publier</button>' : ''}</span></div>` : '';
@@ -220,6 +232,9 @@ const Admin = (() => {
     'ad-masquer'() { const { c } = enCours, p = { ...Modifs.actifs()[c] }; if (p.masque) delete p.masque; else p.masque = true; poser(c, p); dirty = false; App.rendre(); toast(p.masque ? 'Masqué. Publie pour l’appliquer aux étudiants.' : 'Réaffiché. Publie pour l’appliquer aux étudiants.'); },
     'ad-retablir'() { const a = Modifs.actifs()[enCours.c]?.ajout; App.dialogue(`<h2>${a ? 'Supprimer ce contenu ?' : 'Revenir à la version d’origine ?'}</h2><p>${a ? 'Il disparaîtra du site' : 'Tes changements sur ce contenu seront effacés'} à la prochaine publication.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="ad-retablir-oui">${a ? 'Supprimer' : 'Revenir à l’origine'}</button><button class="btn gris" data-a="fermer">Annuler</button></div>`); },
     'ad-retablir-oui'() { $('#dlg').close(); dirty = false; const { c } = enCours; poser(c, null); if (Modifs.origine(c)) App.rendre(); else location.hash = '#/admin'; toast('C’est fait. Publie pour l’appliquer aux étudiants.'); },
+    'ad-pc-suppr'(b) { const id = b.closest('form').dataset.id; App.dialogue(`<h2>Supprimer ce parcours ?</h2><p>Les étudiants qui l’ont choisi devront en choisir un autre. Leurs données de révision ne changent pas.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="ad-pc-suppr-oui" data-id="${id}">Supprimer</button><button class="btn gris" data-a="fermer">Annuler</button></div>`); },
+    'ad-pc-suppr-oui'(b) { $('#dlg').close(); dirty = false; poserParcours(Parcours.liste().filter(p => p.id !== b.dataset.id)); location.hash = '#/admin/parcours'; toast('Parcours supprimé. Publie pour l’appliquer aux étudiants.'); },
+    'ad-pc-origine'() { poserParcours(Parcours.valider(CD.parcours)); App.rendre(); toast('Configuration de départ remise. Publie pour l’appliquer.'); },
     'annonce-vue'(b) { Donnees.maj(d => { d.annonceVue = b.dataset.id; }); b.closest('.demo').remove(); },
     'ed-cmd'(b) { const v = b.dataset.v; document.execCommand('defaultParagraphSeparator', false, 'p'); if (v === 'h4' || v === 'p') document.execCommand('formatBlock', false, v); else document.execCommand(v); touche(); },
     'ed-haut'(b) { const i = boite(b), p = i.previousElementSibling; if (p) { p.before(i); b.focus(); touche(); } }, 'ed-bas'(b) { const i = boite(b), p = i.nextElementSibling; if (p) { p.after(i); b.focus(); touche(); } },
@@ -238,6 +253,13 @@ const Admin = (() => {
       const c = v.cle.trim(), r = await api('', {}, c), j = r.ok && await r.json();
       if (!j?.permissions?.push) throw Error('Cette clé ne permet pas de modifier ce site. Vérifie le compte GitHub et les droits de la clé.');
       await ranger(c, v.mdp); cle = c; Modifs.appliquer(); App.rendre(); toast('Administration activée');
+    },
+    'ad-parcours'(v, f) {
+      const nom = v.nom.trim(), L = Parcours.liste(), R = CD.matieres.map(m => [m.id, v['m-' + m.id]]).filter(x => x[1]), g = t => R.filter(x => x[1] === t).map(x => x[0]), fixes = g('fixe'), choix = g('choix');
+      if (!nom) throw Error('Indique le nom du parcours.'); if (L.some(p => p.id !== f.dataset.id && p.nom.toLowerCase() === nom.toLowerCase())) throw Error('Un parcours porte déjà ce nom.');
+      if (fixes.length > Parcours.NB) throw Error('Un parcours a deux approfondissements. Mets les autres « au choix ».'); if (fixes.length + choix.length < Parcours.NB) throw Error('Indique au moins deux approfondissements, imposés ou au choix.'); if (fixes.length === Parcours.NB && choix.length) throw Error('Deux approfondissements sont déjà imposés. Retire ceux qui sont au choix.');
+      const p = { id: f.dataset.id || 'p' + Date.now().toString(36), nom, epreuve: v.epreuve, fixes, choix, matieres: R.filter(x => Parcours.MODES[x[1]]), ...(v.ferme && { ferme: true }) };
+      poserParcours(Parcours.valider(f.dataset.id ? L.map(x => x.id === p.id ? p : x) : [...L, p])); dirty = false; location.hash = '#/admin/parcours'; toast('Enregistré. Publie pour l’appliquer aux étudiants.');
     },
     async 'ad-ouvrir'(v) { await ouvrir(v.mdp); App.rendre(); },
     'ad-annonce'(v) { const b = { ...Modifs.brouillon() }, t = v.texte.trim(); delete b.envoi; if (t === (CD.modifs?.annonce?.texte || '')) delete b.annonce; else b.annonce = t ? { texte: t, id: Date.now().toString(36) } : null; Donnees.brouillon.ecrire(b); App.rendre(); toast('Annonce enregistrée. Publie pour l’afficher.'); },

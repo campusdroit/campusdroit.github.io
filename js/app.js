@@ -2,7 +2,7 @@
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
   const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes cours'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
-  const PARENT = { jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', aide: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
+  const PARENT = { jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
   let porte = 'connexion', dernierHash = null;
   const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
   const ex = () => CD.exercices.find(e => e.id === route().id), fi = () => CD.fiches.find(f => f.id === route().id);
@@ -24,9 +24,9 @@ const App = (() => {
       <a class="promo" href="#/exercices?type=oral"><span class="m"><img src="img/logo.svg" alt="">CampusDroit</span><h2>Un sujet. <span>Un jury.</span></h2><p>Tire un sujet au sort et prépare ton oral en temps réel.</p><span class="fl">${ic('fleche')}</span><img src="img/sac.svg" alt=""></a></aside>
       <div><header class="haut"><a class="logo tete-m" href="#/" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
         <a class="puce" href="#/minuteur">${ic('minuteur')}<span data-mn="temps"></span></a><button class="cloche ${neuf ? 'neuf' : ''}" data-a="menu" data-v="notifs" aria-label="Notifications" aria-expanded="false">${ic('cloche')}</button>
-        <button class="profil" data-a="menu" data-v="profil" aria-label="Mon compte" aria-expanded="false"><b class="avatar">${esc((c.prenom[0] || '') + (c.nom[0] || '')).toUpperCase()}</b><span>${esc(c.prenom)} ${esc(c.nom)}<small>${c.admin ? 'Administration' : 'M1 Droit des affaires'}</small></span>${ic('bas')}</button>
-        <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden><a href="#/performances">Mes performances</a><a href="#/parametres">Paramètres</a><a href="#/sources">Sources officielles</a><a href="#/aide">Aide et avis</a>${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
-      ${Admin.bandeau(route().p)}${Modifs.annonce()}${c.demo ? '<div class="demo"><span>Mode démo : statistiques et planning fictifs.</span><button data-a="sortir">Créer mon compte</button></div>' : ''}<main id="vue" tabindex="-1" style="outline:0"></main></div></div>
+        <button class="profil" data-a="menu" data-v="profil" aria-label="Mon compte" aria-expanded="false"><b class="avatar">${esc((c.prenom[0] || '') + (c.nom[0] || '')).toUpperCase()}</b><span>${esc(c.prenom)} ${esc(c.nom)}<small>${c.admin ? 'Administration' : Parcours.actuel() ? 'Parcours ' + esc(Parcours.actuel().nom) : 'M1 Droit des affaires'}</small></span>${ic('bas')}</button>
+        <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden><a href="#/parcours">Mon parcours</a><a href="#/performances">Mes performances</a><a href="#/parametres">Paramètres</a><a href="#/sources">Sources officielles</a><a href="#/aide">Aide et avis</a>${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
+      ${Admin.bandeau(route().p)}${Modifs.annonce()}${Parcours.rappel(route().p)}${c.demo ? '<div class="demo"><span>Mode démo : statistiques et planning fictifs.</span><button data-a="sortir">Créer mon compte</button></div>' : ''}<main id="vue" tabindex="-1" style="outline:0"></main></div></div>
       <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
   }
   function rendre() {
@@ -36,11 +36,11 @@ const App = (() => {
     const connue = (p === 'accueil' || NAV.some(n => n[1] === p)) || PARENT[p], actif = PARENT[p] || p;
     $$('[data-nav]').forEach(a => a.dataset.nav === actif && a.setAttribute('aria-current', 'page'));
     const f = p === 'fiche' && fi(), e = p === 'exercice' && ex();
-    Minuteur.contexte(f || e ? { matiere: (f || e).matiere } : null);
+    Minuteur.contexte(f || e ? { matiere: (f || e).matiere } : p === 'interrogation' ? { matiere: id } : null);
     if (f) { if (neuf || !Donnees.data().fiches[id]) Donnees.maj(d => { (d.fiches[id] ||= { statut: 'encours' }).vu = Date.now(); }); if (neuf || !Etat.flash) Etat.flash = { i: 0, r: false, ok: 0 }; }
     if (e && e.type === 'qcm' && (neuf || !Etat.qcm)) Etat.qcm = { i: 0, rep: [] };
     $('#vue').innerHTML = connue ? Vues[p](id, q) : Vues.perdu();
-    if (p === 'accueil') Vues.remplirAccueil();
+    if (p === 'accueil' || p === 'performances') Vues.remplirAccueil();
     if (f?.cartes?.length) $('#flash').innerHTML = Vues.flash(f);
     if (e?.type === 'qcm') $('#qcm').innerHTML = Vues.qcm(e);
     if (f) $$('.prose .rich, .prose .retenir, .prose .refs', $('#vue')).forEach(x => Liens.poser(x, f.matiere));
@@ -68,7 +68,7 @@ const App = (() => {
   const A = {
     demo() { Donnees.demo(); Etat.jour = 0; location.hash = '#/'; rendre(); },
     porte(b) { porte = b.dataset.v; rendre(); },
-    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
     menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
     plus() { dialogue(`<h2>Plus</h2><nav class="nav">${NAV.slice(4).map(([i, h, t]) => `<a href="#/${h}" data-a="fermer">${ic(i)}${t}</a>`).join('')}</nav><div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
     fermer() { $('#dlg').close(); }, 'avis-autre'() { rendre(); },
@@ -118,12 +118,12 @@ const App = (() => {
     'importer-oui'() { $('#dlg').close(); if (!aImporter) return; try { Donnees.importer(aImporter); aImporter = null; rendre(); toast('Sauvegarde importée'); } catch (e) { toast(e.message); } },
     'choisir-import'() { $('[data-import]').click(); },
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
-    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A);
+  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A);
   const F = {
-    ...Admin.F,
-    inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); history.replaceState(null, '', '#/'); rendre(); },
+    ...Admin.F, ...Parcours.F,
+    inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(v.mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!Donnees.compte().demo) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); } Donnees.maj(d => { d.objectif = +v.objectif; }); rendre(); toast('Modifications enregistrées'); },
     async mdp(v, f) { await Admin.changerMdp(v.ancien, v.neuf); Donnees.changerMdp(v.ancien, v.neuf); f.reset(); f.querySelector('.erreur')?.remove(); toast('Mot de passe changé'); },
