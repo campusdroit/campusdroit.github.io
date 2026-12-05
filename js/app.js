@@ -1,7 +1,7 @@
 /* Navigation, cadre de l'application et actions de l'utilisateur. */
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
-  const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['methode', 'methodes', 'Méthodologie'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
+  const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['methode', 'methodes', 'Méthodologie'], ['espace', 'espace', 'Espace de travail'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
   const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
   let porte = 'connexion', dernierHash = null;
   const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
@@ -23,7 +23,7 @@ const App = (() => {
     return `<a class="saut" href="#vue" data-ancre="vue">Aller au contenu</a><div class="app"><aside class="cote"><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><nav class="nav" aria-label="Navigation principale">${NAV.map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}</nav>
       <a class="promo" href="#/exercices?type=oral"><span class="m"><img src="img/logo.svg" alt="">CampusDroit</span><h2>Un sujet. <span>Un jury.</span></h2><p>Tire un sujet au sort et prépare ton oral en temps réel.</p><span class="fl">${ic('fleche')}</span><img src="img/sac.svg" alt=""></a></aside>
       <div><header class="haut"><a class="logo tete-m" href="#/" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
-        <a class="puce" href="#/minuteur">${ic('minuteur')}<span data-mn="temps"></span></a><button class="cloche ${neuf ? 'neuf' : ''}" data-a="menu" data-v="notifs" aria-label="Notifications" aria-expanded="false">${ic('cloche')}</button>
+        ${route().p !== 'accueil' ? `<button class="puce es-ajout" data-es="ajouter" aria-label="Ouvrir dans l’espace de travail" data-bulle="Ouvrir à côté, dans l’espace de travail">${ic('espace')}</button>` : ''}<a class="puce" href="#/minuteur">${ic('minuteur')}<span data-mn="temps"></span></a><button class="cloche ${neuf ? 'neuf' : ''}" data-a="menu" data-v="notifs" aria-label="Notifications" aria-expanded="false">${ic('cloche')}</button>
         <button class="profil" data-a="menu" data-v="profil" aria-label="Mon compte" aria-expanded="false"><b class="avatar">${esc((c.prenom[0] || '') + (c.nom[0] || '')).toUpperCase()}</b><span>${esc(c.prenom)} ${esc(c.nom)}<small>${c.admin ? 'Administration' : Parcours.actuel() ? 'Parcours ' + esc(Parcours.actuel().nom) : 'M1 Droit des affaires'}</small></span>${ic('bas')}</button>
         <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden><a href="#/parcours">Mon parcours</a><a href="#/performances">Mes performances</a><a href="#/parametres">Paramètres</a><a href="#/sources">Sources officielles</a><a href="#/aide">Aide et avis</a>${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
       ${Admin.bandeau(route().p)}${Modifs.annonce()}${Parcours.rappel(route().p)}${c.demo ? '<div class="demo"><span>Mode démo : statistiques et planning fictifs.</span><button data-a="sortir">Créer mon compte</button></div>' : ''}<main id="vue" tabindex="-1" style="outline:0"></main></div></div>
@@ -50,6 +50,7 @@ const App = (() => {
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
   }
+  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'sources', 'Sources'], ['', 'aide', 'Aide et avis']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
   function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
   function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   function dialogue(html) { const d = $('#dlg'); d.innerHTML = html; d.showModal(); }
@@ -169,7 +170,7 @@ const App = (() => {
     if (t.dataset.rep) { Donnees.maj(d => { const r = d.reponses[t.dataset.rep] ||= {}; (r.champs ||= {})[t.dataset.k] = t.value; r.maj = Date.now(); }); compterMots(t); }
     if (t.id === 'rech') {
       const r = $('.res'), s = sansAccent(t.value.trim()); r.hidden = !s; if (!s) return;
-      const l = [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'sources', 'Sources'], ['', 'aide', 'Aide et avis']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])]
+      const l = index()
         .filter(x => sansAccent(x[0] + x[1] + x[3]).includes(s)).sort((a, b) => sansAccent(b[0]).includes(s) - sansAccent(a[0]).includes(s)).slice(0, 8);
       r.innerHTML = l.map(x => `<a href="${x[2]}">${x[0]}<small>${x[1]}</small></a>`).join('') || `<p>Aucun résultat pour « ${esc(t.value)} ».</p>`;
     }
@@ -184,7 +185,7 @@ const App = (() => {
   window.addEventListener('hashchange', () => { b.hidden = true; rendre(); });
   let t, l = innerWidth; window.addEventListener('resize', () => { if (innerWidth === l) return; l = innerWidth; clearTimeout(t); t = setTimeout(() => { if (Donnees.compte() && route().p === 'accueil') { $('#jour').innerHTML = Vues.jour(); Vues.remplirAccueil(); } }, 120); });
   window.addEventListener('stockage-plein', () => toast('Enregistrement impossible : la mémoire du navigateur est pleine ou bloquée.'));
-  return { rendre, dialogue, total, demarrer() { Modifs.appliquer(); rendre(); } };
+  return { rendre, dialogue, total, index, demarrer() { Modifs.appliquer(); rendre(); } };
 })();
 App.demarrer();
 

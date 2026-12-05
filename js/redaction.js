@@ -16,6 +16,7 @@ const Redaction = (() => {
         if (x.nodeType !== 1 || JETER.has(x.tagName)) continue;
         let t = x.tagName; if (t === 'H1') t = 'H2'; if (t === 'H5' || t === 'H6') t = 'H4'; if (t === 'FONT') t = 'SPAN';
         if (!GARDER.has(t)) { copier(x, dest); continue; }
+        if ((t === 'A' && !/^(https?:|mailto:)/i.test(x.getAttribute('href') || '')) || (t === 'DIV' && !x.classList.contains('encadre') && !x.getAttribute('style'))) { copier(x, dest); continue; } // lien interne ou bloc neutre : on garde le texte
         const e = doc.createElement(t), st = [];
         for (const p of STYLES) {
           const v = x.style?.getPropertyValue(p); if (!v || /url\(|expression|javascript|[<>"]/i.test(v)) continue;
@@ -296,5 +297,37 @@ $(`[data-ed="citation"]`, b).setAttribute('aria-pressed', !!ancetre(n, 'blockquo
   };
   const pourMatiere = id => { const l = liste().filter(f => f.matiere === id); return l.length ? `<h2 class="ue">Mes fiches rédigées (${l.length})</h2><div class="grille">${l.map(f => carteFiche(f)).join('')}</div>` : ''; };
   const recherche = () => liste().map(f => [f.titre, 'Ma fiche, ' + matiere(f.matiere).titre, '#/redaction/' + f.id, texte(f.html).slice(0, 200)]);
-  return { propre, liste, enregistrer, pourMatiere, recherche, imprimer };
+  /* Espace de travail : ajout d’un passage copié depuis une autre fenêtre, sans perdre la position du curseur. */
+  function envelopper(h) { // le texte hors paragraphe est rangé dans des paragraphes
+    const d = document.createElement('div'); d.innerHTML = propre(h); let p = null;
+    [...d.childNodes].forEach(n => {
+      if (n.nodeType === 1 && NIV.test(n.tagName)) { p = null; return; }
+      if (n.nodeType === 3 && !n.textContent.trim()) { if (!p) n.remove(); return; }
+      if (!p) { p = document.createElement('p'); n.before(p); } p.append(n);
+    });
+    return d.innerHTML;
+  }
+  function insererHtml(h) {
+    const z = zone(); if (!z) return false;
+    const tmp = document.createElement('div'); tmp.innerHTML = propre(h); if (!tmp.textContent.trim() && !tmp.querySelector('img,table')) return false;
+    const blocs = [...tmp.childNodes].some(n => n.nodeType === 1 && NIV.test(n.tagName));
+    const nouveaux = [...tmp.childNodes].filter(n => n.nodeType === 1);
+    let r = plage && z.contains(plage.startContainer) ? plage.cloneRange() : null;
+    if (!r) { r = document.createRange(); r.selectNodeContents(z.lastElementChild && videBloc(z.lastElementChild) ? z.lastElementChild : z); r.collapse(false); }
+    r.collapse(false);
+    const der = tmp.lastChild, frag = document.createDocumentFragment(); frag.append(...tmp.childNodes);
+    if (blocs) { const b = haut(r.startContainer); if (videBloc(b)) b.replaceWith(frag); else if (b) b.after(frag); else z.append(frag); }
+    else { const b = haut(r.startContainer); if (b && !/^(UL|OL|TABLE)$/.test(b.tagName)) r.insertNode(frag); else { const p = document.createElement('p'); p.append(frag); if (b) b.after(p); else z.append(p); } }
+    if (!z.lastElementChild || z.lastElementChild.tagName !== 'P') { const p = document.createElement('p'); p.innerHTML = '<br>'; z.append(p); }
+    aplatir();
+    const fin = document.createRange(); fin.setStartAfter(der); fin.collapse(true); plage = fin;
+    if (document.hasFocus()) { const s = getSelection(); s.removeAllRanges(); s.addRange(fin); }
+    nouveaux.forEach(e => { e.classList.add('redac-ajout'); setTimeout(() => e.classList.remove('redac-ajout'), 1600); });
+    (nouveaux[0] || der.parentElement)?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    change(); enregistrer(); return true;
+  }
+  function nouvelle(matiere, html) { const f = creer(matiere); if (html) Donnees.maj(d => { const x = d.redigees.find(y => y.id === f.id); if (x) x.html = envelopper(html); }); return f.id; }
+  const titreOuvert = () => V && de(V.id)?.titre;
+  return { propre, liste, enregistrer, pourMatiere, recherche, imprimer, insererHtml, nouvelle, titreOuvert };
 })();
+window.Redaction = Redaction; // accessible depuis l’espace de travail (fenêtres voisines)
