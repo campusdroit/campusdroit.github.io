@@ -13,7 +13,7 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.0',
+  version: '1.1',
   maj: '5 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
@@ -457,6 +457,7 @@ CD.guide = {
           '**Aide et avis** et **Sources officielles**.',
           '**Session** : se déconnecter, ou **supprimer ton compte**.',
         ]],
+        ['p', 'En bas de chaque page : **Confidentialité**, **Mentions légales**, **Conditions d’utilisation** et **Contact**. Voir [[confidentialite|Confidentialité et données personnelles]].'],
         ['img', 'guide', 'Le guide d’utilisation, ouvert depuis Paramètres : recherche, rubriques et PDF.'],
         ['attention', 'Supprimer ton compte efface toutes ses données de cet appareil. Fais d’abord une sauvegarde si tu veux pouvoir les retrouver.'],
       ],
@@ -520,6 +521,25 @@ CD.guide = {
       ],
     },
     {
+      id: 'confidentialite', cat: 'donnees', titre: 'Confidentialité et données personnelles',
+      resume: 'Qui a accès à tes données, ce qui quitte ton appareil, et comment exercer tes droits.',
+      blocs: [
+        ['ou', 'Lien **Confidentialité**, en bas de chaque page (y compris la page de connexion).'],
+        ['h', 'Ce qui reste sur ton appareil'],
+        ['p', 'Ton compte, tes fiches, tes cours importés, tes résultats et ton espace de travail sont enregistrés **dans ton navigateur**. Il n’y a pas de base de données centrale : **l’administratrice n’a pas accès** à ces contenus. Les PDF importés et la transcription de l’oral sont traités sur ton appareil ; l’audio n’est pas conservé.'],
+        ['h', 'Ce qui quitte ton appareil'],
+        ['liste', [
+          '**Les messages** que tu envoies depuis **Aide et avis** (service FormSubmit), seulement quand tu les envoies.',
+          '**Les données techniques de connexion** (adresse IP, navigateur) reçues par l’hébergeur du site, GitHub Pages, comme pour tout site.',
+          'Si tu utilises la transcription de l’oral : le téléchargement du modèle de reconnaissance vocale, sans ta voix ni tes contenus.',
+        ]],
+        ['p', 'CampusDroit ne dépose **aucun cookie**, n’utilise **aucun outil de statistiques ou de suivi** et n’affiche **aucune publicité**. C’est pourquoi aucun bandeau « cookies » ne s’affiche.'],
+        ['h', 'Tes droits'],
+        ['p', 'Tu gardes le contrôle : tout est visible et modifiable dans le site, la sauvegarde te donne une copie complète, et **Supprimer mon compte** (Paramètres) efface tout de l’appareil. Pour une question ou une demande sur tes données, écris depuis [[contact|Aide et avis]] avec le sujet **Mes données personnelles**.'],
+        ['conseil', 'Le détail complet figure sur la page **Confidentialité et protection des données** du site, avec les **Mentions légales** et les **Conditions d’utilisation**.'],
+      ],
+    },
+    {
       id: 'application', cat: 'appareils', titre: 'Installer l’application',
       resume: 'Ajouter CampusDroit à ton écran d’accueil ou à ton Dock.',
       blocs: [
@@ -565,9 +585,9 @@ CD.guide = {
       id: 'contact', cat: 'aide', titre: 'Poser une question ou signaler une erreur',
       resume: 'Écrire à la personne qui gère le site.',
       blocs: [
-        ['ou', '**Mon compte → Aide et avis**, ou Paramètres, carte **Aide et avis**.'],
+        ['ou', '**Mon compte → Aide et avis**, Paramètres, carte **Aide et avis**, ou le lien **Contact** en bas de chaque page. La page s’ouvre aussi sans compte.'],
         ['etapes', [
-          'Choisis le **sujet** : Question, Avis, Erreur dans une fiche, Problème technique ou Idée.',
+          'Choisis le **sujet** : Question, Avis, Erreur dans une fiche, Problème technique, Idée ou Mes données personnelles.',
           'Donne une note au site si tu le souhaites, puis écris ton **message**.',
           'Ajoute ton adresse e-mail si tu veux une réponse (facultatif), puis touche **Envoyer**.',
         ]],
@@ -592,6 +612,8 @@ CD.guide = {
     ['Comment changer la couleur du site ?', 'Ouvre Paramètres, puis choisis une couleur dans Mon profil.', 'parametres'],
     ['Comment changer de parcours ?', 'Mon compte → Mon parcours, puis Confirmer mon parcours. Rien n’est effacé.', 'matieres'],
     ['L’espace de travail recharge une fenêtre.', 'C’est normal au-delà de six fenêtres ouvertes : les plus anciennes se rechargent quand tu y reviens. Ferme celles dont tu n’as plus besoin.', 'espace'],
+    ['L’administratrice peut-elle voir mes fiches ou mes résultats ?', 'Non. Il n’y a pas de base de données centrale : tout reste dans ton navigateur. Seuls les messages que tu envoies depuis Aide et avis lui parviennent.', 'confidentialite'],
+    ['Le site utilise-t-il des cookies ?', 'Non : aucun cookie, aucune statistique, aucune publicité. Le stockage du navigateur sert seulement à faire fonctionner ton compte.', 'confidentialite'],
     ['Qui voit mes messages envoyés depuis Aide et avis ?', 'Seulement la personne qui gère le site. Les autres étudiants ne les voient pas.', 'contact'],
   ],
 };

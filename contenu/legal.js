@@ -5,12 +5,11 @@
 CD.legal = {
   maj: '5 décembre 2026',
   editeur: {
-    nom: '',          // Nom et prénom de l’éditrice du site (voir LISEZ-MOI : cas du site non professionnel)
-    statut: '',       // Par exemple : « Particulier, site gratuit et non commercial »
-    adresse: '',      // Adresse postale (facultative pour un site non professionnel, voir LISEZ-MOI)
-    contact: '',      // Adresse e-mail dédiée au site, pour les demandes liées aux données
-    directeur: '',    // Directrice de la publication (en général, l’éditrice elle-même)
-    conservation: '', // Durée de conservation des messages reçus, par exemple « 12 mois »
+    nom: 'VALY Eve',          // Nom et prénom de l’éditrice du site (voir LISEZ-MOI : cas du site non professionnel)
+    statut: 'Étudiante, particulier, site gratuit et non commercial',       // Par exemple : « Particulier, site gratuit et non commercial »
+    adresse: 'Nancy, FRANCE',      // Adresse postale (facultative pour un site non professionnel, voir LISEZ-MOI)
+    directeur: 'L’éditrice elle-même',    // Directrice de la publication (en général, l’éditrice elle-même)
+    conservation: '3 mois', // Durée de conservation des messages reçus, par exemple « 12 mois »
   },
   pages: [
     {
@@ -19,8 +18,7 @@ CD.legal = {
       blocs: [
         ['encart', 'L’essentiel', 'Tes fiches, tes cours importés, tes résultats et ton compte sont enregistrés **dans ton propre navigateur**, sur ton appareil. Il n’existe pas de base de données centrale : l’administratrice du site n’a **aucun accès** à ces contenus. Le site n’affiche pas de publicité, n’utilise pas d’outil de statistiques ou de suivi, et ne dépose pas de cookie.'],
         ['h', 'Qui est responsable ?'],
-        ['p', 'Le responsable du traitement est l’éditrice du site : {{nom}}. Contact : {{contact}}.'],
-        ['p', 'Pour une question sur tes données, tu peux aussi écrire depuis la page [Aide et avis](#/aide) du site (accessible une fois connecté).'],
+        ['p', 'Le responsable du traitement est l’éditrice du site : {{nom}}. Pour toute question ou demande sur tes données, écris-lui depuis la page [Aide et avis](#/aide), en choisissant le sujet « Mes données personnelles ». Cette page est accessible même sans compte.'],
 
         ['h', 'Les données enregistrées sur ton appareil'],
         ['p', 'Ces données sont enregistrées dans le stockage local du navigateur (« localStorage »). Elles ne sont **envoyées à aucun serveur** : ni à l’éditrice, ni à un prestataire.'],
@@ -68,7 +66,7 @@ CD.legal = {
         ['attention', 'Si tu perds ton mot de passe ou si les données du navigateur sont effacées, personne ne peut récupérer ton compte à ta place : seule ta dernière sauvegarde le permet. Le fichier de sauvegarde contient tes contenus : garde-le dans un endroit sûr.'],
 
         ['h', 'Tes droits'],
-        ['p', 'Tu disposes d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité de tes données. Pour les données de ton navigateur, tu les exerces toi-même, directement : tout est visible et modifiable dans le site, l’export fournit une copie complète, et « Supprimer mon compte » efface tout. Pour un message envoyé avec le formulaire, écris à {{contact}}.'],
+        ['p', 'Tu disposes d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité de tes données. Pour les données de ton navigateur, tu les exerces toi-même, directement : tout est visible et modifiable dans le site, l’export fournit une copie complète, et « Supprimer mon compte » efface tout. Pour un message envoyé avec le formulaire, fais ta demande depuis la page [Aide et avis](#/aide), sujet « Mes données personnelles ».'],
         ['p', 'Si tu estimes que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL ([cnil.fr](https://www.cnil.fr)).'],
 
         ['h', 'Sécurité'],
@@ -84,7 +82,7 @@ CD.legal = {
           'Nom : {{nom}}',
           'Statut : {{statut}}',
           'Adresse : {{adresse}}',
-          'Contact : {{contact}}',
+          'Contact : formulaire [Aide et avis](#/aide)',
           'Directrice de la publication : {{directeur}}',
         ]],
         ['p', 'CampusDroit est un site étudiant indépendant. Il n’a **aucun lien officiel** avec l’Université de Lorraine ni avec une autre institution.'],
