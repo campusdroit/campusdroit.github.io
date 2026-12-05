@@ -37,7 +37,7 @@ const App = (() => {
     $$('[data-nav]').forEach(a => a.dataset.nav === actif && a.setAttribute('aria-current', 'page'));
     const f = p === 'fiche' && fi(), e = p === 'exercice' && ex();
     Minuteur.contexte(f || e ? { matiere: (f || e).matiere } : null);
-    if (f) { if (!Donnees.data().fiches[id]) Donnees.maj(d => { d.fiches[id] = { statut: 'encours' }; }); if (neuf || !Etat.flash) Etat.flash = { i: 0, r: false, ok: 0 }; }
+    if (f) { if (neuf || !Donnees.data().fiches[id]) Donnees.maj(d => { (d.fiches[id] ||= { statut: 'encours' }).vu = Date.now(); }); if (neuf || !Etat.flash) Etat.flash = { i: 0, r: false, ok: 0 }; }
     if (e && e.type === 'qcm' && (neuf || !Etat.qcm)) Etat.qcm = { i: 0, rep: [] };
     $('#vue').innerHTML = connue ? Vues[p](id, q) : Vues.perdu();
     if (p === 'accueil') Vues.remplirAccueil();
@@ -55,6 +55,10 @@ const App = (() => {
   function resultat(e, score) { Donnees.maj(d => { d.resultats.push({ ex: e.id, type: e.type, matiere: e.matiere, score: Math.round(score), date: Date.now() }); }); }
   function erreur(form, t) { form.querySelector('.erreur')?.remove(); const p = document.createElement('p'); p.className = 'erreur'; p.setAttribute('role', 'alert'); p.textContent = t; form.prepend(p); p.scrollIntoView({ block: 'nearest' }); }
 
+  function total() {
+      const B = ex().bareme, t = B.reduce((s, x) => s + x.points, 0), p = B.reduce((s, x, i) => s + x.points * (Etat.notes[i] || 0), 0);
+      $('#total').textContent = note(p / t * 100); const s = $('[data-a=enregistrer]'); s.dataset.score = p / t * 100; s.disabled = Object.keys(Etat.notes).length < B.length;
+  }
   let aImporter = null;
   const contenuDe = s => [['résultat', s.resultats], ['fiche suivie', s.fiches, 'fiches suivies'], ['copie', s.copies], ['cours importé', s.cours, 'cours importés'], ['événement', s.agenda]].filter(x => x[1]).map(([m, n, p]) => pluriel(n, m, p)).concat(s.temps >= 60 ? duree(s.temps) + ' de révision' : []).join(', ') || 'aucune donnée';
   function confirmerImport(date) {
@@ -64,7 +68,7 @@ const App = (() => {
   const A = {
     demo() { Donnees.demo(); Etat.jour = 0; location.hash = '#/'; rendre(); },
     porte(b) { porte = b.dataset.v; rendre(); },
-    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
     menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
     plus() { dialogue(`<h2>Plus</h2><nav class="nav">${NAV.slice(4).map(([i, h, t]) => `<a href="#/${h}" data-a="fermer">${ic(i)}${t}</a>`).join('')}</nav><div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
     fermer() { $('#dlg').close(); }, 'avis-autre'() { rendre(); },
@@ -79,12 +83,11 @@ const App = (() => {
     corrige(b) { const c = $('#corrige'); c.hidden = false; b.setAttribute('aria-expanded', 'true'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
     note(b) {
       Etat.notes[b.dataset.i] = +b.dataset.v; $$(`[data-a=note][data-i="${b.dataset.i}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
-      const B = ex().bareme, t = B.reduce((s, x) => s + x.points, 0), p = B.reduce((s, x, i) => s + x.points * (Etat.notes[i] || 0), 0);
-      $('#total').textContent = note(p / t * 100); const s = $('[data-a=enregistrer]'); s.dataset.score = p / t * 100; s.disabled = Object.keys(Etat.notes).length < B.length;
+      total();
     },
     enregistrer(b) { resultat(ex(), +b.dataset.score); b.disabled = true; $$('[data-a=note]').forEach(x => { x.disabled = true; }); b.textContent = 'Note enregistrée'; toast('Note ajoutée à tes performances'); },
     chrono(b) { const e = ex(); Minuteur.lancer(+b.dataset.min, TYPES[e.type].nom, e.matiere); },
-    tirer(b) { const e = ex(), n = e.sujets.length; let s; do s = Math.floor(Math.random() * n); while (n > 1 && s === Etat.oral[e.id]); Etat.oral[e.id] = s; rendre(); },
+    tirer(b) { const e = ex(), n = e.sujets.length; Oral.arreter(); let s; do s = Math.floor(Math.random() * n); while (n > 1 && s === Etat.oral[e.id]); Etat.oral[e.id] = s; rendre(); },
     mode(b) { Minuteur.choisir(b.dataset.v); rendre(); },
     mn() { Minuteur.basculer(); }, 'mn-reinit'() { Minuteur.reinit(); },
     evt(b) {
@@ -114,9 +117,9 @@ const App = (() => {
     'importer-oui'() { $('#dlg').close(); if (!aImporter) return; try { Donnees.importer(aImporter); aImporter = null; rendre(); toast('Sauvegarde importée'); } catch (e) { toast(e.message); } },
     'choisir-import'() { $('[data-import]').click(); },
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
-    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Admin.A);
+  Object.assign(A, Admin.A, Pdf.A, Oral.A);
   const F = {
     ...Admin.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); history.replaceState(null, '', '#/'); rendre(); },
@@ -160,7 +163,7 @@ const App = (() => {
   document.addEventListener('input', ev => {
     const t = ev.target;
     if (t.dataset.note) Donnees.maj(d => { (d.fiches[t.dataset.note] ||= {}).note = t.value; });
-    if (t.dataset.rep) { Donnees.maj(d => { const r = d.reponses[t.dataset.rep] ||= {}; (r.champs ||= {})[t.dataset.k] = t.value; }); compterMots(t); }
+    if (t.dataset.rep) { Donnees.maj(d => { const r = d.reponses[t.dataset.rep] ||= {}; (r.champs ||= {})[t.dataset.k] = t.value; r.maj = Date.now(); }); compterMots(t); }
     if (t.id === 'rech') {
       const r = $('.res'), s = sansAccent(t.value.trim()); r.hidden = !s; if (!s) return;
       const l = [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'sources', 'Sources'], ['', 'aide', 'Aide et avis']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])]
@@ -178,6 +181,6 @@ const App = (() => {
   window.addEventListener('hashchange', () => { b.hidden = true; rendre(); });
   let t, l = innerWidth; window.addEventListener('resize', () => { if (innerWidth === l) return; l = innerWidth; clearTimeout(t); t = setTimeout(() => { if (Donnees.compte() && route().p === 'accueil') { $('#jour').innerHTML = Vues.jour(); Vues.remplirAccueil(); } }, 120); });
   window.addEventListener('stockage-plein', () => toast('Enregistrement impossible : la mémoire du navigateur est pleine ou bloquée.'));
-  return { rendre, dialogue, demarrer() { Modifs.appliquer(); rendre(); } };
+  return { rendre, dialogue, total, demarrer() { Modifs.appliquer(); rendre(); } };
 })();
 App.demarrer();

@@ -20,7 +20,7 @@ const liensArret = ref => {
 };
 const MOIS = { janv: '01', févr: '02', mars: '03', avri: '04', 'avr.': '04', mai: '05', juin: '06', juil: '07', août: '08', sept: '09', octo: '10', 'oct.': '10', nove: '11', 'nov.': '11', déce: '12', 'déc.': '12' };
 const texteArret = ref => { const id = (CD.officiels || {})[Refs.cle(ref)]; return (CD.textesArrets || []).includes(id) ? id : null; };
-const boutonsArret = ref => { const t = texteArret(ref); return liensArret(ref).map(([n, u], i) => `<a class="btn ${i || t ? 'gris' : ''}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('') + (t ? `<button class="btn" data-a="texte-arret" data-id="${t}">Lire l’arrêt ici</button>` : ''); };
+const boutonsArret = ref => { const t = texteArret(ref); return liensArret(ref).map(([n, u], i) => `<a class="btn ${i || t ? 'gris' : ''}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('') + (t ? `<button class="btn" data-a="texte-arret" data-id="${t}">Lire l’arrêt ici</button><button class="btn gris" data-a="pdf-texte" data-id="${t}">Arrêt en PDF</button>` : ''); };
 /* Textes longs : un fichier par décision, chargé seulement quand on l’ouvre. */
 const Textes = { c: {}, a: {}, charger(id) { return this.c[id] ||= new Promise((ok, non) => { this.a[id] = ok; const s = document.createElement('script'); s.src = `textes/${id}.js`; s.onerror = () => { delete this.c[id]; s.remove(); non(Error('Le texte n’a pas pu être chargé. Vérifie ta connexion, puis réessaie.')); }; document.head.append(s); }); } };
 CD.decision = (id, x) => Textes.a[id]?.(x);
@@ -82,7 +82,7 @@ const decisionDe = e => {
   if (!['commentaire', 'notule'].includes(e.type)) return ''; const v = t => Liens.reperer(sansHtml(t), e.matiere).find(x => x[2].includes('?a=')), r = v(e.titre) || v(e.enonce), ref = r ? r[3] : e.decision; if (!ref) return '';
   return `<div class="decision"><h3>${ref}</h3><div class="actions">${boutonsArret(ref)}<a class="btn clair" href="${lienJuris({ ref })}">Fiche d’arrêt</a></div></div>`;
 };
-const blocDecision = a => { const p = (t, x) => x ? `<p><strong>${t}</strong> ${x}</p>` : ''; return `<details class="carte" data-slug="${a.slug}" data-mat="${a.matiere}"><summary><strong>${a.ref}</strong><span>${a.theme || ''}</span></summary><div class="prose">${p('Faits.', a.faits)}${p('Solution.', a.solution)}${p('Portée.', a.portee)}${a.remarque ? `<p class="note">${a.remarque}</p>` : ''}</div><div class="actions">${boutonsArret(a.ref)}${a.fiche ? `<a class="btn clair" href="#/fiche/${a.fiche}">Ouvrir la fiche</a>` : ''}</div></details>`; };
+const blocDecision = a => { const p = (t, x) => x ? `<p><strong>${t}</strong> ${x}</p>` : ''; return `<details class="carte" data-slug="${a.slug}" data-mat="${a.matiere}"><summary><strong>${a.ref}</strong><span>${a.theme || ''}</span></summary><div class="prose">${p('Faits.', a.faits)}${p('Solution.', a.solution)}${p('Portée.', a.portee)}${a.remarque ? `<p class="note">${a.remarque}</p>` : ''}</div><div class="actions">${boutonsArret(a.ref)}<button class="btn gris" data-a="pdf-arret" data-id="${a.slug}">Fiche d’arrêt en PDF</button>${a.fiche ? `<a class="btn clair" href="#/fiche/${a.fiche}">Ouvrir la fiche</a>` : ''}</div></details>`; };
 Vues.jurisprudence = (_, q) => {
   const art = q.get('vue') === 'articles', m = q.get('matiere') || '', onglets = `<nav class="onglets" aria-label="Textes"><a href="#/jurisprudence" ${art ? '' : 'aria-current="page"'}>Décisions</a><a href="#/jurisprudence?vue=articles" ${art ? 'aria-current="page"' : ''}>Articles</a></nav>`;
   if (art) {

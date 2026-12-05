@@ -157,3 +157,22 @@ a.lien{color:var(--accent-f);text-decoration:underline;text-decoration-thickness
 .piege{position:absolute;left:-9999px}.envoye h2{margin-bottom:8px}
 @media(max-width:700px){.ad-f{grid-template-columns:minmax(0,1fr)}.ed-fin{bottom:70px}}
 .ed-z.rich{max-width:none}.ed-z.rich>*{max-width:none}
+/* Oraux, fiches importées, à continuer */
+#prise{border-top:1px solid var(--ligne);margin-top:20px;padding-top:17px}#prise audio{width:100%}.nb.g{text-align:left}.rouge{display:inline-block;width:11px;height:11px;border-radius:50%;background:#d11;margin-right:6px;animation:pouls 1.2s infinite}@keyframes pouls{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.rouge{animation:none}}
+.att{border:1px solid var(--ligne);border-radius:14px;padding:15px 17px;margin:12px 0}.att h4{font-size:16.500px;margin-bottom:8px}.att .rich{font-size:15px;line-height:1.6}.complet{margin:10px 0}.complet summary{cursor:pointer;font-weight:500;font-size:14px;color:var(--accent-f);min-height:34px}
+.suite{position:relative;display:grid;gap:5px;margin-top:11px}.suite h3{font-size:12px;font-weight:500;color:var(--doux)}.suite a{display:flex;align-items:center;gap:8px;min-height:30px;padding:3px 11px;border-radius:10px;background:#ffffffe0;border:1px solid var(--ligne);font-size:13px;font-weight:500;color:var(--encre);min-width:0}.suite a:hover{border-color:var(--accent)}.suite .i{width:16px;color:var(--accent-f)}.suite span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.temps{height:auto;min-height:232px}
+/* Ordinateur : tout le tableau de bord tient dans la fenêtre */
+@media(min-width:1121px){
+.app:has(.tdb){height:100vh;min-height:590px;padding-bottom:14px}.app:has(.tdb)>div{display:flex;flex-direction:column;min-height:0}.app:has(.tdb) #vue{flex:1;min-height:0}.app:has(.tdb) .cote{min-height:0;height:100%}
+.tdb{height:100%;max-height:940px;grid-template-rows:minmax(0,1.2fr) minmax(0,1.15fr) minmax(112px,.62fr)}.tdb .hero,.tdb .jour,.tdb .temps,.tdb .c2{height:auto;min-height:0}.tdb .c2{display:flex;flex-direction:column}.tdb .c2 .g{flex:1;height:auto;min-height:0}
+.c4{grid-column:1/42}.c5{grid-column:42/-1;margin-left:var(--ecart)}.tdb .c4{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:10px 17px}.tdb .c4 .et{flex-wrap:wrap;gap:8px 11px}.tdb .c4 .et .sel{order:3}.tdb .anneaux{margin:0}.tdb .ann{width:82px}.tdb .ann div{font-size:17px}.tdb .ann small{font-size:10px}.tdb .c4 .nb{margin-top:3px;font-size:11px}.tdb .serie{gap:13px;min-height:0;overflow:hidden}.tdb .flammes{gap:9px}.tdb .serie .et p{display:none}.tdb .serie .pic{display:none}.tdb .serie h2{font-size:15px}.tdb .serie .btn{padding:9px 15px}
+}
+@media(min-width:1121px) and (max-height:860px){
+.app{padding-top:12px}.haut{margin-bottom:11px}.logo{margin-bottom:9px}.nav{gap:2px}.nav a{height:clamp(34px,5.500vh,43px)}.tdb .carte{padding:12px 16px}.tdb .c4{padding:8px 15px}
+.hero .txt{padding:clamp(12px,2.600vh,32px) 0 0 26px}.hero h1{font-size:clamp(23px,3.700vh,34px);margin:6px 0 7px}.hero .sous{font-size:13px}.hero .btn{margin-top:10px;min-height:38px;padding:6px 18px}.verre.cit{top:16px;width:158px;min-height:0;font-size:14.500px;line-height:1.35;padding:12px 15px 25px}.verre.cit .obj{bottom:12px}.verre.bal{width:78px;height:80px;top:34%}.verre.bal svg{width:46px;height:46px}
+.temps .gros{margin-top:8px;font-size:25px}.temps .vs{margin-top:4px}.suite{margin-top:6px;gap:4px}.suite a{min-height:27px;padding:1px 10px}.tdb .ann{width:74px}.jour .th{padding:11px 15px 7px}.pistes{margin-top:7px}
+}
+@media(min-width:1121px) and (max-height:700px){.hero .sous,.temps .vs,.suite h3,.tdb .temps .et p,.tdb .c2 .et p{display:none}.tdb .pic{width:31px;height:31px}.tdb .ann{width:66px}.tdb .ann div{font-size:15px}.tdb .ann small{font-size:9px}}
+@media(min-width:1121px){.tdb .serie .btn{display:none}.tdb .serie{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;padding-right:150px}.tdb .serie h2{white-space:nowrap}}
+@media(min-width:1121px){.tdb .pistes{height:calc(100% - 92px);overflow-y:auto}}@media(min-width:1121px) and (max-width:1400px){.tdb .c4 .et p,.tdb .c4 .pic{display:none}}

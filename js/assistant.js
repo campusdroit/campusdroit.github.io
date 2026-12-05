@@ -56,5 +56,5 @@ const Assistant = (() => {
   el.addEventListener('submit', e => { e.preventDefault(); const i = e.target.q; demander(i.value); i.value = ''; });
   el.addEventListener('keydown', e => { if (e.key === 'Escape' && ouvert) ouvrir(false); });
   const debut = am.innerHTML;
-  return { visible: v => { el.hidden = !v; }, vider() { am.innerHTML = debut; hist.length = 0; ouvert = false; el.querySelector('.ap').hidden = true; el.querySelector('.ab').setAttribute('aria-expanded', false); }, oublier() { I = null; }, repondre, chercher };
+  return { visible: v => { el.hidden = !v; }, vider() { am.innerHTML = debut; hist.length = 0; ouvert = false; el.querySelector('.ap').hidden = true; el.querySelector('.ab').setAttribute('aria-expanded', false); }, oublier() { I = null; }, repondre, chercher, court, mots };
 })();

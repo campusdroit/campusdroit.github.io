@@ -29,6 +29,12 @@ function prochainPas() { // la prochaine chose utile à faire
   return f ? '#/fiche/' + f.id : '#/exercices';
 }
 
+/* Fiches en cours et copies commencées sans note, les plus récentes d’abord. */
+function aContinuer() {
+  const d = Donnees.data(), f = CD.fiches.filter(x => ['encours', 'revoir'].includes(d.fiches[x.id]?.statut)).map(x => ['fiches', x.titre, '#/fiche/' + x.id, d.fiches[x.id].vu || 0]);
+  const e = CD.exercices.filter(x => { const r = d.reponses[x.id]; return r && Object.values(r.champs || {}).some(t => t?.trim()) && !d.resultats.some(n => n.ex === x.id && n.date >= (r.maj || 0)); }).map(x => [x.type, x.titre, '#/exercice/' + x.id, d.reponses[x.id].maj || 0]);
+  const t = l => l.sort((a, b) => b[3] - a[3]), l = [...t(e).slice(0, 1), ...t(f)].slice(0, 2); return t(l);
+}
 const Etat = { jour: 0, semaine: 0, per: { aire: 0, rythme: 0, perf: 30 }, qcm: null, flash: null, oral: {}, notes: {} };
 const selPer = k => `<select class="sel" data-periode="${k}" aria-label="Période">${['7 derniers jours', 'Il y a 1 semaine', 'Il y a 2 semaines', 'Il y a 3 semaines'].map((t, i) => `<option value="${i}" ${Etat.per[k] === i ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
 
@@ -41,7 +47,7 @@ const Vues = {
       <div class="txt"><p class="salut">${new Date().getHours() >= 18 ? 'Bonsoir' : 'Bonjour'} ${esc(c.prenom)},</p><h1>Fais compter cette journée</h1><p class="sous">Cours, fiches, exercices et planning : ton M1 réuni au même endroit.</p><a class="btn clair" href="${prochainPas()}">Commencer à réviser ${ic('fleche')}</a></div>
       <div class="verre cit">« Un droit plus <b>clair</b>, un avenir plus <b>grand</b>. »<div class="obj" role="img" aria-label="Objectif de la semaine : ${duree(fait)} sur ${d.objectif} h" ${bulle(`Objectif de la semaine : ${duree(fait)} sur ${d.objectif} h`)}><i style="width:${pct}%"></i></div></div></section>
     <section class="jour" id="jour">${this.jour()}</section>
-    <section class="carte temps c1"><div class="aire" data-g="aire"></div><div class="et" style="position:relative"><span class="pic">${ic('horloge')}</span><div><h2>Temps de révision</h2><p>Fiches, exercices, minuteur</p></div>${selPer('aire')}</div><div id="gros"></div></section>
+    <section class="carte temps c1"><div class="aire" data-g="aire"></div><div class="et" style="position:relative"><span class="pic">${ic('horloge')}</span><div><h2>Temps de révision</h2><p>Fiches, exercices, minuteur</p></div>${selPer('aire')}</div><div id="gros"></div><div class="suite"><h3>À continuer</h3>${aContinuer().map(([i, t, u]) => `<a href="${u}">${ic(i === 'notule' ? 'commentaire' : i)}<span>${t}</span></a>`).join('') || `<a href="${prochainPas()}">${ic('fiches')}<span>Ouvre ta première fiche</span></a>`}</div></section>
     <section class="carte c2"><div class="et"><span class="pic">${ic('rythme')}</span><div><h2>Rythme d’étude</h2><p>Barres : ton temps. Ligne : ton rythme habituel</p></div>${selPer('rythme')}</div><div class="g" data-g="rythme"></div></section>
     <section class="carte c4"><div class="et"><span class="pic">${ic('performances')}</span><div><h2>Performances</h2><p>Bilan de tes exercices</p></div><select class="sel" data-periode="perf" aria-label="Période">${[[30, '30 jours'], [7, '7 jours'], [9999, 'Tout']].map(([v, t]) => `<option value="${v}" ${Etat.per.perf === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div><div id="anneaux"></div></section>
     <section class="carte serie c5"><div class="et"><span class="pic">${ic('coupe')}</span><div><h2>${s > 1 ? `${s} jours de révision d’affilée !` : s ? 'Premier jour de ta série !' : 'Lance ta série de révision'}</h2><p>${s ? 'Continue : la régularité fait la réussite.' : 'Une minute de révision suffit pour valider la journée.'}</p></div></div>
@@ -95,8 +101,8 @@ const Vues = {
     <aside class="lateral"><div class="carte"><h2>Où en es-tu ?</h2><div class="seg">${Object.entries(STATUTS).map(([k, v]) => `<button data-a="statut" data-id="${id}" data-v="${k}" aria-pressed="${d.statut === k}">${v[0]}</button>`).join('')}</div></div>
       <nav class="carte somm" aria-label="Sommaire"><h2>Sommaire</h2>${f.plan.map((p, i) => `<a href="#p${i}" data-ancre="p${i}">${p.titre}</a>`).join('')}${f.articles?.length ? '<a href="#articles" data-ancre="articles">Articles à connaître</a>' : ''}${f.arrets?.length ? '<a href="#arrets" data-ancre="arrets">Jurisprudence</a>' : ''}${f.cartes?.length ? '<a href="#cartes" data-ancre="cartes">Cartes mémo</a>' : ''}</nav>
       <div class="carte"><label class="champ">Mes notes<textarea rows="5" data-note="${id}" placeholder="Enregistrées automatiquement">${esc(d.note)}</textarea></label></div>
-      ${ex.length ? `<div class="carte"><h2>S’entraîner</h2><div class="form" style="gap:7px">${ex.map(e => `<a class="btn gris" href="#/exercice/${e.id}">${TYPES[e.type].nom}${ex.filter(y => y.type === e.type).length > 1 ? ` : ${e.titre}` : ''}</a>`).join('')}</div></div>` : ''}
-      <button class="btn clair" data-a="imprimer">${ic('imprimer')} Imprimer la fiche</button></aside></div>`;
+      ${ex.length || f.perso ? `<div class="carte"><h2>S’entraîner</h2><div class="form" style="gap:7px">${ex.map(e => `<a class="btn gris" href="#/exercice/${e.id}">${TYPES[e.type].nom}${ex.filter(y => y.type === e.type).length > 1 ? ` : ${e.titre}` : ''}</a>`).join('')}${f.perso ? `<a class="btn clair" href="#/exercices?matiere=${f.matiere}">Tous les exercices de la matière</a>` : ''}</div></div>` : ''}
+      <button class="btn" data-a="pdf-fiche" data-id="${id}">Télécharger en PDF</button><button class="btn clair" data-a="imprimer">${ic('imprimer')} Imprimer la fiche</button></aside></div>`;
   },
   flash(f) {
     const s = Etat.flash, n = f.cartes.length;
@@ -136,8 +142,8 @@ const Vues = {
     const s = Etat.oral[e.id], x = s !== undefined && e.sujets[s];
     if (!x) return `<div class="carte vide"><h2>Prêt à passer ?</h2><p>Tu tires un sujet, tu as ${e.preparation} min pour préparer ton plan, puis ${e.passage} min pour l’exposer à voix haute.</p><button class="btn orange" data-a="tirer" data-id="${e.id}">Tirer un sujet</button></div>`;
     return `<div class="sujet"><span>Ton sujet ${tagExemple(e)}</span><h2>${x.sujet}</h2></div><div class="atelier"><section class="carte"><h2>1. Préparation, ${e.preparation} min</h2><button class="btn" data-a="chrono" data-min="${e.preparation}" data-id="${e.id}">Lancer la préparation</button><label class="champ" style="margin-top:18px">Plan et notes<textarea rows="10" data-rep="${e.id}" data-k="s${s}">${esc(Donnees.data().reponses[e.id]?.champs?.['s' + s])}</textarea></label></section>
-      <section class="carte"><h2>2. Passage, ${e.passage} min</h2><p style="margin-bottom:14px">Expose ton sujet debout et à voix haute, sans lire tes notes.</p><button class="btn" data-a="chrono" data-min="${e.passage}" data-id="${e.id}">Lancer le passage</button><h2 style="margin-top:28px">3. Questions du jury</h2><div class="rich"><ul>${x.questions.map(q => `<li>${q}</li>`).join('')}</ul></div><div class="actions"><button class="btn orange" data-a="corrige" aria-expanded="false">Voir les attendus</button><button class="btn gris" data-a="tirer" data-id="${e.id}">Changer de sujet</button></div></section></div>
-      <section class="carte" id="corrige" style="margin-top:var(--ecart)" hidden><h2>Points attendus</h2><div class="rich"><ul>${x.attendus.map(a => `<li>${a}</li>`).join('')}</ul></div>${this.bareme(e)}</section>`;
+      <section class="carte"><h2>2. Passage, ${e.passage} min</h2><p style="margin-bottom:14px">Expose ton sujet debout et à voix haute, sans lire tes notes.</p><button class="btn" data-a="chrono" data-min="${e.passage}" data-id="${e.id}">Lancer le passage</button>${Oral.bloc(e)}<h2 style="margin-top:28px">3. Questions du jury</h2><div class="rich"><ul>${x.questions.map(q => `<li>${q}</li>`).join('')}</ul></div><div class="actions"><button class="btn orange" data-a="oral-corrige">Voir la correction</button><button class="btn gris" data-a="tirer" data-id="${e.id}">Changer de sujet</button></div></section></div>
+      <section class="carte" id="corrige" style="margin-top:var(--ecart)" hidden></section>`;
   },
 
   minuteur() {

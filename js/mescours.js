@@ -90,11 +90,29 @@ const Lecture = {
   },
 };
 
+/* Entraînements tirés d’une fiche personnelle : QCM, questions de cours et oral. Tout vient du cours. */
+function Entrainement(f) {
+  const T = h => sansHtml(h).replace(/\s+/g, ' ').trim(), o = { matiere: f.matiere, fiche: f.id, perso: true, source: 'Créé avec ton cours' }, doc = h => new DOMParser().parseFromString(h, 'text/html').body, uniq = l => [...new Set(l)];
+  const P = f.plan.map(p => { const d = doc(p.html); d.querySelectorAll('details').forEach(x => x.remove()); return { t: p.titre, h: d.innerHTML, l: [...d.querySelectorAll('li,p')].map(x => x.textContent.trim()).filter(x => x.length > 25) }; }).filter(p => p.l.length), Q = [], bon = (q, b, faux, explication) => { const a = uniq(faux.filter(x => x !== b)).sort((x, y) => Math.abs(x.length - b.length) - Math.abs(y.length - b.length)).slice(0, 3); if (a.length > 1) Q.push({ q, choix: [b, ...a], bonnes: [0], explication }); };
+  const defs = f.cartes.filter(c => c.q.startsWith('Définis : ')).map(c => [c.q.slice(10), c.r, c.r.replace(/^.*?\b(est|désigne|signifie|se définit comme|correspond à)\s+/, '')]);
+  defs.slice(0, 5).forEach(([m, r, d]) => bon(`Quelle est la définition de : ${m} ?`, d, defs.map(x => x[2]), r));
+  f.articles.slice(0, 12).forEach(a => { if (Q.length < 9 && a.texte.length < 330 && a.texte.split(a.ref).join('').length > 60) bon(`Quel texte est cité pour cette règle ? « ${a.texte.split(a.ref).join('…')} »`, a.ref, f.articles.filter(x => !a.texte.includes(x.ref)).map(x => x.ref), a.texte); });
+  const NB = /\b(\d{1,3}|un|deux|trois|quatre|cinq|six|dix|quinze|vingt|trente)(\s(?:jours?|mois|ans?|années?|%|euros?))(?![\wà-ÿ])/i;
+  P.flatMap(p => p.l).filter(x => NB.test(x) && x.length < 300).slice(0, 4).forEach(x => { const m = x.match(NB), l = /^\d/.test(m[1]) ? [1, 2, 3, 5, 6, 10, 15, 30, 50].map(String) : ['deux', 'trois', 'cinq', 'six', 'dix', 'trente']; const k = (l.indexOf(m[1].toLowerCase()) + 1), a = [...l.slice(k), ...l].filter(y => y !== m[1].toLowerCase()).slice(0, 3); Q.push({ q: `Complète : « ${esc(x.replace(NB, '…$2'))} »`, choix: [m[1], ...a], bonnes: [0], explication: esc(x) }); });
+  if (P.length > 2) P.forEach(p => { const x = p.l.find(y => y.length > 50 && y.length < 280); if (x && Q.length < 15) bon(`Dans quelle partie du cours se trouve cette idée ? « ${esc(x)} »`, p.t, P.map(y => y.t), `Elle est dans « ${p.t} ».`); });
+  const R = [], bar = l => l.map(([critere, points]) => ({ critere, points }));
+  if (Q.length > 2) R.push(CD.melanger({ ...o, id: f.id + '-qcm', type: 'qcm', titre: `QCM : ${f.titre}`, duree: Math.max(3, Q.length), questions: Q }));
+  const qu = (n, titre, en, c) => R.push({ ...o, id: `${f.id}-q${n}`, type: 'question', titre, duree: n ? 20 : 45, enonce: `<p><strong>${en}</strong></p><p>Définis les notions, donne les règles avec leurs textes, puis un exemple. Annonce un plan.</p>`, corrige: c, bareme: bar([['Définitions et textes exacts', 5], ['Règles et conditions complètes', 8], ['Jurisprudence ou exemples', 3], ['Plan apparent et réponse claire', 4]]) });
+  if (P.length) qu(0, `Question de synthèse : ${f.titre}`, `Présente l’essentiel : ${f.titre}.`, P.map(p => ({ titre: p.t, html: p.h }))); if (P.length > 1) P.filter(p => p.l.length > 1).slice(0, 6).forEach((p, i) => qu(i + 1, p.t, `${p.t} : explique cette partie du cours.`, [{ titre: 'Ce qu’il faut dire', html: p.h }]));
+  const S = P.filter(p => p.l.length > 1).slice(0, 12).map(p => ({ sujet: p.t, attendus: p.l.slice(0, 6).map(esc), questions: defs.filter(d => p.l.some(x => esc(x).includes(d[1]))).slice(0, 2).map(d => `Comment définis-tu : ${d[0]} ?`).concat('Quel exemple concret peux-tu donner ?') }));
+  if (S.length) R.push({ ...o, id: f.id + '-oral', type: 'oral', titre: `Oral : ${f.titre}`, preparation: 10, passage: 5, duree: 15, sujets: S, bareme: bar([['Introduction : définition, texte, annonce du plan', 5], ['Points attendus présents', 8], ['Illustration par un arrêt ou un exemple', 3], ['Voix, rythme et réponses au jury', 4]]) });
+  return R;
+}
 const MesCours = {
   /* Construit une fiche complète à partir du texte structuré. Tout vient du cours : rien n’est inventé. */
   fiche(c) {
     const gras = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^([^:.]{3,48}) :/, '<strong>$1 :</strong>'), S = []; let s = null;
-    c.texte.split('\n').map(x => x.trim()).filter(Boolean).forEach(x => { const h = x.match(/^(#{1,3})\s+(.+)/); if (h && (h[1].length === 1 || !s)) { const d = S.slice(-4).find(y => y.t === h[2]); if (d) s = d; else S.push(s = { t: h[2], l: [] }); } else { if (!s) S.push(s = { t: 'L’essentiel', l: [] }); s.l.push(h ? '## ' + h[2] : x); } });
+    (/^#/m.test(c.texte) ? c.texte : Lecture.structurer(c.texte)).split('\n').map(x => x.trim()).filter(Boolean).forEach(x => { const h = x.match(/^(#{1,3})\s+(.+)/); if (h && (h[1].length === 1 || !s)) { const d = S.slice(-4).find(y => y.t === h[2]); if (d) s = d; else S.push(s = { t: h[2], l: [] }); } else { if (!s) S.push(s = { t: 'L’essentiel', l: [] }); s.l.push(h ? '## ' + h[2] : x); } });
     const pl = S.filter(x => x.l.length), html = l => { let h = '', u = false; l.forEach(x => { const p = x.startsWith('- '); if (p !== u) { h += p ? '<ul>' : '</ul>'; u = p; } h += p ? `<li>${gras(x.slice(2))}</li>` : x.startsWith('## ') ? `<h4>${esc(x.slice(3))}</h4>` : `<p>${gras(x)}</p>`; }); return h + (u ? '</ul>' : ''); };
     const corps = pl.flatMap(x => x.l.filter(y => !y.startsWith('## ')).map(y => y.replace(/^- /, '').replace(/\*\*/g, ''))), ph = corps.flatMap(x => x.split(/(?<=[a-zà-ÿ0-9»)]{3}[.!?])\s+(?=[A-ZÀ-Ý«])/)).map(x => x.trim()).filter(x => x.length > 30 && x.length < 330), uniq = l => [...new Set(l)];
     const cle = ph.map((x, i) => [x, (/\b(principe|règle|condition|il faut|doit|doivent|obligatoire|à retenir|important|essentiel|interdit|sanction|effet)\b/i.test(x) ? 3 : 0) + (/\b(art\.|article)/i.test(x) ? 2 : 0) + (/\b(est|sont) (?:un|une|le|la|les|des|celui|celle)\b/i.test(x) ? 2 : 0) - i / ph.length]).sort((a, b) => b[1] - a[1]), ret = uniq(cle.filter(x => x[1] > 1).map(x => x[0])).slice(0, 8);
@@ -102,15 +120,24 @@ const MesCours = {
     const defs = uniq(ph).map(x => x.match(/^(?:(?:L[ea]s?|Un|Une)\s+|L[’'])?([^,.;:]{3,60}?)\s+(?:est|désigne|signifie|se définit comme|correspond à)\s+(?=(?:un|une|le|la|l[’']|des|celui|celle|ce)\b)(.{15,})$/i)).filter(m => m && !/^(il|elle|ce|cela|on|qui|où)\b/i.test(m[1])).slice(0, 10).map(m => ({ q: `Définis : ${esc(m[1])}`, r: esc(m[0]) }));
     const rA = /\bart(?:icles?|\.)\s+(?:[LRD]\.?\s?)?\d[\d-]*(?:\s(?:et s\.|al\. ?\d))?(?:\s(?:du\s)?(?:[Cc]ode\s(?:de la |de |des |du )?[a-zà-ÿ]+(?: [a-zà-ÿ]+)?|C\. ?[a-zéè]+\.?|CPC|CPI|CMF|CGI|LPF|CPP))?/g, rJ = /\b(?:Cass\.|Ch\. mixte|Ass\. plén\.|Civ\. [123](?:re|e)|Com\.|Soc\.|Crim\.|CJ[CU]E|CEDH|Cons\. const\.|CE)[, ].{0,30}?\b\d{1,2}(?:er)? [a-zéû]+\.? \d{4}(?:[^.;()]{0,40}?n°\s?[\d‑.-]+)?/g;
     const autour = r => { const v = {}; ph.concat(corps).forEach(x => (x.match(r) || []).forEach(y => { v[y.trim()] ||= x.length > 420 ? x.slice(0, 417) + '…' : x; })); return Object.entries(v).slice(0, 25); };
+    const poids = x => (/\b(principe|règle|condition|il faut|doit|doivent|obligatoire|à retenir|important|essentiel|interdit|sanction|effet|exception|toutefois|sauf|délai)\b/i.test(x) ? 3 : 0) + (/\b(art\.|articles? |Cass|CJUE|CJCE|Civ\.|Com\.)/.test(x) ? 2 : 0) + (/\b(est|sont|désigne) (?:un|une|le|la|les|des|celui|celle)\b/i.test(x) ? 4 : 0) + (/\d/.test(x) ? .5 : 0);
+    const nm = x => x.split(/\s+/).length, synth = l => {
+      const u = []; let h = null; l.forEach(x => { if (x.startsWith('## ')) { h = x; return; } const p = x.startsWith('- '), y = x.replace(/^- /, ''); (p || nm(y) < 34 ? [y] : y.split(/(?<=[a-zà-ÿ0-9»)]{3}[.!?])\s+(?=[A-ZÀ-Ý«])/)).forEach((z, i) => u.push({ z, h, i: u.length, s: poids(z) + (i ? 0 : 1) + (p ? .5 : 0) + (z.length > 330 ? -1 : 0) })); });
+      const tot = u.reduce((s, x) => s + nm(x.z), 0); if (tot < 90) return { l, court: false };
+      const max = Math.max(80, Math.min(170, tot * .4)); let n = 0; const g = new Set(); [...u].sort((a, b) => b.s - a.s || a.i - b.i).forEach(x => { const w = nm(x.z); if (g.size < 2 || n + w <= max) { g.add(x); n += w; } });
+      const o = []; let d = null; u.filter(x => g.has(x)).forEach(x => { if (x.h && x.h !== d) o.push(x.h); d = x.h; o.push('- ' + x.z); }); return { l: o, court: true };
+    };
+    const parts = pl.map(x => ({ x, s: synth(x.l) }));
     const mots = corps.join(' ').split(/\s+/).length;
     const q = pl.slice(0, 8).map(x => ({ q: `Que dis-tu sur : ${esc(x.t)} ?`, r: esc((x.l.find(y => !y.startsWith('## ')) || '').replace(/^- /, '').replace(/\*\*/g, '').slice(0, 320)) }));
-    return { id: c.id, matiere: c.matiere, perso: true, titre: esc(c.titre), duree: Math.max(2, Math.round(mots / 190)), resume: `Fiche créée avec ton cours : ${pluriel(pl.length, 'partie')}, ${mots.toLocaleString('fr-FR')} mots.`, source: 'Ton cours. Relis la fiche : le classement est automatique.',
-      plan: pl.map(x => ({ titre: esc(x.t), html: html(x.l) })), aRetenir: ret.map(esc), articles: autour(rA).map(([ref, t]) => ({ ref: esc(ref), texte: esc(t) })), arrets: autour(rJ).map(([ref, t]) => ({ ref: esc(ref), portee: esc(t) })), pieges: pieges.map(esc), cartes: defs.concat(q) };
+    return { id: c.id, matiere: c.matiere, perso: true, titre: esc(c.titre), duree: Math.max(2, Math.round(parts.reduce((s, p) => s + nm(p.s.l.join(' ')), 0) / 150)), resume: `L’essentiel de ton cours en ${pluriel(pl.length, 'partie')}. Le texte complet (${mots.toLocaleString('fr-FR')} mots) reste sous chaque partie.`, source: 'Ton cours. Relis la fiche : le classement est automatique.',
+      plan: parts.map(({ x, s }) => ({ titre: esc(x.t), html: html(s.l) + (s.court ? `<details class="complet"><summary>Voir le cours complet</summary>${html(x.l)}</details>` : '') })), aRetenir: ret.map(esc), articles: autour(rA).map(([ref, t]) => ({ ref: esc(ref), texte: esc(t) })), arrets: autour(rJ).map(([ref, t]) => ({ ref: esc(ref), portee: esc(t) })), pieges: pieges.map(esc), cartes: defs.concat(q) };
   },
+  exercices: f => Entrainement(f),
   liste: () => (Donnees.compte() && Donnees.data().cours || []).filter(c => c && /^perso-[\w-]+$/.test(c.id) && typeof c.texte === 'string'),
   charger() { // les fiches personnelles rejoignent les autres fiches le temps de la session
     const l = this.liste(), k = JSON.stringify(l.map(c => [c.id, c.maj])) + (Donnees.compte()?.email || ''); if (k === this.k) return; this.k = k;
-    CD.fiches = CD.fiches.filter(f => !f.perso); l.forEach(c => { try { CD.fiches.push(this.fiche({ ...c, titre: String(c.titre), matiere: CD.matieres.some(m => m.id === c.matiere) ? c.matiere : CD.matieres[0].id })); } catch (e) { console.error(e); } });
+    CD.fiches = CD.fiches.filter(f => !f.perso); CD.exercices = CD.exercices.filter(e => !e.perso); l.forEach(c => { try { const f = this.fiche({ ...c, titre: String(c.titre), matiere: CD.matieres.some(m => m.id === c.matiere) ? c.matiere : CD.matieres[0].id }); CD.fiches.push(f); CD.exercices.push(...this.exercices(f)); } catch (e) { console.error(e); } });
   },
 };
 Vues['mes-cours'] = (id) => {
