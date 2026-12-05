@@ -1,7 +1,7 @@
 /* Guide d’utilisation dans le site : accueil, rubriques, recherche et FAQ.
    Le contenu vient de contenu/guide.js, la même source que le PDF (outils/guide). Rien n’est écrit ici en dur. */
 const Guide = (() => {
-  const G = () => CD.guide, PDF = 'Guide_utilisateur_Campus_Droit.pdf';
+  const G = () => ({ ...CD.guide, rubriques: CD.guide.rubriques.filter(r => !r.si || r.si === 'notifications' && Notifs.ouvert()) }), PDF = 'Guide_utilisateur_Campus_Droit.pdf';
   const rub = id => G().rubriques.find(r => r.id === id);
   const cat = id => G().categories.find(c => c[0] === id);
   const ordre = () => G().categories.flatMap(([c]) => G().rubriques.filter(r => r.cat === c));

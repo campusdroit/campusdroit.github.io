@@ -567,6 +567,32 @@ CD.guide = {
 
     /* ---------------- Aide ---------------- */
     {
+      id: 'notifications', cat: 'aide', si: 'notifications', titre: 'Recevoir des notifications',
+      resume: 'Rappels de ton planning, encouragements et objectif de la semaine, même site fermé.',
+      blocs: [
+        ['ou', '**Paramètres**, carte **Mes notifications**.'],
+        ['p', 'Les notifications sont **facultatives**. Tu peux recevoir trois sortes de messages : les **rappels de ton planning** (un cours, une séance de révision, la veille et le jour d’un examen), des **encouragements** bienveillants, et un **point sur ton objectif de la semaine**. Tu choisis les jours, les heures, la fréquence des encouragements et le délai des rappels.'],
+        ['h', 'Les activer'],
+        ['etapes', [
+          'Touche **Activer les notifications**. Ton navigateur te demande l’autorisation : choisis **Autoriser**.',
+          'Touche **Régler** pour choisir ce que tu veux recevoir, les jours et les heures.',
+          'Touche **Tester**, puis **Tester application fermée** : ferme CampusDroit et attends 2 à 7 minutes. Une notification « Test réussi » doit apparaître.',
+        ]],
+        ['h', 'Sur quels appareils ?'],
+        ['liste', [
+          '**iPhone et iPad** : seulement avec l’application installée sur l’écran d’accueil, avec iOS ou iPadOS 16.4 ou plus récent. Installe d’abord CampusDroit (voir [[application|Installer l’application]]), ouvre-le depuis son icône, puis active les notifications.',
+          '**Android** : avec Chrome, Edge, Firefox ou Samsung Internet, sur le site ou dans l’application installée.',
+          '**Ordinateur** : avec Chrome, Edge, Firefox ou Safari. Le navigateur doit être ouvert (sa fenêtre peut être fermée sur Mac) pour que les notifications arrivent.',
+        ]],
+        ['p', 'Les notifications sont liées à **cet appareil et ce navigateur**. Active-les sur chaque appareil où tu veux les recevoir.'],
+        ['h', 'Mettre en pause ou arrêter'],
+        ['p', 'Dans **Régler**, le choix **Pause** suspend tout pendant 1 jour, 3 jours ou une semaine. **Désactiver** arrête les notifications sur cet appareil et supprime ton abonnement du service d’envoi. Tu peux aussi les couper à tout moment dans les réglages de ton appareil.'],
+        ['h', 'Tes données'],
+        ['p', 'Le texte des notifications est préparé **sur ton appareil**. Le service d’envoi reçoit seulement un identifiant tiré au hasard, l’adresse d’abonnement de ton navigateur et les heures auxquelles te prévenir : **ni ton nom, ni ton adresse e-mail, ni tes fiches, tes cours ou ton planning**. Voir [[confidentialite|Confidentialité et données personnelles]].'],
+        ['attention', 'Rien ne s’affiche ? Vérifie que les notifications de CampusDroit sont autorisées dans les réglages de ton appareil, et que le mode **Concentration** ou **Ne pas déranger** est coupé. Une notification peut arriver avec quelques minutes de retard.'],
+      ],
+    },
+    {
       id: 'soutenir', cat: 'aide', titre: 'Soutenir CampusDroit avec Wero',
       resume: 'Faire une contribution libre et facultative, si tu le souhaites.',
       blocs: [

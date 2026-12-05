@@ -30,6 +30,7 @@ const App = (() => {
       <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
   }
   function rendre() {
+    Notifs.planifier(); // met à jour les rappels prévus (connexion, déconnexion, planning, réglages)
     Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide' || route().p === 'soutenir' && Soutien.ouvert()) && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
     MesCours.charger(); const { p, id, q } = route(), neuf = location.hash !== dernierHash; dernierHash = location.hash;
     $('#racine').innerHTML = cadre();
@@ -124,9 +125,9 @@ const App = (() => {
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
     'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A);
+  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A);
   const F = {
-    ...Admin.F, ...Parcours.F,
+    ...Admin.F, ...Parcours.F, ...Notifs.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!Donnees.compte().demo) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); } Donnees.maj(d => { d.objectif = +v.objectif; }); rendre(); toast('Modifications enregistrées'); },

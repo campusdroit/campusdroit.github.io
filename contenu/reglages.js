@@ -11,4 +11,9 @@ CD.reglages = {
     lien: 'https://share.wero-wallet.eu/p/1/c/ckvvDMWfDk',
     qr: 'img/wero-qr.jpg',
   },
+  // Notifications : adresse du petit serveur d’envoi (dossier outils/notifications), par exemple https://campusdroit-notifs.xxx.workers.dev
+  // Sans adresse, la rubrique « Mes notifications » n’apparaît pas.
+  notifications: {
+    serveur: '',
+  },
 };

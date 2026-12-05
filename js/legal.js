@@ -7,8 +7,8 @@ const Legal = (() => {
   const txt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\[(.+?)\]\(((?:#\/|https:\/\/)[^)\s]+)\)/g, (_, t, h) => `<a href="${h}"${h[0] === '#' ? '' : ' target="_blank" rel="noopener"'}>${t}</a>`)
     .replace(/\{\{(\w+)\}\}/g, (_, k) => L().editeur[k] ? esc(L().editeur[k]) : `<mark class="acompleter">À compléter : ${ACOMPLETER[k] || k}</mark>`);
-  /* ['si', 'soutien', [...]] : affiché seulement quand les contributions sont ouvertes */
-  const bloc = ([t, a, b]) => t === 'si' ? (a === 'soutien' && Soutien.ouvert() ? b.map(bloc).join('') : '') : t === 'h' ? `<h2>${esc(a)}</h2>` : t === 'p' ? `<p>${txt(a)}</p>` : t === 'liste' ? `<ul>${a.map(x => `<li>${txt(x)}</li>`).join('')}</ul>`
+  /* ['si', 'soutien', [...]] : affiché seulement quand les contributions sont ouvertes ; ['si', 'notifications', …] : quand le serveur d’envoi est réglé */
+  const bloc = ([t, a, b]) => t === 'si' ? ((a === 'soutien' && Soutien.ouvert() || a === 'notifications' && Notifs.ouvert()) ? b.map(bloc).join('') : '') : t === 'h' ? `<h2>${esc(a)}</h2>` : t === 'p' ? `<p>${txt(a)}</p>` : t === 'liste' ? `<ul>${a.map(x => `<li>${txt(x)}</li>`).join('')}</ul>`
     : t === 'encart' ? `<div class="gd-enc gd-conseil"><strong>${esc(a)}</strong><p>${txt(b)}</p></div>` : t === 'attention' ? `<div class="gd-enc gd-attention"><strong>Attention</strong><p>${txt(a)}</p></div>` : '';
   const pied = () => `<footer class="pied-legal"><a href="#/confidentialite">Confidentialité</a><a href="#/mentions-legales">Mentions légales</a><a href="#/cgu">Conditions d’utilisation</a><a href="#/aide">Contact</a>${Soutien.ouvert() ? '<a href="#/soutenir">Soutenir le projet</a>' : ''}</footer>`;
   function vue(id) {

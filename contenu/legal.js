@@ -46,6 +46,9 @@ CD.legal = {
         ['si', 'soutien', [['liste', [
           '**Contribution volontaire — Wero** (service de paiement de la European Payments Initiative). Uniquement si tu choisis de contribuer : le bouton ou le QR code t’envoie vers Wero, et le paiement se fait dans ton application bancaire. **CampusDroit ne demande, ne reçoit et n’enregistre aucune donnée** pour cela. Comme pour tout virement, l’éditrice reçoit la somme sur son compte Revolut avec les informations transmises par Wero et ta banque (en général ton nom et ton éventuel message). Wero et ta banque appliquent leurs propres politiques de confidentialité.',
         ]]]],
+        ['si', 'notifications', [['liste', [
+          '**Notifications — Cloudflare** (Cloudflare, Inc., serveurs aux États-Unis et en Europe) **et le service de notification de ton appareil** (Apple, Google, Mozilla ou Microsoft). Uniquement si tu actives les notifications. Le service d’envoi de CampusDroit, hébergé chez Cloudflare, reçoit **seulement** : un identifiant tiré au hasard, l’adresse d’abonnement créée par ton navigateur et la liste des heures auxquelles te prévenir. Il ne reçoit **ni ton nom, ni ton adresse e-mail, ni le titre de tes événements, ni tes fiches, tes cours ou tes notes**. Il envoie un simple signal sans texte : le message est écrit par ton appareil lui-même. Comme pour toute connexion, ton adresse IP est vue au moment de l’envoi. Quand tu désactives les notifications, ces informations sont supprimées ; un abonnement qui n’est plus utilisé est effacé au bout de 45 jours.',
+        ]]]],
         ['p', 'Ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Leurs propres politiques de confidentialité s’appliquent.'],
         ['p', 'Les messages reçus par e-mail sont conservés par l’éditrice pendant {{conservation}}, puis supprimés.'],
 
@@ -60,6 +63,7 @@ CD.legal = {
           'Message du formulaire : répondre à ta question et améliorer le site, parce que tu as choisi de l’envoyer.',
           'Données techniques chez l’hébergeur : afficher le site et assurer sa sécurité.',
         ]],
+        ['si', 'notifications', [['p', 'Informations du service de notifications : t’envoyer les rappels que tu as demandés, aux heures que tu as choisies. Elles ne servent à rien d’autre.']]],
         ['si', 'soutien', [['p', 'Informations reçues avec une contribution (par Wero) : recevoir ta contribution volontaire, à ta demande. Elles ne servent à rien d’autre et ne sont pas réunies dans un fichier de contributeurs.']]],
         ['p', 'Tes données ne sont **ni vendues, ni louées, ni utilisées à des fins publicitaires ou de suivi marketing**.'],
 

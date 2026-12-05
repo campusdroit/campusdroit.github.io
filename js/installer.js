@@ -19,5 +19,5 @@ const Installer = (() => {
   }
   const indice = () => autonome() && ios() ? '<p class="nb g" style="margin-top:14px">Tu avais déjà un compte dans Safari ? L’application a sa propre mémoire. Crée ton compte ici, puis importe ta sauvegarde dans Paramètres.</p>' : '';
   async function installer() { if (!invite) return; invite.prompt(); const r = await invite.userChoice.catch(() => null); invite = null; App.rendre(); if (r?.outcome === 'accepted') toast('CampusDroit est installé'); }
-  return { carte, indice, installer, autonome };
+  return { carte, indice, installer, autonome, ios };
 })();

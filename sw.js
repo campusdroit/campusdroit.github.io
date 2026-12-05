@@ -1,7 +1,26 @@
 /* CampusDroit installable : ce fichier ne touche jamais aux comptes ni aux données de révision (elles restent dans le navigateur).
    Il garde seulement une copie des fichiers publics du site, pour ouvrir l'application sans connexion.
    Règle : le réseau d'abord. En ligne, l'étudiant reçoit toujours la dernière version publiée ; la copie ne sert que hors connexion. */
-const CACHE = 'campusdroit-fichiers';
+const CACHE = 'campusdroit-fichiers', NOTIFS = 'campusdroit-notifs';
+
+/* Notifications : le serveur envoie un simple « réveil », sans texte. Le texte vient de la copie locale préparée par js/notifs.js. */
+self.addEventListener('push', e => e.waitUntil((async () => {
+  const c = await caches.open(NOTIFS), u = new URL('notifs-miroir.json', self.registration.scope).href, r = await c.match(u);
+  const m = r ? await r.json().catch(() => ({})) : {}, now = Date.now(), vus = m.vus || [];
+  const l = (m.l || []).filter(x => x.t <= now + 5 * 6e4 && x.t >= now - 3 * 36e5 && !vus.includes(x.t)).slice(-3);
+  if (!l.length) l.push({ t: 0, titre: 'CampusDroit', corps: 'C’est le moment de reprendre tes révisions.', url: '#/' });
+  await c.put(u, new Response(JSON.stringify({ ...m, vus: vus.concat(l.map(x => x.t)).slice(-60) }), { headers: { 'Content-Type': 'application/json' } }));
+  await Promise.all(l.map(x => self.registration.showNotification(x.titre, { body: x.corps, icon: 'img/app/icon-192.png', tag: 'cd-' + (x.t || now), data: { url: x.url } })));
+})()));
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const h = /^#\/[\w/-]*$/.test(e.notification.data?.url || '') ? e.notification.data.url : '#/';
+  e.waitUntil((async () => {
+    const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
+    if (w) { await w.focus().catch(() => {}); w.postMessage({ ouvrir: h }); return; }
+    await self.clients.openWindow(new URL(h, self.registration.scope).href);
+  })());
+});
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE), r = await fetch('./', { cache: 'no-cache' });
@@ -12,7 +31,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+  for (const k of await caches.keys()) if (k !== CACHE && k !== NOTIFS) await caches.delete(k);
   await self.clients.claim();
 })()));
 
