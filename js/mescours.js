@@ -11,12 +11,17 @@ const Lecture = {
       if (nom === 'word/document.xml') { const o = v.getUint32(p + 42, true), d = o + 30 + v.getUint16(o + 26, true) + v.getUint16(o + 28, true), z = b.subarray(d, d + v.getUint32(p + 20, true)); xml = new TextDecoder().decode(v.getUint16(p + 10, true) ? await this.inflate(z, 'deflate-raw') : z); }
       p += 46 + n + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
     }
-    const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', g = (x, t) => [...x.getElementsByTagNameNS(W, t)];
-    return g(new DOMParser().parseFromString(xml, 'text/xml'), 'p').map(x => {
-      const t = [...x.getElementsByTagNameNS(W, '*')].map(n => n.localName === 't' ? n.textContent : n.localName === 'tab' || n.localName === 'br' ? ' ' : '').join('').trim(), s = g(x, 'pStyle')[0]?.getAttributeNS(W, 'val') || '';
-      if (!t) return ''; const h = s.match(/(?:heading|titre)\s?(\d)/i);
-      return h ? '#'.repeat(Math.min(3, +h[1])) + ' ' + t : g(x, 'numPr').length ? '- ' + t : t;
-    }).join('\n');
+    const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', g = (x, t) => [...x.getElementsByTagNameNS(W, t)], val = e => e?.getAttributeNS(W, 'val') || '';
+    const runs = p => { let o = ''; for (const r of g(p, 'r')) { const pr = g(r, 'rPr')[0], on = t => { const e = pr && g(pr, t)[0]; return !!e && !/^(0|false|none)$/.test(val(e)); }; let s = ''; for (const n of r.childNodes) s += n.localName === 't' ? n.textContent : n.localName === 'tab' || n.localName === 'br' ? ' ' : ''; if (!s.trim()) { o += s; continue; } o += on('b') ? s.replace(/^(\s*)(.*?)(\s*)$/, '$1**$2**$3') : on('i') ? s.replace(/^(\s*)(.*?)(\s*)$/, '$1*$2*$3') : s; } return o.replace(/\*\*(\s*)\*\*/g, '$1').replace(/(?<!\*)\*(\s*)\*(?!\*)/g, '$1').replace(/\s+/g, ' ').trim(); };
+    const items = [], va = n => { for (const c of n.children) {
+      if (c.localName === 'p') { const t = runs(c); if (!t) continue; const s = val(g(c, 'pStyle')[0]), h = s.match(/^(?:heading|titre|title)\s?(\d)?$/i), ol = g(c, 'outlineLvl')[0], niv = h ? +(h[1] || 1) : ol ? +val(ol) + 1 : 0, nu = t.replace(/\*+/g, '');
+        items.push({ t, nu, niv: niv && niv < 10 && nu.length < 220 ? Math.min(6, niv) : 0, li: g(c, 'numPr').length > 0, gras: /^\*\*[^*]+\*\*$/.test(t) && nu.length < 120 && !/[.,;:]$/.test(nu) }); }
+      else if (c.localName === 'tbl') g(c, 'tr').forEach(tr => { const l = [...tr.children].filter(x => x.localName === 'tc').map(tc => g(tc, 'p').map(runs).join(' ').replace(/\|/g, '/')); if (l.some(Boolean)) items.push({ tr: '| ' + l.join(' | ') + ' |' }); });
+      else if (['sdt', 'sdtContent', 'customXml', 'body'].includes(c.localName)) va(c);
+    } };
+    va(g(new DOMParser().parseFromString(xml, 'text/xml'), 'body')[0]);
+    const styles = items.some(i => i.niv), gras = items.filter(i => i.gras).length < items.length * .25;
+    return items.map(i => i.tr || (i.niv ? '#'.repeat(i.niv) + ' ' + i.nu : i.gras && gras && !i.li ? (styles ? '###### ' : '# ') + i.nu : i.li ? '- ' + i.t : i.t)).join('\n');
   },
   /* Texte d’un PDF : on décompresse chaque page et on traduit ses polices. Un PDF scanné ne contient pas de texte. */
   async pdf(buf) {
@@ -32,7 +37,7 @@ const Lecture = {
     const ref = (d, k) => { const x = d.match(new RegExp('/' + k + '\\s*(\\d+) 0 R')); return x && O[x[1]]; };
     const dico = (d, k) => { const r = ref(d, k); if (r) return r.d; const i = d.search(new RegExp('/' + k + '\\s*<<')); if (i < 0) return ''; let j = d.indexOf('<<', i), n = 0, a = j; do { if (d.startsWith('<<', j)) { n++; j += 2; } else if (d.startsWith('>>', j)) { n--; j += 2; } else j++; } while (n && j < d.length); return d.slice(a, j); };
     const polices = {}, police = async id => {
-      if (id in polices) return polices[id]; const d = O[id]?.d || '', u = ref(d, 'ToUnicode'), e = /MacRoman/.test(d) || /MacRoman/.test(ref(d, 'Encoding')?.d || '') ? 'macintosh' : 'windows-1252', P = polices[id] = { n: /\/Type0/.test(d) ? 2 : 1, m: null, e: new TextDecoder(e) }; if (!u) return P;
+      if (id in polices) return polices[id]; const d = O[id]?.d || '', u = ref(d, 'ToUnicode'), e = /MacRoman/.test(d) || /MacRoman/.test(ref(d, 'Encoding')?.d || '') ? 'macintosh' : 'windows-1252', P = polices[id] = { n: /\/Type0/.test(d) ? 2 : 1, m: null, e: new TextDecoder(e), b: /\/BaseFont\s*\/[^\s/<>]*?(?:Bold|Black|Heavy|Semibold|SemiBold|Demi|Gras)/i.test(d) }; if (!u) return P;
       const t = lat(await flux(u.d, u.deb)), M = P.m = {}, ch = h => h.replace(/\s/g, '').match(/.{4}/g)?.map(x => String.fromCharCode(parseInt(x, 16))).join('') || '', N = h => parseInt(h, 16);
       for (const [, z] of t.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) for (const [, a, c] of z.matchAll(/<([\da-f]+)>\s*<([\da-f\s]+)>/gi)) M[N(a)] = ch(c);
       for (const [, z] of t.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) for (const [, a, c, x, l] of z.matchAll(/<([\da-f]+)>\s*<([\da-f]+)>\s*(?:<([\da-f\s]+)>|\[([^\]]*)\])/gi)) { if (l) [...l.matchAll(/<([\da-f]+)>/gi)].forEach((y, i) => { M[N(a) + i] = ch(y[1]); }); else { const q = ch(x), k = q.charCodeAt(q.length - 1); for (let i = N(a); i <= N(c) && i - N(a) < 65536; i++) M[i] = q.slice(0, -1) + String.fromCharCode(k + i - N(a)); } }
@@ -44,14 +49,14 @@ const Lecture = {
       const F = {}; for (const [, n, id] of dico(res, 'Font').matchAll(/\/([^\s/<>[\]]+)\s+(\d+) 0 R/g)) F[n] = await police(id);
       const c = pg.d.match(/\/Contents\s*(?:\[([^\]]*)\]|(\d+) 0 R)/); if (!c) continue;
       let t = ''; for (const [, id] of (c[1] || c[2] + ' 0 R').matchAll(/(\d+) 0 R/g)) if (O[id]?.deb) t += lat(await flux(O[id].d, O[id].deb)) + '\n';
-      let po = { n: 1 }, x = 0, y = 0, lx = 0, ly = 0, E = 1, L = 0, out = []; const dec = u => { const ansi = po.e || A0; if (po.m) { let r = ''; for (let i = 0; i < u.length; i += po.n) r += po.m[po.n === 2 ? u[i] << 8 | u[i + 1] : u[i]] ?? (po.n === 1 ? ansi.decode(u.subarray(i, i + 1)) : ''); return r; } return po.n === 2 ? '' : ansi.decode(u); };
+      let po = { n: 1 }, fs = 12, x = 0, y = 0, lx = 0, ly = 0, E = 1, L = 0, out = []; const dec = u => { const ansi = po.e || A0; if (po.m) { let r = ''; for (let i = 0; i < u.length; i += po.n) r += po.m[po.n === 2 ? u[i] << 8 | u[i + 1] : u[i]] ?? (po.n === 1 ? ansi.decode(u.subarray(i, i + 1)) : ''); return r; } return po.n === 2 ? '' : ansi.decode(u); };
       const chaine = z => { if (z[0] === '<') { const h = z.slice(1, -1).replace(/\s/g, ''); return dec(Uint8Array.from((h.length % 2 ? h + '0' : h).match(/../g) || [], q => parseInt(q, 16))); } return dec(oct(z.slice(1, -1).replace(/\\(\d{1,3}|\r?\n|[\s\S])/g, (_, q) => /^\d/.test(q) ? String.fromCharCode(parseInt(q, 8)) : ({ n: '\n', r: '\r', t: '\t', b: '\b', f: '\f' })[q] ?? (/\n/.test(q) ? '' : q)))); };
-      let M = [1, 0, 0, 1, 0, 0]; const Q = [], ajoute = v => { if (v) out.push([M[1] * x + M[3] * y + M[5], M[0] * x + M[2] * y + M[4], v]); }, pile = [];
+      let M = [1, 0, 0, 1, 0, 0]; const Q = [], ajoute = v => { if (v) out.push([M[1] * x + M[3] * y + M[5], M[0] * x + M[2] * y + M[4], v, fs * Math.abs(E || 1) * Math.hypot(M[2], M[3]), !!po.b]); }, pile = [];
       for (const [k] of t.matchAll(/\((?:\\[\s\S]|[^\\()]|\((?:\\[\s\S]|[^\\()])*\))*\)|<<|>>|<[\da-fA-F\s]*>|\[|\]|\/[^\s/<>[\]()]*|[-+]?\d*\.?\d+|[A-Za-z'"*]+\d?/g)) {
         if (/^[(<[\]/\d.+-]/.test(k) && k !== '<<') { pile.push(k); continue; }
         const n = pile.slice(-6).map(Number);
         if (k === 'q') Q.push(M); else if (k === 'Q') M = Q.pop() || M; else if (k === 'cm') { const [a, b2, c2, d, e, f] = n; M = [a * M[0] + b2 * M[2], a * M[1] + b2 * M[3], c2 * M[0] + d * M[2], c2 * M[1] + d * M[3], e * M[0] + f * M[2] + M[4], e * M[1] + f * M[3] + M[5]]; }
-        else if (k === 'Tf') po = F[(pile.at(-2) || '').slice(1)] || { n: 1 };
+        else if (k === 'Tf') { po = F[(pile.at(-2) || '').slice(1)] || { n: 1 }; fs = Math.abs(+pile.at(-1)) || fs; }
         else if (k === 'BT') { x = y = lx = ly = 0; E = 1; } else if (k === 'Tm') { lx = x = n[4]; ly = y = n[5]; E = n[3] || 1; }
         else if (k === 'Td' || k === 'TD') { lx = x = lx + pile.at(-2) * E; ly = y = ly + pile.at(-1) * E; if (k === 'TD') L = -pile.at(-1); }
         else if (k === 'TL') L = +pile.at(-1); else if (k === 'T*') { ly = y = ly - L * E; x = lx; }
@@ -59,9 +64,16 @@ const Lecture = {
         else if (k === 'TJ') { let r = ''; pile.slice(pile.lastIndexOf('[') + 1).forEach(z => { if (/^[(<]/.test(z)) r += chaine(z); else if (+z < -180) r += ' '; }); ajoute(r); x += .01; }
         pile.length = 0;
       }
-      let dy = null, l = ''; out.forEach(([a, , v]) => { if (dy !== null && Math.abs(a - dy) > 2.5) { lignes.push(l); if (Math.abs(a - dy) > 26) lignes.push(''); l = ''; } else if (l && !/\s$/.test(l) && /^[A-ZÀ-Ý]/.test(v) && /[.:;,]$/.test(l)) l += ' '; l += v; dy = a; }); lignes.push(l, '');
+      let dy = null, l = '', sz = 0, bo = true; const pousse = () => lignes.push({ t: l, s: sz, b: bo && /\S/.test(l) });
+      out.forEach(([a, , v, s, g]) => { if (dy !== null && Math.abs(a - dy) > 2.5) { pousse(); if (Math.abs(a - dy) > 26) lignes.push({ t: '' }); l = ''; sz = 0; bo = true; } else if (l && !/\s$/.test(l) && /^[A-ZÀ-Ý]/.test(v) && /[.:;,]$/.test(l)) l += ' '; l += v; if (v.trim()) { sz = Math.max(sz, s || 0); bo = bo && g; } dy = a; }); pousse(); lignes.push({ t: '' });
     }
-    return lignes.map(x => x.replace(/\s+/g, ' ').trim()).join('\n');
+    // titres repérés par la taille (trois niveaux au plus), puis par le gras si le cours n’en abuse pas
+    const L = lignes.map(o => ({ ...o, t: (o.t || '').replace(/\s+/g, ' ').trim() })), cle = s => Math.round(s * 2) / 2, poids = {}, puce = /^[•●▪◦‣·➢➔→–—-]\s/;
+    L.forEach(o => { if (o.t && o.s) poids[cle(o.s)] = (poids[cle(o.s)] || 0) + o.t.length; });
+    const corps = +(Object.entries(poids).sort((a, b) => b[1] - a[1])[0] || [0])[0], titre = o => o.t.length <= 140 && /[A-Za-zÀ-ÿ]{3}/.test(o.t) && !puce.test(o.t) && !/[,;]$/.test(o.t) && !/^\d+$/.test(o.t) && !/^(?:vu\b|attendu|considérant|mais attendu|[«"“])/i.test(o.t);
+    const tailles = [...new Set(L.filter(o => o.t && corps && o.s >= corps * 1.15 && titre(o)).map(o => cle(o.s)))].sort((a, b) => b - a).slice(0, 3);
+    const nb = L.filter(o => o.t).length, gras = new Set(L.filter(o => o.t && o.b && Math.abs(o.s - corps) < 1 && o.t.length < 110 && titre(o) && !/[.:]$/.test(o.t))), okGras = gras.size < nb * .2;
+    return L.map(o => { if (!o.t) return ''; const i = tailles.indexOf(cle(o.s || 0)); return i >= 0 && titre(o) ? '#'.repeat(i + 1) + ' ' + o.t : okGras && gras.has(o) && titre(o) ? '#'.repeat(Math.min(tailles.length + 1, 4)) + ' ' + o.t : o.t; }).join('\n');
   },
   async fichier(f) {
     if (f.size > 25e6) throw Error('Ce fichier dépasse 25 Mo. Découpe-le par chapitre.');
@@ -70,18 +82,26 @@ const Lecture = {
     if (t.replace(/\s/g, '').length < 80) throw Error('Aucun texte trouvé. Si c’est un document scanné, copie son texte à la main.');
     return this.structurer(t);
   },
+  /* Ligatures mal traduites par certains PDF de Word : « ti » devient 2, *, ;, < ou -, « tt » devient V ou C
+     (« déclara2on », « garan-e », « AVendu », « meCre »). On ne répare que si le document en contient plusieurs. */
+  reparer(t) {
+    const n = (t.match(/[a-zà-ÿ][<;*0-9][a-zà-ÿ]/g) || []).length + (t.match(/[a-zà-ÿ][VC][a-zà-ÿ]/g) || []).length + (t.match(/[a-zà-ÿ][.E](?:on|ons|onnel|onnelle|onnelles)\b/g) || []).length + (t.match(/\b[a-zà-ÿ]{2,}[a-ceg-su-zà-ÿ]-(?:e|es|on|ons|f|fs|ve|ves|que|ques)\b/g) || []).length;
+    if (n < 3) return t;
+    const nE = (t.match(/[a-zà-ÿ]E[a-zà-ÿ]/g) || []).length, nT = (t.match(/[a-zà-ÿ][VCP][a-zà-ÿ]/g) || []).length;
+    return t.replace(/([a-zà-ÿ])[<;*0-9](?=[a-zà-ÿ])/g, '$1ti').replace(/([a-zà-ÿ])[.E](?=(?:on|ons|onnel|onnelle|onnelles|onnellement)\b)/g, '$1ti').replace(/(\b[a-zà-ÿ]{1,}[a-ceg-su-zà-ÿ])-(?=(?:e|es|on|ons|onnel|onnelle|f|fs|ve|ves|vement|que|ques|er|ère|ères|el|elle|elles|ent|ence|ences|aire|aires|tude|ndre)\b)/g, '$1ti').replace(/(\b[A-Z]|[a-zà-ÿ])[VC](?=[a-zà-ÿ]{2})/g, '$1tt').replace(/([a-zà-ÿ])([VCP]|E)(?=[a-zà-ÿ])/g, (m, a, x) => (x === 'E' ? nE : nT) >= 3 ? a + (x === 'E' ? 'ti' : 'tt') : m);
+  },
   /* Reconnaît les titres et recolle les lignes coupées. Résultat : « # titre », « - puce », paragraphes. */
   structurer(t) {
-    const G = /^(?:(?:chapitre|titre|partie|section|leçon|séance|introduction|conclusion)\b.{0,130}|[IVX]{1,5}\s?[.)–-]\s*(?=\S).{2,130}|§\s?\d.{0,130})$/i, P = /^(?:[A-H]|\d{1,2}(?:\.\d{1,2}){0,3}|[a-h])\s?[.)–-]\s*(?=\S).{2,110}$/;
+    const G = /^(?:(?:chapitre|titre|partie|section|leçon|séance|introduction|conclusion)\b.{0,130}|[IVX]{1,5}\s?[.)–-]\s*(?=\S).{2,130}|§\s?\d.{0,130})$/i, P = /^(?=.*[A-Za-zÀ-ÿ]{3})(?:[A-H]|\d{1,2}(?:\.\d{1,2}){0,3}|[a-h])\s?[.)–-]\s*(?=\S).{2,110}$/;
     // ligatures, et « ti » perdu par certains PDF de Word (« déclara2on », « sanc*ons »)
-    t = t.replace(/\r/g, '').replace(/ﬁ/g, 'fi').replace(/ﬂ/g, 'fl').replace(/ﬀ/g, 'ff').replace(/ﬃ/g, 'ffi').replace(/ﬄ/g, 'ffl').replace(/([a-zà-ÿ])[0-9*;](?=[a-zà-ÿ])/g, '$1ti').replace(/([a-zà-ÿ]{2}[a-ceg-su-zà-ÿ])-(?=ons?\b)/g, '$1ti');
+    t = this.reparer(t.replace(/\r/g, '').replace(/ﬁ/g, 'fi').replace(/ﬂ/g, 'fl').replace(/ﬀ/g, 'ff').replace(/ﬃ/g, 'ffi').replace(/ﬄ/g, 'ffl'));
     const l = t.split('\n').map(x => x.replace(/\s+/g, ' ').trim()), o = [], freq = {}; l.forEach(x => { if (x.length > 3 && x.length < 90) freq[x] = (freq[x] || 0) + 1; });
     let vide = true, grand = l.some(x => /^# /.test(x));
     for (let i = 0; i < l.length; i++) {
       let x = l[i]; if (!x) { vide = true; continue; } if (/^(?:page\s*)?\d{0,4}(?:\s*(?:\/|sur)\s*\d+)?$/i.test(x) || freq[x] > 3) continue; // numéros de page, en-têtes répétés
-      const p = o.at(-1); let n = /^#{1,3} /.test(x) ? 0 : G.test(x) ? 1 : P.test(x) ? 2 : x.length > 3 && x.length < 90 && x === x.toUpperCase() && /[A-ZÀ-Ý]{3}/.test(x) ? 3 : null;
+      const p = o.at(-1); const caps = s => !!s && s.length > 3 && s === s.toUpperCase() && /[A-ZÀ-Ý]{3}/.test(s); let n = /^#{1,6} /.test(x) ? 0 : G.test(x) ? 1 : P.test(x) && !/^\d+\s+[a-zà-ÿ]/.test(x) ? 2 : caps(x) && x.length < 90 && x.split(/\s+/).length < 12 && !caps(l[i + 1]) && !caps(l[i - 1]) ? 3 : null;
       if (n === 1 || n === 2) { let j = i, y = x; while (l[j + 1] && /^[a-zà-ÿ(«]/.test(l[j + 1]) && y.length < 170) y += ' ' + l[++j]; if (y.length > 150 || /[;,.]$/.test(y) && y.length > 60) n = null; else { x = y; i = j; } }
-      if (n === 0) o.push(x); else if (/^[•●▪◦‣·o➢➔→–—-]\s+/.test(x)) o.push('- ' + x.replace(/^\S+\s+/, ''));
+      if (n === 0) { const h = x.match(/^#+/)[0], q = p && p.match(/^#+ /); if (q && q[0].trim() === h && /^#+\s+[a-zà-ÿ(]/.test(x) && p.length < 160) o[o.length - 1] = p + ' ' + x.replace(/^#+\s+/, ''); else o.push(x); } else if (/^[•●▪◦‣·o➢➔→–—-]\s+/.test(x)) o.push('- ' + x.replace(/^\S+\s+/, ''));
       else if (n) { const h = n === 2 && grand ? '## ' : '# '; if (n !== 2) grand = true; o.push(h + (n === 3 ? x[0] + x.slice(1).toLowerCase() : x).replace(/\s*:$/, '')); }
       else if (p && !/^#/.test(p) && (!/[.!?:»]$/.test(p) || /^[a-zà-ÿ(]/.test(x)) && (!vide || /^[a-zà-ÿ(,;]/.test(x))) o[o.length - 1] = p.replace(/([a-zà-ÿ])-$/, '$1') + (/[a-zà-ÿ]-$/.test(p) ? '' : ' ') + x; else o.push(x);
       vide = false;
@@ -110,29 +130,7 @@ function Entrainement(f) {
 }
 const MesCours = {
   /* Construit une fiche complète à partir du texte structuré. Tout vient du cours : rien n’est inventé. */
-  fiche(c) {
-    const gras = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^([^:.]{3,48}) :/, '<strong>$1 :</strong>'), S = []; let s = null;
-    (/^#/m.test(c.texte) ? c.texte : Lecture.structurer(c.texte)).split('\n').map(x => x.trim()).filter(Boolean).forEach(x => { const h = x.match(/^(#{1,3})\s+(.+)/); if (h && (h[1].length === 1 || !s)) { const d = S.slice(-4).find(y => y.t === h[2]); if (d) s = d; else S.push(s = { t: h[2], l: [] }); } else { if (!s) S.push(s = { t: 'L’essentiel', l: [] }); s.l.push(h ? '## ' + h[2] : x); } });
-    const pl = S.filter(x => x.l.length), html = l => { let h = '', u = false; l.forEach(x => { const p = x.startsWith('- '); if (p !== u) { h += p ? '<ul>' : '</ul>'; u = p; } h += p ? `<li>${gras(x.slice(2))}</li>` : x.startsWith('## ') ? `<h4>${esc(x.slice(3))}</h4>` : `<p>${gras(x)}</p>`; }); return h + (u ? '</ul>' : ''); };
-    const corps = pl.flatMap(x => x.l.filter(y => !y.startsWith('## ')).map(y => y.replace(/^- /, '').replace(/\*\*/g, ''))), ph = corps.flatMap(x => x.split(/(?<=[a-zà-ÿ0-9»)]{3}[.!?])\s+(?=[A-ZÀ-Ý«])/)).map(x => x.trim()).filter(x => x.length > 30 && x.length < 330), uniq = l => [...new Set(l)];
-    const cle = ph.map((x, i) => [x, (/\b(principe|règle|condition|il faut|doit|doivent|obligatoire|à retenir|important|essentiel|interdit|sanction|effet)\b/i.test(x) ? 3 : 0) + (/\b(art\.|article)/i.test(x) ? 2 : 0) + (/\b(est|sont) (?:un|une|le|la|les|des|celui|celle)\b/i.test(x) ? 2 : 0) - i / ph.length]).sort((a, b) => b[1] - a[1]), ret = uniq(cle.filter(x => x[1] > 1).map(x => x[0])).slice(0, 8);
-    const pieges = uniq(ph.filter(x => /^(attention|mais|toutefois|cependant|en revanche|par exception|exception)\b|\b(ne pas confondre|sauf|à distinguer|à ne pas|piège)\b/i.test(x))).slice(0, 7);
-    const defs = uniq(ph).map(x => x.match(/^(?:(?:L[ea]s?|Un|Une)\s+|L[’'])?([^,.;:]{3,60}?)\s+(?:est|désigne|signifie|se définit comme|correspond à)\s+(?=(?:un|une|le|la|l[’']|des|celui|celle|ce)\b)(.{15,})$/i)).filter(m => m && !/^(il|elle|ce|cela|on|qui|où)\b/i.test(m[1])).slice(0, 10).map(m => ({ q: `Définis : ${esc(m[1])}`, r: esc(m[0]) }));
-    const rA = /\bart(?:icles?|\.)\s+(?:[LRD]\.?\s?)?\d[\d-]*(?:\s(?:et s\.|al\. ?\d))?(?:\s(?:du\s)?(?:[Cc]ode\s(?:de la |de |des |du )?[a-zà-ÿ]+(?: [a-zà-ÿ]+)?|C\. ?[a-zéè]+\.?|CPC|CPI|CMF|CGI|LPF|CPP))?/g, rJ = /\b(?:Cass\.|Ch\. mixte|Ass\. plén\.|Civ\. [123](?:re|e)|Com\.|Soc\.|Crim\.|CJ[CU]E|CEDH|Cons\. const\.|CE)[, ].{0,30}?\b\d{1,2}(?:er)? [a-zéû]+\.? \d{4}(?:[^.;()]{0,40}?n°\s?[\d‑.-]+)?/g;
-    const autour = r => { const v = {}; ph.concat(corps).forEach(x => (x.match(r) || []).forEach(y => { v[y.trim()] ||= x.length > 420 ? x.slice(0, 417) + '…' : x; })); return Object.entries(v).slice(0, 25); };
-    const poids = x => (/\b(principe|règle|condition|il faut|doit|doivent|obligatoire|à retenir|important|essentiel|interdit|sanction|effet|exception|toutefois|sauf|délai)\b/i.test(x) ? 3 : 0) + (/\b(art\.|articles? |Cass|CJUE|CJCE|Civ\.|Com\.)/.test(x) ? 2 : 0) + (/\b(est|sont|désigne) (?:un|une|le|la|les|des|celui|celle)\b/i.test(x) ? 4 : 0) + (/\d/.test(x) ? .5 : 0);
-    const nm = x => x.split(/\s+/).length, synth = l => {
-      const u = []; let h = null; l.forEach(x => { if (x.startsWith('## ')) { h = x; return; } const p = x.startsWith('- '), y = x.replace(/^- /, ''); (p || nm(y) < 34 ? [y] : y.split(/(?<=[a-zà-ÿ0-9»)]{3}[.!?])\s+(?=[A-ZÀ-Ý«])/)).forEach((z, i) => u.push({ z, h, i: u.length, s: poids(z) + (i ? 0 : 1) + (p ? .5 : 0) + (z.length > 330 ? -1 : 0) })); });
-      const tot = u.reduce((s, x) => s + nm(x.z), 0); if (tot < 90) return { l, court: false };
-      const max = Math.max(80, Math.min(170, tot * .4)); let n = 0; const g = new Set(); [...u].sort((a, b) => b.s - a.s || a.i - b.i).forEach(x => { const w = nm(x.z); if (g.size < 2 || n + w <= max) { g.add(x); n += w; } });
-      const o = []; let d = null; u.filter(x => g.has(x)).forEach(x => { if (x.h && x.h !== d) o.push(x.h); d = x.h; o.push('- ' + x.z); }); return { l: o, court: true };
-    };
-    const parts = pl.map(x => ({ x, s: synth(x.l) }));
-    const mots = corps.join(' ').split(/\s+/).length;
-    const q = pl.slice(0, 8).map(x => ({ q: `Que dis-tu sur : ${esc(x.t)} ?`, r: esc((x.l.find(y => !y.startsWith('## ')) || '').replace(/^- /, '').replace(/\*\*/g, '').slice(0, 320)) }));
-    return { id: c.id, matiere: c.matiere, perso: true, titre: esc(c.titre), duree: Math.max(2, Math.round(parts.reduce((s, p) => s + nm(p.s.l.join(' ')), 0) / 150)), resume: `L’essentiel de ton cours en ${pluriel(pl.length, 'partie')}. Le texte complet (${mots.toLocaleString('fr-FR')} mots) reste sous chaque partie.`, source: 'Ton cours. Relis la fiche : le classement est automatique.',
-      plan: parts.map(({ x, s }) => ({ titre: esc(x.t), html: html(s.l) + (s.court ? `<details class="complet"><summary>Voir le cours complet</summary>${html(x.l)}</details>` : '') })), aRetenir: ret.map(esc), articles: autour(rA).map(([ref, t]) => ({ ref: esc(ref), texte: esc(t) })), arrets: autour(rJ).map(([ref, t]) => ({ ref: esc(ref), portee: esc(t) })), pieges: pieges.map(esc), cartes: defs.concat(q) };
-  },
+  fiche(c) { return FicheAuto.construire(c); },
   exercices: f => Entrainement(f),
   liste: () => (Donnees.compte() && Donnees.data().cours || []).filter(c => c && /^perso-[\w-]+$/.test(c.id) && typeof c.texte === 'string'),
   charger() { // les fiches personnelles rejoignent les autres fiches le temps de la session
@@ -142,7 +140,7 @@ const MesCours = {
 };
 Vues.importer = (id) => {
   const c = MesCours.liste().find(x => x.id === id) || { titre: '', matiere: '', texte: '' }, l = MesCours.liste();
-  return titre('Importer un cours', 'Transforme ton cours en fiche : plan, points à retenir, articles, arrêts, pièges et cartes mémo.', '<a class="btn gris" href="#/mes-cours">← Mes fiches</a>') + `<div class="atelier mc"><section class="carte"><h2>${c.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2><form class="form" data-f="cours" data-id="${c.id || ''}">
+  return titre('Importer un cours', 'Ton cours devient une fiche de révision : son plan, ses définitions, ses articles et ses décisions, mis en forme comme les fiches du site. Rien n’est ajouté au cours.', '<a class="btn gris" href="#/mes-cours">← Mes fiches</a>') + `<div class="atelier mc"><section class="carte"><h2>${c.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2><form class="form" data-f="cours" data-id="${c.id || ''}">
     <label class="depot">${ic('livre')}<strong>Choisir un document</strong><span>Word (.docx), PDF, .txt ou .md, ou l’enregistrement audio d’un cours</span><input type="file" data-cours accept=".docx,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav"></label><p class="note" role="status" data-cours-etat hidden></p>
     <div class="duo"><label class="champ">Titre de la fiche<input name="titre" required maxlength="120" value="${esc(c.titre)}"></label><label class="champ">Matière<select name="matiere" required>${optsMatieres(c.matiere, 'Choisir')}</select></label></div>
     <label class="champ">Texte du cours<textarea name="texte" rows="16" required minlength="80" placeholder="Colle ton cours ici, ou choisis un document.">${esc(c.texte)}</textarea><small>Mets # devant un titre de partie, ## devant un sous-titre, - devant une puce.</small></label>
@@ -161,5 +159,5 @@ async function audioCours(f, n) {
 }
 document.addEventListener('change', async e => {
   const t = e.target; if (!('cours' in t.dataset) || !t.files[0]) return; const f = t.closest('form'), n = t.files[0]; if (n.type.startsWith('audio/') || /\.(m4a|mp3|wav|aac|ogg|opus|webm)$/i.test(n.name)) { t.value = ''; return audioCours(f, n); }
-  try { toast('Lecture du document…'); f.texte.value = await Lecture.fichier(n); if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); toast('Texte importé. Vérifie les titres, puis crée la fiche.'); } catch (x) { toast(x.message.length < 160 ? x.message : 'Document illisible. Copie son texte, puis colle-le.'); } t.value = '';
+  const z = $('[data-cours-etat]', f); try { toast('Lecture du document…'); f.texte.value = await Lecture.fichier(n); delete f.dataset.force; if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); const q = FicheAuto.qualite(f.texte.value); z.hidden = false; z.innerHTML = `Texte lu : ${q.mots.toLocaleString('fr-FR')} mots, ${pluriel(q.titres, 'titre')} repéré${q.titres > 1 ? 's' : ''}.` + (q.alertes.length ? `<br><strong>${q.grave ? 'Lecture douteuse' : 'À vérifier'} :</strong> ${q.alertes.map(esc).join(' ')}` : ' Vérifie les titres (#), puis crée la fiche.'); toast(q.grave ? 'Le document semble mal lu : vérifie le texte.' : 'Texte importé. Vérifie les titres, puis crée la fiche.'); } catch (x) { toast(x.message.length < 160 ? x.message : 'Document illisible. Copie son texte, puis colle-le.'); } t.value = '';
 });

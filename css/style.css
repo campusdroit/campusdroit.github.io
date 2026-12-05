@@ -332,3 +332,10 @@ html.es-on #assistant{display:none}
 @keyframes redac-ajout{from{background:#fff59d}to{background:transparent}}
 @media (max-width:699px){.es-barre{padding:6px;gap:6px;flex-wrap:wrap}.es-sortir span+span,.es-ouvrir span{display:none}.es-sortir{order:1}.es-ouvrir{order:2;margin-left:auto;font-size:20px;padding:0 14px}.es-onglets{order:3;flex-basis:100%}.es-onglet{flex:0 0 auto;min-width:0;max-width:62vw}.es-zone{margin:6px}.es-dispo{display:none}}
 @media print{#espace{display:none!important}}
+
+/* Fiches tirées d’un cours importé */
+.prose h2.n2{font-size:19px;margin-top:26px;color:var(--encre)}
+.somm a.n2{padding-left:12px;font-size:13px}
+.rich .table{overflow-x:auto;margin:12px 0}.rich table{border-collapse:collapse;width:100%;font-size:14.5px}.rich th,.rich td{border:1px solid var(--ligne);padding:7px 10px;text-align:left;vertical-align:top}.rich th{background:var(--fond);font-weight:600}
+.refs.verif>div{background:#fff4e5}
+.rich ol{padding-left:22px}

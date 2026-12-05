@@ -133,6 +133,7 @@ const App = (() => {
     avis: envoyerAvis,
     cours(v, f) {
       const texte = v.texte.trim(); if (texte.length < 80) throw Error('Le texte est trop court pour créer une fiche.');
+      const q = FicheAuto.qualite(texte); if (q.grave && f.dataset.force !== texte.length + '') { f.dataset.force = texte.length; throw Error('Le texte semble mal lu : ' + q.alertes.join(' ') + ' Corrige-le si possible. Pour créer la fiche quand même, clique à nouveau sur le bouton.'); }
       const id = f.dataset.id || 'perso-' + Date.now().toString(36), l = { id, titre: v.titre.trim(), matiere: v.matiere, texte, maj: Date.now() };
       if (texte.length + JSON.stringify(Donnees.data().cours || []).length > 3e6) throw Error('La mémoire de ton navigateur est presque pleine. Retire une ancienne fiche ou découpe ce cours.');
       Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== id).concat(l); }); location.hash = '#/fiche/' + id; toast(f.dataset.id ? 'Fiche mise à jour' : 'Fiche créée');
