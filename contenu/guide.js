@@ -197,7 +197,7 @@ CD.guide = {
         ['liste', [
           'Le plan de ton cours (parties, sections, paragraphes), dans le même ordre.',
           'Les définitions et les principes mis en évidence dans des encadrés ; les articles, les décisions, les conditions et les exceptions en gras.',
-          'Les explications allégées : la fiche fait en général entre la moitié et les trois quarts du cours. Sous chaque partie, **Voir ce passage dans le cours** affiche le texte complet.',
+          'Les explications allégées : la fiche vise environ 50 à 70 % du cours, en phrases courtes et en listes (un cours très court ou déjà rédigé en plan reste un peu plus long). Sous chaque partie, **Voir ce passage dans le cours** affiche le texte complet.',
           'Les rubriques **Articles à connaître**, **Jurisprudence**, **À retenir** et des **cartes mémo**.',
           '**Points à vérifier**, seulement en cas de doute : date impossible, numéro de décision contradictoire, ancienne numérotation du Code civil, arrêt cité sans date…',
           'Un QCM, des questions de cours et un oral créés à partir de ton texte.',

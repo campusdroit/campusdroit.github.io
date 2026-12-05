@@ -50,7 +50,7 @@ const FicheAuto = (() => {
     if (cur) o.push(cur); return o.map(x => x.trim()).filter(Boolean);
   }
   const RIEN = [/^(?:nous|on)\s+(?:allons|va|verra|verrons|étudiera|étudierons|aborderons|abordera|examinerons|examinera|analyserons|traiterons)\b/i, /^(?:voyons|passons|abordons|intéressons-nous|commençons|terminons|venons-en)\b/i, /^(?:dans|en)\s+(?:un|une)?\s*(?:premier|première|second|seconde|deuxième|dernier|dernière)\s+(?:temps|partie)\b.*\b(?:nous|on)\b/i, /\((?:I|II|III|A|B)\)\s*(?:,|puis|et|avant)\b.*\((?:I|II|III|A|B)\)/];
-  const PREFIXE = /^(?:il\s+(?:convient|faut|est\s+(?:important|intéressant|utile|nécessaire))\s+de\s+(?:noter|souligner|rappeler|préciser|relever|remarquer|observer)\s+que|notons\s+que|rappelons\s+que|soulignons\s+que|précisons\s+que|remarquons\s+que|on\s+(?:peut|doit)\s+(?:noter|remarquer|relever|souligner|observer)\s+que|en\s+effet,|il\s+est\s+à\s+noter\s+que)\s+/i;
+  const PREFIXE = /^(?:il\s+(?:convient|faut|est\s+(?:important|intéressant|utile|nécessaire))\s+de\s+(?:noter|souligner|rappeler|préciser|relever|remarquer|observer)\s+que|notons\s+que|rappelons\s+que|soulignons\s+que|précisons\s+que|remarquons\s+que|on\s+(?:peut|doit)\s+(?:noter|remarquer|relever|souligner|observer)\s+que|en\s+effet,|par\s+ailleurs,|en\s+outre,|de\s+plus,|d[’']ailleurs,|il\s+est\s+à\s+noter\s+que)\s+/i;
   const sansRien = s => { const x = s.replace(PREFIXE, ''); return x === s ? s : x.charAt(0).toUpperCase() + x.slice(1); };
   const inutile = s => mots(s) < 30 && !RART1.test(s) && !/\d{4}/.test(s) && RIEN.some(re => re.test(s));
   const DEF = /^(?:(?:L[ea]s?|Une?|Des)\s+|L['’]\s?)?([^,.;:()]{3,70}?)\s+(?:est|sont|désigne|désignent|se définit comme|se définissent comme|s['’]entend(?:ent)? (?:de|comme)|consiste(?:nt)? (?:en|à)|correspond(?:ent)? à|constitue(?:nt)?)\s+(?=(?:un|une|le|la|l['’]|les|des|celui|celle|ceux|ce qui|toute?|l'ensemble)\b)/i;
@@ -100,10 +100,10 @@ const FicheAuto = (() => {
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\n]{2,90})\*(?!\*)/g, '$1<em>$2</em>').replace(/\*/g, ''); // reste d’un gras ou d’un italique coupé
   const REDITE = /^(?:autrement dit|en d['’]autres termes|c['’]est-à-dire|cela (?:signifie|veut dire)|ce qui (?:signifie|veut dire)|en somme|bref|en résumé|pour résumer|on (?:comprend|voit|constate) (?:donc |bien |ainsi |alors )?(?:que|ici|là|bien)|comme (?:on l['’]a|nous l['’]avons|il a été|indiqué|évoqué|vu|dit)|je (?:rappelle|répète)|encore une fois|on l['’]a (?:vu|dit))\b/i;
   const LIEN1 = new RegExp(LIEN.source, 'i');
-  const protege = s => RART1.test(s) || RJUR1.test(s) && RDATE.test(s) || DEF.test(s) || PRINCIPE.test(s) || NORMATIF.test(s) || LIEN1.test(s) || PIEGE.test(s) || /\*\*|«/.test(s);
-  function condenser(P) { // P : phrases de chaque paragraphe d’une partie. Garde ce qui porte une règle, allège les explications (~60 %)
+  const protege = s => RART1.test(s) || RJUR1.test(s) && RDATE.test(s) || DEF.test(s) || PRINCIPE.test(s) || (NORMATIF.test(s) || LIEN1.test(s)) && mots(s) <= 50 || PIEGE.test(s) || /\*\*/.test(s) || /«/.test(s) && mots(s) < 40;
+  function condenser(P, puce = []) { // P : phrases de chaque paragraphe ou puce d’une partie. Garde ce qui porte une règle, allège les explications (fiche ≈ 50 à 70 % du cours)
     P = P.map(l => l && l.filter(s => !(REDITE.test(s) && !RART1.test(s) && !RJUR1.test(s))));
-    const all = []; P.forEach((l, j) => l && l.forEach((s, k) => all.push({ s, j, k, g: protege(s) || k === 0 && l.length === 1 && mots(s) < 25 })));
+    const all = []; P.forEach((l, j) => l && l.forEach((s, k) => all.push({ s, j, k, g: protege(s) || k === 0 && (puce[j] ? mots(s) < 30 : l.length === 1 && mots(s) < 25) })));
     if (all.length < 4) return P;
     if (all[0]) all[0].g = true;
     const total = all.reduce((t, x) => t + mots(x.s), 0); let n = all.reduce((t, x) => t + (x.g ? mots(x.s) : 0), 0);
@@ -132,10 +132,10 @@ const FicheAuto = (() => {
     flush(); return h;
   }
   function blocs(l) {
-    let h = '', i = 0; const P = condenser(l.map(x => x.k === 'p' && !(CITATION.test(x.t) && mots(x.t) > 60) ? nettoyer(x.t) : null));
+    let h = '', i = 0; const P = condenser(l.map(x => x.k === 'li' || x.k === 'p' && !(CITATION.test(x.t) && mots(x.t) > 60) ? nettoyer(x.t) : null), l.map(x => x.k === 'li'));
     while (i < l.length) {
       const x = l[i];
-      if (x.k === 'li') { const num = x.num, it = []; while (i < l.length && l[i].k === 'li' && !!l[i].num === !!num) { const s = nettoyer(l[i].t).join(' '); if (s) it.push(`<li>${enrichir(s)}</li>`); i++; } if (it.length) h += num ? `<ol>${it.join('')}</ol>` : `<ul>${it.join('')}</ul>`; continue; }
+      if (x.k === 'li') { const num = x.num, it = []; while (i < l.length && l[i].k === 'li' && !!l[i].num === !!num) { const s = (P[i] || []).join(' '); if (s) it.push(`<li>${enrichir(s)}</li>`); i++; } if (it.length) h += num ? `<ol>${it.join('')}</ol>` : `<ul>${it.join('')}</ul>`; continue; }
       if (x.k === 'tr') { const r = []; while (i < l.length && l[i].k === 'tr') r.push(l[i++].c); const n = Math.max(...r.map(c => c.length)); h += `<div class="table"><table>${r.map((c, j) => `<tr>${Array.from({ length: n }, (_, k) => j === 0 && r.length > 1 ? `<th>${md(c[k] || '')}</th>` : `<td>${enrichir(c[k] || '')}</td>`).join('')}</tr>`).join('')}</table></div>`; continue; }
       h += paragraphe(x.t, P[i]); i++;
     }

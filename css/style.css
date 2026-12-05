@@ -384,3 +384,6 @@ mark.acompleter{background:#fff1c2;color:#6b4a00;border-radius:5px;padding:1px 6
 .sout-qr{margin:0;text-align:center}.sout-qr img{display:block;width:100%;max-width:220px;height:auto;margin:0 auto;border-radius:18px}.sout-qr figcaption{font-size:13px;color:var(--doux);margin-top:8px}
 .sout-eng ul{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 20px}.sout-eng li{display:grid;gap:1px}.sout-eng span{color:var(--doux);font-size:14px}
 @media (max-width:680px){.sout-carte{grid-template-columns:1fr}.sout-qr img{max-width:200px}}
+
+/* Petits téléphones : l’en-tête tient sur une ligne (le temps du minuteur ne s’affiche que s’il tourne) */
+@media(max-width:420px){.haut .puce{padding:0 9px}.haut .puce:not(.marche) [data-mn=temps]{display:none}}
