@@ -2,7 +2,7 @@
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
   const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['methode', 'methodes', 'Méthodologie'], ['espace', 'espace', 'Espace de travail'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
-  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
+  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
   let porte = 'connexion', dernierHash = null;
   const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
   const ex = () => CD.exercices.find(e => e.id === route().id), fi = () => CD.fiches.find(f => f.id === route().id);
@@ -30,7 +30,7 @@ const App = (() => {
       <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
   }
   function rendre() {
-    Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide') && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
+    Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide' || route().p === 'soutenir' && Soutien.ouvert()) && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
     MesCours.charger(); const { p, id, q } = route(), neuf = location.hash !== dernierHash; dernierHash = location.hash;
     $('#racine').innerHTML = cadre();
     const connue = (p === 'accueil' || NAV.some(n => n[1] === p)) || PARENT[p], actif = PARENT[p] || p;
