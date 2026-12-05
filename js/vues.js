@@ -94,7 +94,7 @@ const Vues = {
   matiere(id) {
     const m = CD.matieres.find(x => x.id === id); if (!m) return this.perdu();
     const f = CD.fiches.filter(x => x.matiere === id), e = CD.exercices.filter(x => x.matiere === id), t = Object.values(Donnees.data().tempsMat).reduce((s, j) => s + (j[id] || 0), 0), ep = Parcours.de(id), vue = ep && f.length + e.length;
-    return titre(m.titre, `Semestre ${m.semestre}. Temps de révision : ${duree(t)}`, `<a class="btn gris" href="#/matieres${Parcours.actuel() ? '' : `?s=${m.semestre}`}">Toutes les matières</a>`) + (vue ? Parcours.preparation(ep) : '') + (f.length + e.length ? `${f.length ? `<h2 class="ue">${ep?.genre === 'approf' ? 'Fiches approfondies' : 'Fiches de révision'}</h2><div class="grille">${f.map(tuileFiche).join('')}</div>` : ''}${vue ? Parcours.sections(ep) : Object.entries(TYPES).map(([k, v]) => { const l = e.filter(x => x.type === k); return l.length ? `<h2 class="ue">${v.nom} (${l.length})</h2><div class="grille">${l.map(tuileEx).join('')}</div>` : ''; }).join('')}` : vide('Pas encore de contenu', 'Les fiches et les exercices de cette matière apparaîtront ici dès que le cours aura été ajouté.', '<a class="btn" href="#/minuteur">Réviser avec le minuteur</a>'));
+    return titre(m.titre, `Semestre ${m.semestre}. Temps de révision : ${duree(t)}`, `<a class="btn gris" href="#/matieres${Parcours.actuel() ? '' : `?s=${m.semestre}`}">Toutes les matières</a>`) + (vue ? Parcours.preparation(ep) : '') + Methodes.pourMatierePage(id) + (f.length + e.length ? `${f.length ? `<h2 class="ue">${ep?.genre === 'approf' ? 'Fiches approfondies' : 'Fiches de révision'}</h2><div class="grille">${f.map(tuileFiche).join('')}</div>` : ''}${vue ? Parcours.sections(ep) : Object.entries(TYPES).map(([k, v]) => { const l = e.filter(x => x.type === k); return l.length ? `<h2 class="ue">${v.nom} (${l.length})</h2><div class="grille">${l.map(tuileEx).join('')}</div>` : ''; }).join('')}` : vide('Pas encore de contenu', 'Les fiches et les exercices de cette matière apparaîtront ici dès que le cours aura été ajouté.', '<a class="btn" href="#/minuteur">Réviser avec le minuteur</a>'));
   },
   fiches(_, q) {
     const m = q.get('matiere') || '', st = q.get('statut') || '', D = Donnees.data().fiches;
@@ -105,7 +105,7 @@ const Vues = {
   fiche(id) {
     const f = CD.fiches.find(x => x.id === id); if (!f) return this.perdu();
     const d = Donnees.data().fiches[id] || {}, ex = CD.exercices.filter(e => e.fiche === id);
-    return `<div class="lecture"><article class="carte prose"><div class="tags"><a class="tag" href="#/matiere/${f.matiere}">${matiere(f.matiere).titre}</a>${tagExemple(f)}</div><h1>${f.titre}</h1><p class="chapo">${f.resume}</p>${f.perso ? `<div class="actions noprint" style="margin:0 0 22px"><a class="btn" href="#/explication/${id}">${d.compris?.length ? 'Continuer l’explication' : 'Explique-moi ce cours'}</a></div>` : ''}
+    return `<div class="lecture"><article class="carte prose"><div class="tags"><a class="tag" href="#/matiere/${f.matiere}">${matiere(f.matiere).titre}</a>${Methodes.pourFiche(f)}${tagExemple(f)}</div><h1>${f.titre}</h1><p class="chapo">${f.resume}</p>${f.perso ? `<div class="actions noprint" style="margin:0 0 22px"><a class="btn" href="#/explication/${id}">${d.compris?.length ? 'Continuer l’explication' : 'Explique-moi ce cours'}</a></div>` : ''}
       ${f.plan.map((p, i) => `<h2 id="p${i}">${p.titre}</h2><div class="rich">${p.html}</div>`).join('')}
       ${f.aRetenir?.length ? `<div class="retenir"><h2>À retenir</h2><ul>${f.aRetenir.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
       ${articlesFiche(f)}${arretsFiche(f)}
@@ -132,7 +132,7 @@ const Vues = {
   },
   exercice(id) {
     const e = CD.exercices.find(x => x.id === id); if (!e) return this.perdu();
-    const tete = titre(e.titre, `${TYPES[e.type].nom}, ${matiere(e.matiere).titre}`, `<div class="actions">${e.fiche ? `<a class="btn clair" href="#/fiche/${e.fiche}">Revoir la fiche</a>` : ''}${e.type === 'oral' ? '' : `<button class="btn" data-a="chrono" data-min="${e.duree}" data-id="${id}">${ic('minuteur')} Lancer ${duree(e.duree * 60)}</button>`}</div>`);
+    const tete = titre(e.titre, `${TYPES[e.type].nom}, ${matiere(e.matiere).titre}`, `<div class="actions">${e.fiche ? `<a class="btn clair" href="#/fiche/${e.fiche}">Revoir la fiche</a>` : ''}${Methodes.pourExercice(e)}${e.type === 'oral' ? '' : `<button class="btn" data-a="chrono" data-min="${e.duree}" data-id="${id}">${ic('minuteur')} Lancer ${duree(e.duree * 60)}</button>`}</div>`);
     if (e.type === 'qcm') return tete + '<div id="qcm"></div>';
     if (e.type === 'oral') return tete + this.oral(e);
     const r = Donnees.data().reponses[id] || {}, ch = r.champs || {};
