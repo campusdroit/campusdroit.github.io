@@ -185,3 +185,12 @@ const App = (() => {
   return { rendre, dialogue, total, demarrer() { Modifs.appliquer(); rendre(); } };
 })();
 App.demarrer();
+
+/* Bouton pour voir ou masquer le mot de passe tapé, sur tous les champs de mot de passe. */
+(() => {
+  const oeil = i => { if (i.dataset.oeil) return; i.dataset.oeil = 1; const w = document.createElement('span'); w.className = 'mdp'; i.replaceWith(w); w.append(i); w.insertAdjacentHTML('beforeend', '<button type="button" class="mdp-voir" aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>'); };
+  const poser = () => document.querySelectorAll('input[type=password]:not([data-oeil])').forEach(oeil);
+  new MutationObserver(poser).observe(document.body, { childList: true, subtree: true }); poser();
+  document.addEventListener('click', e => { const b = e.target.closest('.mdp-voir'); if (!b) return; const i = b.previousElementSibling, v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Masquer' : 'Afficher'; b.setAttribute('aria-label', (v ? 'Masquer' : 'Afficher') + ' le mot de passe'); b.setAttribute('aria-pressed', v); i.focus(); });
+  document.addEventListener('submit', e => e.target.querySelectorAll?.('input[data-oeil]').forEach(i => { i.type = 'password'; }), true);
+})();
