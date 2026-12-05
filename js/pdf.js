@@ -44,8 +44,8 @@ const Pdf = (() => {
     return f + `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n${pos.map(n => String(n).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<</Size ${obj.length + 1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
   }
   function telecharger(html, nom) {
-    const u = URL.createObjectURL(new Blob([creer(html)], { type: 'application/pdf' })), a = document.createElement('a');
-    a.href = u; a.download = sansHtml(nom).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 80).toLowerCase() + '.pdf'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); toast('PDF téléchargé');
+    const n = sansHtml(nom).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 80).toLowerCase() + '.pdf';
+    Fichier.enregistrer(new Blob([creer(html)], { type: 'application/pdf' }), n, sansHtml(nom)).then(r => { if (r === 'telecharge') toast('PDF téléchargé'); });
   }
   const liste = (t, l, f) => l?.length ? `<h2>${t}</h2><ul>${l.map(x => `<li>${f(x)}</li>`).join('')}</ul>` : '';
   const fiche = f => `<h1>${f.titre}</h1><p class="chapo">${matiere(f.matiere).titre}. ${f.resume}</p>${f.plan.map(p => `<h2>${p.titre}</h2>${p.html}`).join('')}${liste('À retenir', f.aRetenir, x => x)}${liste('Articles à connaître', f.articles, a => `<strong>${a.ref} :</strong> ${a.texte}`)}${liste('Jurisprudence', f.arrets, a => `<strong>${a.ref} :</strong> ${a.portee}`)}${liste('Pièges à éviter', f.pieges, x => x)}${liste('Cartes mémo', f.cartes, c => `<strong>${c.q}</strong> ${c.r}`)}${f.source ? `<p class="petit">Source : ${f.source}</p>` : ''}`;

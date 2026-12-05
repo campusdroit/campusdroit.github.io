@@ -20,7 +20,9 @@ const Guide = (() => {
     return '';
   };
   const ancre = s => 'g-' + plat(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const pdf = (cl = 'btn') => `<a class="${cl}" href="${PDF}" download>${ic('imprimer')} Télécharger le guide en PDF</a>`;
+  const pdf = (cl = 'btn') => `<button class="${cl}" data-a="guide-pdf">${ic('imprimer')} Télécharger le guide en PDF</button>${Fichier.partageable() && !Fichier.ios ? `<button class="btn gris" data-a="guide-partager">Partager le guide</button>` : ''}`;
+  const fichier = mode => { Fichier.charger(PDF).then(b => Fichier[mode](b, PDF, 'Guide d’utilisation de CampusDroit')).catch(e => toast(e.message)); };
+  const A = { 'guide-pdf'() { fichier('enregistrer'); }, 'guide-partager'() { fichier('partager'); } };
 
   /* Recherche : titres, résumés, textes et FAQ, sans tenir compte des accents ni des majuscules */
   const sans = s => plat(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -69,7 +71,7 @@ const Guide = (() => {
       ${nav(L[i - 1], L[i + 1] || { id: 'faq', titre: 'Questions fréquentes' })}</article>${lateral(id)}</div>`;
   }
   const vue = id => !id ? accueil() : id === 'faq' ? faq() : rubrique(id);
-  const carte = () => `<section class="carte form" style="align-content:start"><h2>Guide d’utilisation</h2><p>Le mode d’emploi complet de CampusDroit, avec des captures et une FAQ.</p><div class="actions"><a class="btn" href="#/guide">Ouvrir le guide</a><a class="btn gris" href="${PDF}" download>Télécharger le PDF</a></div></section>`;
-  return { vue, carte, chercher, ouvrirFaq: () => { const k = location.hash === '#/guide/faq' && document.querySelector('details.faq[open]'); if (k) k.scrollIntoView({ block: 'center' }); } };
+  const carte = () => `<section class="carte form" style="align-content:start"><h2>Guide d’utilisation</h2><p>Le mode d’emploi complet de CampusDroit, avec des captures et une FAQ.</p><div class="actions"><a class="btn" href="#/guide">Ouvrir le guide</a><button class="btn gris" data-a="guide-pdf">Télécharger le PDF</button></div></section>`;
+  return { A, prechargement: () => Fichier.charger(PDF).catch(() => {}), vue, carte, chercher, ouvrirFaq: () => { const k = location.hash === '#/guide/faq' && document.querySelector('details.faq[open]'); if (k) k.scrollIntoView({ block: 'center' }); } };
 })();
 Vues.guide = id => Guide.vue(id);

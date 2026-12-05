@@ -1,8 +1,23 @@
 /* Navigation, cadre de l'application et actions de l'utilisateur. */
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
-  const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['horloge', 'revisions', 'Révisions'], ['methode', 'methodes', 'Méthodologie'], ['espace', 'espace', 'Espace de travail'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
-  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices' };
+  /* Menu : quatre grands usages, repliables. [icône, adresse, intitulé] ; l’adresse sert aussi de repère de rubrique active. */
+  const GROUPES = [
+    ['', [['accueil', '', 'Tableau de bord']]],
+    ['Réviser', [['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['rythme', 'revisions', 'Révisions']]],
+    ['Ressources', [['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['methode', 'methodes', 'Méthodologie'], ['balance', 'sources', 'Sources officielles']]],
+    ['Mon travail', [['plus', 'mes-cours', 'Mes fiches'], ['espace', 'espace', 'Espace de travail']]],
+    ['Organisation', [['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances']]],
+  ];
+  const NAV = [...GROUPES.flatMap(g => g[1]), ['parametres', 'parametres', 'Paramètres']], cleNav = h => h || 'accueil';
+  const PARENT = { redaction: 'mes-cours', methode: 'methodes', explication: 'mes-cours', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices' };
+  const MENU = 'campusdroit:menu', groupesOuverts = () => { try { return JSON.parse(localStorage.getItem(MENU)) || { Réviser: 1 }; } catch { return { Réviser: 1 }; } };
+  const lienNav = ([i, h, t], fermer) => `<a href="#/${h}" data-nav="${cleNav(h)}" ${fermer ? 'data-a="fermer"' : ''}>${ic(i)}${t}</a>`;
+  function menuLateral() {
+    const o = groupesOuverts(), { p } = route(), actif = PARENT[p] || p;
+    return GROUPES.map(([g, l]) => { if (!g) return l.map(x => lienNav(x)).join(''); const ouvert = !!o[g] || l.some(x => cleNav(x[1]) === actif);
+      return `<div class="ng"><button class="ng-t" data-a="groupe" data-g="${g}" aria-expanded="${ouvert}">${g}${ic('bas')}</button><div class="ng-l" ${ouvert ? '' : 'hidden'}>${l.map(x => lienNav(x)).join('')}</div></div>`; }).join('');
+  }
   let porte = 'connexion', dernierHash = null;
   const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
   const ex = () => CD.exercices.find(e => e.id === route().id), fi = () => CD.fiches.find(f => f.id === route().id);
@@ -12,8 +27,8 @@ const App = (() => {
     const D = Donnees.data(), j = Donnees.jour(new Date()), l = [], dans = Donnees.jour(Donnees.plus(new Date(), 14));
     D.agenda.filter(e => e.type === 'examen' && e.date >= j && e.date <= dans).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => l.push([e.titre, 'Le ' + dateFr(e.date + 'T12:00', { weekday: 'long', day: 'numeric', month: 'long' }), '#/planning']));
     const n = evtsDu(j).length; if (n) l.push([`${pluriel(n, 'événement')} aujourd’hui`, 'Voir le planning', '#/planning']);
-    const rv = Progres.resumeAccueil(); if (rv) l.push(rv);
-    const r = CD.fiches.filter(f => D.fiches[f.id]?.statut === 'revoir').length; if (r) l.push([`${pluriel(r, 'fiche')} à revoir`, 'Reprendre maintenant', '#/fiches?statut=revoir']);
+    const rv = Progres.resumeAccueil(); if (rv) l.push(rv); // inclut les fiches marquées « À revoir »
+    const r = rv ? 0 : CD.fiches.filter(f => D.fiches[f.id]?.statut === 'revoir').length; if (r) l.push([`${pluriel(r, 'fiche')} à revoir`, 'Reprendre maintenant', '#/fiches?statut=revoir']);
     if (Donnees.serie() && Donnees.total(new Date()) < 60) l.push(['Ta série continue ?', 'Révise au moins une minute aujourd’hui', prochainPas()]);
     return l;
   }
@@ -21,14 +36,13 @@ const App = (() => {
 
   function cadre() {
     const c = Donnees.compte(), l = notifs(), neuf = l.length && Donnees.data().notifsVues !== cleNotifs(l);
-    return `<a class="saut" href="#vue" data-ancre="vue">Aller au contenu</a><div class="app"><aside class="cote"><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><nav class="nav" aria-label="Navigation principale">${NAV.map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}</nav>
-      <a class="promo" href="#/exercices?type=oral"><span class="m"><img src="img/logo.svg" alt="">CampusDroit</span><h2>Un sujet. <span>Un jury.</span></h2><p>Tire un sujet au sort et prépare ton oral en temps réel.</p><span class="fl">${ic('fleche')}</span><img src="img/sac.svg" alt=""></a></aside>
-      <div><header class="haut"><a class="logo tete-m" href="#/" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
+    return `<a class="saut" href="#vue" data-ancre="vue">Aller au contenu</a><div class="app"><aside class="cote"><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><nav class="nav" aria-label="Navigation principale">${menuLateral()}</nav><nav class="nav nav-pied" aria-label="Réglages">${lienNav(NAV[NAV.length - 1])}</nav></aside>
+      <div><header class="haut">${route().p !== 'accueil' || Nav.peut() ? `<button class="puce nav-retour" data-a="nav-retour" aria-label="Retour à l’écran précédent" data-bulle="Retour">${ic('gauche')}</button>` : ''}<a class="logo tete-m" href="#/" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
         ${route().p !== 'accueil' ? `<button class="puce es-ajout" data-es="ajouter" aria-label="Ouvrir dans l’espace de travail" data-bulle="Ouvrir à côté, dans l’espace de travail">${ic('espace')}</button>` : ''}<a class="puce" href="#/minuteur">${ic('minuteur')}<span data-mn="temps"></span></a><button class="cloche ${neuf ? 'neuf' : ''}" data-a="menu" data-v="notifs" aria-label="Notifications" aria-expanded="false">${ic('cloche')}</button>
         <button class="profil" data-a="menu" data-v="profil" aria-label="Mon compte" aria-expanded="false"><b class="avatar">${esc((c.prenom[0] || '') + (c.nom[0] || '')).toUpperCase()}</b><span>${esc(c.prenom)} ${esc(c.nom)}<small>${c.admin ? 'Administration' : Parcours.actuel() ? 'Parcours ' + esc(Parcours.actuel().nom) : 'M1 Droit des affaires'}</small></span>${ic('bas')}</button>
-        <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden><a href="#/parcours">Mon parcours</a><a href="#/performances">Mes performances</a><a href="#/parametres">Paramètres</a><a href="#/sources">Sources officielles</a><a href="#/aide">Aide et avis</a>${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
+        <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden>${Vues.sectionsReglages().map(([k, t]) => `<a href="#/parametres${k ? '/' + k : ''}">${t}</a>`).join('')}${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
       ${Admin.bandeau(route().p)}${Modifs.annonce()}${Parcours.rappel(route().p)}${c.demo ? '<div class="demo"><span>Mode démo : statistiques et planning fictifs.</span><button data-a="sortir">Créer mon compte</button></div>' : ''}<main id="vue" tabindex="-1" style="outline:0"></main>${Legal.pied()}</div></div>
-      <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(([i, h, t]) => `<a href="#/${h}" data-nav="${i}">${ic(i)}${t}</a>`).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
+      <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(x => lienNav(x)).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
   }
   function rendre() {
     Notifs.planifier(); // met à jour les rappels prévus (connexion, déconnexion, planning, réglages)
@@ -39,8 +53,8 @@ const App = (() => {
     $$('[data-nav]').forEach(a => a.dataset.nav === actif && a.setAttribute('aria-current', 'page'));
     const f = p === 'fiche' && fi(), e = p === 'exercice' && ex();
     Minuteur.contexte(f || e ? { matiere: (f || e).matiere } : p === 'interrogation' ? { matiere: id } : null);
-    if (f) { if (neuf || !Donnees.data().fiches[id]) Donnees.maj(d => { (d.fiches[id] ||= { statut: 'encours' }).vu = Date.now(); }); if (neuf || !Etat.flash) Etat.flash = { i: 0, r: false, ok: 0 }; }
-    if (e && e.type === 'qcm' && (neuf || !Etat.qcm)) Etat.qcm = { i: 0, rep: [] };
+    if (f) { if (neuf || !Donnees.data().fiches[id]) Donnees.maj(d => { (d.fiches[id] ||= { statut: 'encours' }).vu = Date.now(); }); if (neuf || !Etat.flash) Etat.flash = (neuf && Nav.repris('flash')) || { i: 0, r: false, ok: 0 }; }
+    if (e && e.type === 'qcm' && (neuf || !Etat.qcm)) Etat.qcm = (neuf && Nav.repris('qcm')) || { i: 0, rep: [] };
     $('#vue').innerHTML = connue ? Vues[p](id, q) : Vues.perdu();
     if (neuf) { const v = $('#vue'); v.classList.remove('entree'); void v.offsetWidth; v.classList.add('entree'); }
     if (p === 'accueil' || p === 'performances') Vues.remplirAccueil();
@@ -49,15 +63,23 @@ const App = (() => {
     if (f) $$('.prose .rich, .prose .retenir, .prose .refs', $('#vue')).forEach(x => Liens.poser(x, f.matiere));
     if (e) $$('.enonce .rich, #corrige', $('#vue')).forEach(x => Liens.poser(x, e.matiere));
     if (p === 'jurisprudence') viser(q);
+    if (p === 'guide' || p === 'parametres') Guide.prechargement();
     if (p === 'guide') Guide.ouvrirFaq();
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
     Progres.apresRendu(p, id);
+    Nav.apres(neuf);
   }
-  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'sources', 'Sources'], ['', 'aide', 'Aide et avis']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
+  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
   function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
   function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
-  function dialogue(html) { const d = $('#dlg'); d.innerHTML = html; d.showModal(); }
+  function parent() { // rubrique de secours quand il n’y a pas d’écran précédent
+    const { p, id } = route(); if (p === 'accueil') return '#/';
+    if (id && NAV.some(n => n[1] === p)) return '#/' + p;
+    return '#/' + (PARENT[p] ?? '');
+  }
+  Nav.garder('qcm', () => Etat.qcm); Nav.garder('flash', () => Etat.flash);
+  function dialogue(html) { const d = $('#dlg'); d.innerHTML = html; if (d.open) return; d.showModal(); const fini = Nav.etape(() => d.close(), () => d.open); d.addEventListener('close', fini, { once: true }); }
   function resultat(e, score) { Donnees.maj(d => { d.resultats.push({ ex: e.id, type: e.type, matiere: e.matiere, score: Math.round(score), date: Date.now() }); }); Progres.resultat(e, score); }
   function erreur(form, t) { form.querySelector('.erreur')?.remove(); const p = document.createElement('p'); p.className = 'erreur'; p.setAttribute('role', 'alert'); p.textContent = t; form.prepend(p); p.scrollIntoView({ block: 'nearest' }); }
 
@@ -76,8 +98,10 @@ const App = (() => {
     porte(b) { porte = b.dataset.v; rendre(); },
     sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
     menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
-    plus() { dialogue(`<h2>Plus</h2><nav class="nav">${NAV.slice(4).map(([i, h, t]) => `<a href="#/${h}" data-a="fermer">${ic(i)}${t}</a>`).join('')}</nav><div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
-    fermer() { $('#dlg').close(); }, 'avis-autre'() { rendre(); },
+    plus() { const bas = ['', 'matieres', 'fiches', 'exercices']; dialogue(`<h2>Plus</h2>${[...GROUPES, ['', [NAV[NAV.length - 1]]]].map(([g, l]) => { l = l.filter(x => !bas.includes(x[1])); return l.length ? `${g ? `<h3 class="ng-h">${g}</h3>` : ''}<nav class="nav">${l.map(x => lienNav(x, 1)).join('')}</nav>` : ''; }).join('')}<div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
+    fermer() { $('#dlg').close(); },
+    'nav-retour'() { Nav.retour(parent()); },
+    groupe(b) { const o = groupesOuverts(), ouvert = b.getAttribute('aria-expanded') !== 'true'; o[b.dataset.g] = ouvert ? 1 : 0; try { localStorage.setItem(MENU, JSON.stringify(o)); } catch { } b.setAttribute('aria-expanded', ouvert); b.nextElementSibling.hidden = !ouvert; }, 'avis-autre'() { rendre(); },
     jour(b) { Etat.jour = +b.dataset.n ? Etat.jour + +b.dataset.n : 0; const n = b.dataset.n; $('#jour').innerHTML = Vues.jour(); $(`#jour [data-n="${n}"]`).focus(); },
     sem(b) { Etat.semaine = +b.dataset.n ? Etat.semaine + +b.dataset.n : 0; rendre(); },
     statut(b) { Donnees.maj(d => { (d.fiches[b.dataset.id] ||= {}).statut = b.dataset.v; }); Progres.marquer(b.dataset.id, b.dataset.v); $$('[data-a=statut]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
@@ -87,7 +111,7 @@ const App = (() => {
     'flash-debut'() { Etat.flash = { i: 0, r: false, ok: 0 }; $('#flash').innerHTML = Vues.flash(fi()); },
     'qcm-erreurs'() { const e = ex(), k = Donnees.data().erreurs?.[e.id] || [], q = e.questions.filter(x => k.includes(cleQ(x))); Etat.qcm = { i: 0, rep: [], ...(q.length && { q }) }; $('#qcm').innerHTML = Vues.qcm(e); },
     'qcm-debut'() { Etat.qcm = { i: 0, rep: [] }; $('#qcm').innerHTML = Vues.qcm(ex()); },
-    corrige(b) { const c = $('#corrige'); c.hidden = false; b.setAttribute('aria-expanded', 'true'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
+    corrige(b) { const c = $('#corrige'); if (c.hidden) Nav.etape(() => { const x = $('#corrige'); if (x) x.hidden = true; $('[data-a=corrige]')?.setAttribute('aria-expanded', 'false'); }, () => !$('#corrige')?.hidden); c.hidden = false; b.setAttribute('aria-expanded', 'true'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
     note(b) {
       Etat.notes[b.dataset.i] = +b.dataset.v; $$(`[data-a=note][data-i="${b.dataset.i}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
       total();
@@ -103,8 +127,7 @@ const App = (() => {
     },
     'evt-suppr'(b) { Donnees.maj(d => { d.agenda = d.agenda.filter(e => e.id !== b.dataset.id); }); $('#dlg').close(); rendre(); toast('Événement supprimé'); },
     exporter() {
-      Minuteur.solder(); const u = URL.createObjectURL(new Blob([JSON.stringify({ application: 'CampusDroit', date: new Date().toISOString(), donnees: Donnees.data() })], { type: 'application/json' }));
-      const a = document.createElement('a'); a.href = u; a.download = `campusdroit-${Donnees.jour(new Date())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+      Minuteur.solder(); Fichier.enregistrer(new Blob([JSON.stringify({ application: 'CampusDroit', date: new Date().toISOString(), donnees: Donnees.data() })], { type: 'application/json' }), `campusdroit-${Donnees.jour(new Date())}.json`, 'Sauvegarde CampusDroit');
       Donnees.maj(d => { d.sauvegarde = Date.now(); }); rendre(); toast('Sauvegarde téléchargée. Garde ce fichier.');
     },
     'cours-suppr'(b) { dialogue(`<h2>Supprimer cette fiche ?</h2><p>Elle sera effacée de cet appareil. Ton document d’origine n’est pas touché.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="cours-suppr-oui" data-id="${esc(b.dataset.id)}">Supprimer la fiche</button><button class="btn gris" data-a="fermer">Annuler</button></div>`); },
@@ -127,12 +150,13 @@ const App = (() => {
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
     'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A);
+  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A);
   const F = {
     ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
-    profil(v) { if (!Donnees.compte().demo) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); } Donnees.maj(d => { d.objectif = +v.objectif; }); rendre(); toast('Modifications enregistrées'); },
+    profil(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); rendre(); toast('Modifications enregistrées'); },
+    objectif(v) { Donnees.maj(d => { d.objectif = Math.min(80, Math.max(1, Math.round(+v.objectif) || 10)); }); rendre(); toast('Objectif enregistré'); },
     async mdp(v, f) { await Admin.changerMdp(v.ancien, v.neuf); Donnees.changerMdp(v.ancien, v.neuf); f.reset(); f.querySelector('.erreur')?.remove(); toast('Mot de passe changé'); },
     avis: envoyerAvis,
     cours(v, f) {

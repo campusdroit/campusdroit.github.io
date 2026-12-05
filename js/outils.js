@@ -70,3 +70,28 @@ const Graph = {
     return `<div class="ann" ${bulle(`${libelle} : ${pluriel(n, 'exercice')}`)}><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="47" fill="none" stroke="${piste}" stroke-width="5"/>${pct ? `<circle cx="52" cy="52" r="47" fill="none" stroke="${coul}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C * pct / 100} ${C}" transform="rotate(-90 52 52)"/>` : ''}</svg><div>${pct} %<small>${libelle}</small></div></div>`;
   },
 };
+
+/* Fichiers produits par CampusDroit (guide, fiches en PDF, sauvegarde).
+   Dans l’application installée sur iPhone et iPad, un lien de téléchargement ouvre le fichier à la place de l’application,
+   sans bouton de retour : on passe donc par le menu de partage du système (Enregistrer dans Fichiers, AirDrop, Mail…).
+   Ailleurs, téléchargement classique du navigateur ; le partage reste proposé quand l’appareil le permet. */
+const Fichier = (() => {
+  const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const objet = (blob, nom) => new File([blob], nom, { type: blob.type || 'application/octet-stream' });
+  const partageable = (blob, nom) => { try { return !!navigator.canShare?.({ files: [objet(blob, nom)] }); } catch { return false; } };
+  function telecharger(blob, nom) {
+    const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = nom; a.rel = 'noopener';
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  }
+  async function partager(blob, nom, titre) {
+    if (!partageable(blob, nom)) { telecharger(blob, nom); return 'telecharge'; }
+    try { await navigator.share({ files: [objet(blob, nom)], title: titre || nom }); return 'partage'; }
+    catch (e) { if (e.name === 'AbortError') return 'annule'; if (e.name === 'NotAllowedError') { toast('Touche à nouveau le bouton pour ouvrir le menu de partage.'); return 'refuse'; } telecharger(blob, nom); return 'telecharge'; }
+  }
+  /* « Télécharger » : enregistrement natif ; sur iPhone et iPad, menu de partage (qui contient « Enregistrer dans Fichiers »). */
+  const enregistrer = (blob, nom, titre) => ios && partageable(blob, nom) ? partager(blob, nom, titre) : (telecharger(blob, nom), Promise.resolve('telecharge'));
+  /* Fichier publié sur le site (ex. le guide) : gardé en mémoire pour que le menu de partage s’ouvre tout de suite au toucher. */
+  const memo = {};
+  const charger = url => memo[url] ||= fetch(url).then(r => { if (!r.ok) throw Error(); return r.blob(); }).catch(e => { delete memo[url]; throw Error('Fichier indisponible. Vérifie ta connexion.'); });
+  return { ios, partageable: () => !!navigator.canShare && partageable(new Blob(['x'], { type: 'application/pdf' }), 'x.pdf'), enregistrer, partager, charger };
+})();
