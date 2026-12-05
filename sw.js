@@ -2,7 +2,6 @@
    Il garde seulement une copie des fichiers publics du site, pour ouvrir l'application sans connexion.
    Règle : le réseau d'abord. En ligne, l'étudiant reçoit toujours la dernière version publiée ; la copie ne sert que hors connexion. */
 const CACHE = 'campusdroit-fichiers';
-const POLICES = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const c = await caches.open(CACHE), r = await fetch('./', { cache: 'no-cache' });
@@ -27,13 +26,13 @@ self.addEventListener('fetch', e => {
   const q = e.request, u = new URL(q.url);
   if (q.method !== 'GET') return; // envois (avis, IA) : jamais interceptés
   const local = u.origin === location.origin;
-  if (!local && !POLICES.test(q.url)) return; // GitHub, formulaires, modèles de transcription : non concernés
+  if (!local) return; // GitHub, formulaires, modèles de transcription : non concernés
   if (local && u.pathname.endsWith('/sw.js')) return;
   e.respondWith((async () => {
     const cle = q.mode === 'navigate' ? './' : q;
     try {
       const r = await fetch(q, local ? { cache: 'no-cache' } : {});
-      if (r.ok && (local || r.type === 'cors')) { const c = r.clone(); ranger(cle, c, local && q.mode !== 'navigate' ? u : null); }
+      if (r.ok && local) { const c = r.clone(); ranger(cle, c, local && q.mode !== 'navigate' ? u : null); }
       return r;
     } catch (err) {
       const r = await caches.match(cle, { ignoreSearch: q.mode === 'navigate' });
