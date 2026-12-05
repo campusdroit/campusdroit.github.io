@@ -30,3 +30,12 @@ CD.developper = (id, l) => { const f = CD.fiches.find(x => x.id === id); if (!f)
 /* Corrigé entièrement rédigé, qui remplace la version courte. */
 CD.corriger = (id, l) => { const e = CD.exercices.find(x => x.id === id); if (!e) return console.error('Exercice inconnu : ' + id); e.corrige = l.map(([titre, t]) => ({ titre, html: CD.texte(t) })); };
 CD.explications = {};
+
+/* Entraînements supplémentaires (QCM, séries de questions, examens blancs, mini-cas).
+   const E = CD.entrainement('penal-affaires', 'source');
+   E.qcm(id, titre, fiche, duree, [[question, [choix], [bonnes], explication], …])
+   E.exo(type, id, titre, fiche, duree, enonce, [[titre, texte], …], [[critère, points], …]) */
+CD.entrainement = (matiere, source) => ({
+  qcm: (id, titre, fiche, duree, l) => CD.exercice({ id, type: 'qcm', matiere, titre, fiche, duree, source, questions: l.map(([q, choix, bonnes, explication]) => ({ q, choix, bonnes, explication })) }),
+  exo: (type, id, titre, fiche, duree, enonce, corrige, bareme) => CD.exercice({ id, type, matiere, titre, fiche, duree, source, enonce: CD.texte(enonce), corrige: corrige.map(([t, x]) => ({ titre: t, html: CD.texte(x) })), bareme: bareme.map(([critere, points]) => ({ critere, points })) }),
+});
