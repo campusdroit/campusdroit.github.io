@@ -19,7 +19,7 @@ const Soutien = (() => {
         <p>CampusDroit est un projet indépendant, créé pour faciliter les révisions des étudiants en droit. Il est <strong>entièrement gratuit et le restera</strong>.</p>
         <p>Si le site t’est utile et que tu en as envie, tu peux contribuer à son développement et à son amélioration, du montant de ton choix. Chaque participation, même symbolique, est appréciée ; aucune n’est attendue.</p>
         <div class="actions"><a class="btn" href="${lien()}" target="_blank" rel="noopener">Faire une contribution</a></div>
-        <p class="sout-nb">Le paiement se fait directement avec Wero, depuis ton application bancaire. Cette contribution n’est pas un don ouvrant droit à une réduction d’impôt.</p></div>
+        <p class="sout-nb">Le paiement se fait directement avec Wero, depuis ton application bancaire. Cette contribution n’est pas un don ouvrant droit à une réduction d’impôt. <a href="#/guide/soutenir">Comment ça marche ?</a></p></div>
         ${R().qr ? `<figure class="sout-qr"><img src="${R().qr}" alt="QR code Wero pour contribuer à CampusDroit" width="560" height="535"><figcaption>Sur un autre appareil ? Scanne ce code avec ton téléphone.</figcaption></figure>` : ''}
       </section>
       <section class="carte sout-eng"><h2>En bref</h2><ul>${POINTS.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ul><p class="sout-nb"><a href="#/confidentialite">Confidentialité</a> · <a href="#/cgu">Conditions d’utilisation</a></p></section></div>`;
