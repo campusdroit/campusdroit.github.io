@@ -1,8 +1,8 @@
 /* Navigation, cadre de l'application et actions de l'utilisateur. */
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
-  const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['methode', 'methodes', 'Méthodologie'], ['espace', 'espace', 'Espace de travail'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
-  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices' };
+  const NAV = [['accueil', '', 'Tableau de bord'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['horloge', 'revisions', 'Révisions'], ['methode', 'methodes', 'Méthodologie'], ['espace', 'espace', 'Espace de travail'], ['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['plus', 'mes-cours', 'Mes fiches'], ['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances'], ['parametres', 'parametres', 'Paramètres']];
+  const PARENT = { redaction: 'plus', methode: 'methodes', jurisprudence: 'commentaire', lexique: 'livre', sources: 'livre', 'mes-cours': 'plus', explication: 'plus', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices' };
   let porte = 'connexion', dernierHash = null;
   const route = () => { const [ch, q] = location.hash.replace(/^#\/?/, '').split('?'), [p, id] = ch.split('/'); return { p: p || 'accueil', id, q: new URLSearchParams(q) }; };
   const ex = () => CD.exercices.find(e => e.id === route().id), fi = () => CD.fiches.find(f => f.id === route().id);
@@ -12,6 +12,7 @@ const App = (() => {
     const D = Donnees.data(), j = Donnees.jour(new Date()), l = [], dans = Donnees.jour(Donnees.plus(new Date(), 14));
     D.agenda.filter(e => e.type === 'examen' && e.date >= j && e.date <= dans).sort((a, b) => a.date.localeCompare(b.date)).forEach(e => l.push([e.titre, 'Le ' + dateFr(e.date + 'T12:00', { weekday: 'long', day: 'numeric', month: 'long' }), '#/planning']));
     const n = evtsDu(j).length; if (n) l.push([`${pluriel(n, 'événement')} aujourd’hui`, 'Voir le planning', '#/planning']);
+    const rv = Progres.resumeAccueil(); if (rv) l.push(rv);
     const r = CD.fiches.filter(f => D.fiches[f.id]?.statut === 'revoir').length; if (r) l.push([`${pluriel(r, 'fiche')} à revoir`, 'Reprendre maintenant', '#/fiches?statut=revoir']);
     if (Donnees.serie() && Donnees.total(new Date()) < 60) l.push(['Ta série continue ?', 'Révise au moins une minute aujourd’hui', prochainPas()]);
     return l;
@@ -51,12 +52,13 @@ const App = (() => {
     if (p === 'guide') Guide.ouvrirFaq();
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
+    Progres.apresRendu(p, id);
   }
   const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'sources', 'Sources'], ['', 'aide', 'Aide et avis']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
   function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
   function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   function dialogue(html) { const d = $('#dlg'); d.innerHTML = html; d.showModal(); }
-  function resultat(e, score) { Donnees.maj(d => { d.resultats.push({ ex: e.id, type: e.type, matiere: e.matiere, score: Math.round(score), date: Date.now() }); }); }
+  function resultat(e, score) { Donnees.maj(d => { d.resultats.push({ ex: e.id, type: e.type, matiere: e.matiere, score: Math.round(score), date: Date.now() }); }); Progres.resultat(e, score); }
   function erreur(form, t) { form.querySelector('.erreur')?.remove(); const p = document.createElement('p'); p.className = 'erreur'; p.setAttribute('role', 'alert'); p.textContent = t; form.prepend(p); p.scrollIntoView({ block: 'nearest' }); }
 
   function total() {
@@ -72,13 +74,13 @@ const App = (() => {
   const A = {
     demo() { Donnees.demo(); Etat.jour = 0; location.hash = '#/'; rendre(); },
     porte(b) { porte = b.dataset.v; rendre(); },
-    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
     menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
     plus() { dialogue(`<h2>Plus</h2><nav class="nav">${NAV.slice(4).map(([i, h, t]) => `<a href="#/${h}" data-a="fermer">${ic(i)}${t}</a>`).join('')}</nav><div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
     fermer() { $('#dlg').close(); }, 'avis-autre'() { rendre(); },
     jour(b) { Etat.jour = +b.dataset.n ? Etat.jour + +b.dataset.n : 0; const n = b.dataset.n; $('#jour').innerHTML = Vues.jour(); $(`#jour [data-n="${n}"]`).focus(); },
     sem(b) { Etat.semaine = +b.dataset.n ? Etat.semaine + +b.dataset.n : 0; rendre(); },
-    statut(b) { Donnees.maj(d => { (d.fiches[b.dataset.id] ||= {}).statut = b.dataset.v; }); $$('[data-a=statut]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
+    statut(b) { Donnees.maj(d => { (d.fiches[b.dataset.id] ||= {}).statut = b.dataset.v; }); Progres.marquer(b.dataset.id, b.dataset.v); $$('[data-a=statut]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
     imprimer() { print(); },
     'flash-tourner'() { Etat.flash.r = !Etat.flash.r; $('#flash').innerHTML = Vues.flash(fi()); $('.flash').focus(); },
     'flash-suite'(b) { const s = Etat.flash; s.ok += +b.dataset.ok; s.i++; s.r = false; $('#flash').innerHTML = Vues.flash(fi()); $('#flash button').focus(); },
@@ -97,7 +99,7 @@ const App = (() => {
     mn() { Minuteur.basculer(); }, 'mn-reinit'() { Minuteur.reinit(); },
     evt(b) {
       const e = Donnees.data().agenda.find(x => x.id === b.dataset.id) || { titre: '', date: Donnees.jour(Etat.semaine ? Donnees.plus(Donnees.lundi(), Etat.semaine * 7) : new Date()), debut: '09:00', fin: '11:00', type: 'cours' };
-      dialogue(`<form class="form" data-f="evt" data-id="${e.id || ''}"><h2 style="margin:0">${e.id ? 'Modifier l’événement' : 'Ajouter un événement'}</h2><label class="champ">Titre<input name="titre" required maxlength="80" value="${esc(e.titre)}"></label><label class="champ">Type<select name="type">${[['cours', 'Cours'], ['td', 'TD ou autre'], ['revision', 'Révision'], ['examen', 'Examen']].map(([v, t]) => `<option value="${v}" ${v === e.type ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="champ">Date<input name="date" type="date" required value="${e.date}"></label><div class="duo"><label class="champ">Début<input name="debut" type="time" required value="${e.debut}"></label><label class="champ">Fin<input name="fin" type="time" required value="${e.fin}"></label></div><div class="actions"><button class="btn">Enregistrer</button><button type="button" class="btn gris" data-a="fermer">Annuler</button>${e.id ? `<button type="button" class="btn danger" data-a="evt-suppr" data-id="${e.id}">Supprimer</button>` : ''}</div></form>`);
+      dialogue(`<form class="form" data-f="evt" data-id="${e.id || ''}"><h2 style="margin:0">${e.id ? 'Modifier l’événement' : 'Ajouter un événement'}</h2><label class="champ">Titre<input name="titre" required maxlength="80" value="${esc(e.titre)}"></label><label class="champ">Type<select name="type">${[['cours', 'Cours'], ['td', 'TD ou autre'], ['revision', 'Révision'], ['examen', 'Examen']].map(([v, t]) => `<option value="${v}" ${v === e.type ? 'selected' : ''}>${t}</option>`).join('')}</select></label>${e.type === 'examen' || !e.id ? `<label class="champ">Matière (pour un examen)<select name="matiere"><option value="">Aucune</option>${CD.matieres.filter(m => CD.fiches.some(f => f.matiere === m.id)).map(m => `<option value="${m.id}" ${m.id === e.matiere ? 'selected' : ''}>${m.titre}</option>`).join('')}</select></label>` : ''}${e.prog ? `<p class="note">Séance de ton programme de révision.${e.lien ? ` <a href="${e.lien}" data-a="fermer">Commencer</a>` : ''}</p>` : ''}<label class="champ">Date<input name="date" type="date" required value="${e.date}"></label><div class="duo"><label class="champ">Début<input name="debut" type="time" required value="${e.debut}"></label><label class="champ">Fin<input name="fin" type="time" required value="${e.fin}"></label></div><div class="actions"><button class="btn">Enregistrer</button><button type="button" class="btn gris" data-a="fermer">Annuler</button>${e.prog ? `<button type="button" class="btn clair" data-a="prog-fait" data-id="${e.id}">${e.fait ? 'Pas encore faite' : 'Séance faite'}</button>` : ''}${e.id ? `<button type="button" class="btn danger" data-a="evt-suppr" data-id="${e.id}">Supprimer</button>` : ''}</div></form>`);
     },
     'evt-suppr'(b) { Donnees.maj(d => { d.agenda = d.agenda.filter(e => e.id !== b.dataset.id); }); $('#dlg').close(); rendre(); toast('Événement supprimé'); },
     exporter() {
@@ -123,11 +125,11 @@ const App = (() => {
     installer: () => Installer.installer(),
     'choisir-import'() { $('[data-import]').click(); },
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
-    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A);
+  Object.assign(A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A);
   const F = {
-    ...Admin.F, ...Parcours.F, ...Notifs.F,
+    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!Donnees.compte().demo) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); } Donnees.maj(d => { d.objectif = +v.objectif; }); rendre(); toast('Modifications enregistrées'); },
@@ -141,11 +143,11 @@ const App = (() => {
       Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== id).concat(l); }); location.hash = '#/fiche/' + id; toast(f.dataset.id ? 'Fiche mise à jour' : 'Fiche créée');
     },
     libre(v) { Minuteur.choisir('libre', Math.round(+v.min)); rendre(); },
-    evt(v, f) { if (v.fin <= v.debut) throw Error('L’heure de fin doit être après l’heure de début.'); const id = f.dataset.id; Donnees.maj(d => { d.agenda = d.agenda.filter(e => e.id !== id); d.agenda.push({ ...v, id: id || 'e' + Date.now() }); }); $('#dlg').close(); rendre(); toast('Événement enregistré'); },
+    evt(v, f) { if (v.fin <= v.debut) throw Error('L’heure de fin doit être après l’heure de début.'); const id = f.dataset.id; Donnees.maj(d => { const old = d.agenda.find(e => e.id === id) || {}; d.agenda = d.agenda.filter(e => e.id !== id); d.agenda.push({ ...old, ...v, matiere: v.matiere ?? old.matiere, id: id || 'e' + Date.now() }); }); $('#dlg').close(); rendre(); toast('Événement enregistré'); },
     qcm(v, f) {
       const s = Etat.qcm, e = ex(), Q = s.q || e.questions, q = Q[s.i];
       if (s.rep[s.i]) { s.i++; if (s.i === Q.length && !s.q) resultat(e, s.rep.filter(r => r.ok).length / s.i * 100); }
-      else { const c = $$('input:checked', f).map(x => +x.value); if (!c.length) throw Error('Choisis une réponse avant de valider.'); s.rep[s.i] = { choix: c, ok: c.length === q.bonnes.length && c.every(x => q.bonnes.includes(x)) }; const ok = s.rep[s.i].ok, kq = cleQ(q); Donnees.maj(d => { const l = ((d.erreurs ||= {})[e.id] || []).filter(x => x !== kq); if (!ok) l.push(kq); if (l.length) d.erreurs[e.id] = l; else delete d.erreurs[e.id]; }); }
+      else { const c = $$('input:checked', f).map(x => +x.value); if (!c.length) throw Error('Choisis une réponse avant de valider.'); s.rep[s.i] = { choix: c, ok: c.length === q.bonnes.length && c.every(x => q.bonnes.includes(x)) }; const ok = s.rep[s.i].ok, kq = cleQ(q); Donnees.maj(d => { const l = ((d.erreurs ||= {})[e.id] || []).filter(x => x !== kq); if (!ok) l.push(kq); if (l.length) d.erreurs[e.id] = l; else delete d.erreurs[e.id]; }); Progres.reponseQcm(e, q, c, ok); }
       const r = s.rep[s.i]; $('#qcm').innerHTML = Vues.qcm(e); (r ? $('#qcm .btn') : $('#qq') || $('#qcm .btn')).focus();
     },
   };
@@ -163,7 +165,7 @@ const App = (() => {
   document.addEventListener('change', ev => {
     const t = ev.target;
     if (t.dataset.periode) { Etat.per[t.dataset.periode] = +t.value; Vues.remplirAccueil(); }
-    if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); location.hash = `#/${p}?${q}`; }
+    if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); const { id } = route(); location.hash = `#/${p}${id ? '/' + id : ''}?${q}`; }
     if ('mnMat' in t.dataset) { Minuteur.solder(); Minuteur.poser({ ...Minuteur.etat(), matiere: t.value }); }
     if ('import' in t.dataset && t.files[0]) t.files[0].text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); confirmerImport(o.date); }).catch(e => toast(e.message)).finally(() => { t.value = ''; });
   });
@@ -188,7 +190,7 @@ const App = (() => {
   window.addEventListener('hashchange', () => { b.hidden = true; rendre(); });
   let t, l = innerWidth; window.addEventListener('resize', () => { if (innerWidth === l) return; l = innerWidth; clearTimeout(t); t = setTimeout(() => { if (Donnees.compte() && route().p === 'accueil') { $('#jour').innerHTML = Vues.jour(); Vues.remplirAccueil(); } }, 120); });
   window.addEventListener('stockage-plein', () => toast('Enregistrement impossible : la mémoire du navigateur est pleine ou bloquée.'));
-  return { rendre, dialogue, total, index, demarrer() { Modifs.appliquer(); rendre(); } };
+  return { rendre, dialogue, total, index, resultatPublic: resultat, demarrer() { Modifs.appliquer(); rendre(); } };
 })();
 App.demarrer();
 

@@ -91,3 +91,10 @@ E.exo('question', 'examen-blanc-compta', 'Examen blanc : comptabilité et contr�
 ],
 [['Q1 : lien et différence', 4], ['Q2 : délais et interruption', 6], ['Réflexion : problématique et plan', 4], ['Réflexion : argumentation et précision', 6]]);
 })();
+
+/* Mode examen : déroulé de l’épreuve, partie par partie (corr : blocs du corrigé correspondants). */
+CD.exercices.find(x => x.id === 'examen-blanc-compta').epreuve = [
+  { t: 'texte', k: 'q1', court: 'Question 1', titre: 'Question 1 : résultat comptable et résultat fiscal (4 points)', consigne: '<p>Pourquoi le résultat comptable et le résultat fiscal sont-ils liés mais différents ?</p>', corr: [0] },
+  { t: 'texte', k: 'q2', court: 'Question 2', titre: 'Question 2 : le droit de reprise (6 points)', consigne: '<p>Présente le droit de reprise de l’administration : délais et interruption.</p>', corr: [1] },
+  { t: 'texte', k: 'refl', court: 'Réflexion', titre: 'Sujet de réflexion (10 points)', consigne: '<p>« Le contrôle fiscal : un rapport de force ou un dialogue ? »</p><p>Une problématique et un plan argumenté, appuyés sur les procédures étudiées, sont attendus.</p>', corr: [2, 3] },
+];

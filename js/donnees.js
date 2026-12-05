@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {} });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {} });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -124,6 +124,11 @@ const Donnees = (() => {
     if (!('approfs' in s)) d.approfs = data().approfs;
     d.redigees = d.redigees.filter(f => objet(f) && /^redac-[a-z0-9]+$/.test(f.id) && typeof f.html === 'string').map(f => ({ id: f.id, titre: String(f.titre || 'Sans titre').slice(0, 120), matiere: CD.matieres.some(m => m.id === f.matiere) ? f.matiere : CD.matieres[0].id, html: f.html, cree: +f.cree || Date.now(), maj: +f.maj || Date.now() }));
     if (!('redigees' in s)) d.redigees = data().redigees || []; // une ancienne sauvegarde ne fait pas disparaître les fiches rédigées
+    const txt = (x, n) => String(x ?? '').slice(0, n), liste = x => Array.isArray(x) ? x.map(y => txt(y, 600)).slice(0, 20) : [];
+    d.fautes = d.fautes.filter(objet).map(f => ({ id: id(f.id), ex: id(f.ex), cle: txt(f.cle, 100), fiche: id(f.fiche), matiere: id(f.matiere), type: ['qcm', 'examen', 'redac'].includes(f.type) ? f.type : 'qcm', qt: txt(f.qt, 600), ch: liste(f.ch), bon: liste(f.bon), expl: txt(f.expl, 900), date: +f.date || Date.now(), n: Math.max(1, +f.n || 1), fait: +f.fait || 0 })).filter(f => f.id);
+    d.examens = d.examens.filter(x => objet(x) && objet(x.rep) && objet(x.qcm)).map(x => ({ ...x, id: id(x.id), ex: id(x.ex), etat: x.etat === 'fini' ? 'fini' : 'encours', ecoule: Math.max(0, +x.ecoule || 0), rep: Object.fromEntries(Object.entries(x.rep).map(([k, v]) => [id(k), txt(v, 50000)])), qcm: Object.fromEntries(Object.entries(x.qcm).map(([k, v]) => [k, liste(v)])) })).filter(x => x.id);
+    d.glossaire = d.glossaire.filter(x => objet(x) && x.terme).map(x => ({ id: id(x.id), terme: txt(x.terme, 100), def: txt(x.def, 2000), ex: txt(x.ex, 1000), rq: txt(x.rq, 1000), matiere: id(x.matiere), theme: txt(x.theme, 60), lex: txt(x.lex, 200), cree: +x.cree || Date.now(), maj: +x.maj || Date.now(), ok: +x.ok || 0, ko: +x.ko || 0 })).filter(x => x.id);
+    for (const k of ['fautes', 'examens', 'glossaire', 'perso']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }

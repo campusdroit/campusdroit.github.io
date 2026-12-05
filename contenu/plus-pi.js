@@ -221,3 +221,11 @@ mini('mini-pi-logo', 'Le logo de l’agence', 'pi-signes',
   ['Conclusion', 'La start-up n’est pas propriétaire des droits d’auteur sur le logo. Sa marque est exposée à une action en nullité fondée sur ce droit antérieur. Elle doit régulariser au plus vite par une cession écrite.'],
 ]);
 })();
+
+/* Mode examen : déroulé de l’épreuve, partie par partie (corr : blocs du corrigé correspondants). */
+CD.exercices.find(x => x.id === 'examen-blanc-pi').epreuve = [
+  { t: 'texte', k: 'q1', court: 'Question 1', titre: 'Question 1 : la marque et ses fonctions (3 points)', consigne: '<p>Définis la marque et présente ses fonctions.</p>', corr: [0] },
+  { t: 'texte', k: 'q2', court: 'Question 2', titre: 'Question 2 : l’opposition (3 points)', consigne: '<p>Présente la procédure d’opposition à une demande de marque.</p>', corr: [1] },
+  { t: 'texte', k: 'q3', court: 'Question 3', titre: 'Question 3 : inventions de salariés (4 points)', consigne: '<p>Distingue l’invention de mission et l’invention hors mission attribuable.</p>', corr: [2] },
+  { t: 'texte', k: 'refl', court: 'Réflexion', titre: 'Sujet de réflexion (10 points)', consigne: '<p>« La marque : un monopole perpétuel au service de la concurrence ? »</p><p>Une introduction avec une problématique et un plan en deux parties sont attendus.</p>', corr: [3, 4] },
+];

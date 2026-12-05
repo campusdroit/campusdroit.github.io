@@ -388,3 +388,28 @@ mark.acompleter{background:#fff1c2;color:#6b4a00;border-radius:5px;padding:1px 6
 /* Petits téléphones : l’en-tête tient sur une ligne (le temps du minuteur ne s’affiche que s’il tourne) */
 @media(max-width:420px){.haut .puce{padding:0 9px}.haut .puce:not(.marche) [data-mn=temps]{display:none}}
 .nt-g{border:0;padding:0;margin:0;display:grid;gap:2px}.nt-g legend{font-weight:600;margin-bottom:6px;padding:0}.nt-j{display:flex;flex-wrap:wrap;gap:6px}.nt-j label{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:var(--fond);cursor:pointer;font-size:14px}
+/* Révisions, diagnostic, partiels, Mes erreurs, mode examen, glossaire, badges */
+.onglets{margin-bottom:var(--ecart);flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.onglets::-webkit-scrollbar{display:none}.onglets .chip{flex:none}
+.lienbtn{background:none;border:0;padding:4px 2px;color:var(--accent);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.ligne .j.v i{background:var(--vert)}.ligne .j.o i{background:#e0892b}.ligne.diag{grid-template-columns:minmax(120px,1.3fr) minmax(60px,1fr) auto}
+.exam-tete{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:var(--ecart)}.exam-tete h1{font-size:22px;margin:4px 0 0}
+.exam-temps{text-align:right}.exam-temps small{display:block;color:var(--doux);font-size:12px}.exam-temps strong{font-size:24px;font-variant-numeric:tabular-nums}.exam-temps strong.alerte{color:#c2410c}
+.exam-nav{flex-wrap:wrap;margin-bottom:var(--ecart)}.chip.fait{box-shadow:inset 0 0 0 2px var(--vert)}
+fieldset.exq{border:0;padding:0;margin:0 0 18px}fieldset.exq legend{font-weight:600;margin-bottom:8px;line-height:1.4}
+.copie{white-space:pre-wrap;background:var(--fond);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.analyse h3{font-size:15px;margin:14px 0 6px}.analyse ul{margin:0 0 6px 18px;line-height:1.55}
+.prog-jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.prog-jours input{text-align:center;padding-left:4px;padding-right:4px}
+.cases{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}.cases label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px}
+fieldset.champ{border:0;padding:0;margin:0}fieldset.champ legend{font-size:14px;font-weight:500}
+.exam-ligne{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.exam-ligne>a,.exam-ligne>span:first-child{flex:1 1 200px;min-width:0}.exam-ligne small{display:block}.exam-ligne .sel{max-width:200px}
+.prog-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}.prog-liste h3{font-size:14px;margin:0 0 6px;text-transform:capitalize}
+.ev.fait{opacity:.6}.ev.fait small{text-decoration:none}
+.erreurs{display:grid;gap:var(--ecart)}.faute h3{font-size:16px;margin:10px 0 8px;line-height:1.4}.faute p{margin:0 0 6px;font-size:14px}.faute.faite{opacity:.75}.faute .pied,.mot .pied{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.grille.badges{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:var(--ecart)}
+.badge{text-align:center;opacity:.6}.badge.eu{opacity:1}.badge h3{font-size:15px;margin:8px 0 4px}.badge p{font-size:13px;color:var(--doux);margin:0 0 8px}.badge small{font-size:12px;color:var(--doux)}.badge .j{margin-top:8px;height:6px}.badge .j i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.medaille{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--fond);color:var(--doux)}.badge.eu .medaille,.badge-fete .medaille{background:linear-gradient(135deg,#ffd76a,#f0a020);color:#5a3a00}.medaille svg{width:26px;height:26px}
+.badge-fete{text-align:center}.badge-fete .medaille{width:76px;height:76px;animation:fete .9s cubic-bezier(.2,1.4,.4,1)}.badge-fete .medaille svg{width:38px;height:38px}.badge-fete h2{margin:12px 0 8px}
+@keyframes fete{0%{transform:scale(.3) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.badge-fete .medaille{animation:none}}
+@media(max-width:700px){.prog-jours{grid-template-columns:repeat(4,minmax(0,1fr))}.ligne.diag{grid-template-columns:1fr;gap:4px}.exam-temps{text-align:left}.exam-tete h1{font-size:19px}.grille.badges{grid-template-columns:1fr 1fr}.badge{padding:14px 10px}}
+.rv a,.exam-ligne>a{flex-wrap:wrap;row-gap:0;padding-top:6px;padding-bottom:6px}.rv a span,.exam-ligne span{white-space:normal}.rv a small,.exam-ligne small{flex-basis:100%;margin-left:0;white-space:normal;color:var(--doux);font-weight:400}.exam-ligne{background:#ffffffe0;border:1px solid var(--ligne);border-radius:10px;padding:6px 10px}.exam-ligne>a{border:0;padding:0;background:none}

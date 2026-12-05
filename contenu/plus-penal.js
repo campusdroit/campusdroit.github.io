@@ -104,3 +104,10 @@ E.exo('question', 'examen-blanc-penal', 'Examen blanc : droit pénal des affaire
 ],
 [['Q1 : éléments de l’escroquerie', 5], ['Q2 : distinction exacte', 5], ['Réflexion : problématique et plan', 4], ['Réflexion : argumentation et références', 6]]);
 })();
+
+/* Mode examen : déroulé de l’épreuve, partie par partie (corr : blocs du corrigé correspondants). */
+CD.exercices.find(x => x.id === 'examen-blanc-penal').epreuve = [
+  { t: 'texte', k: 'q1', court: 'Question 1', titre: 'Question 1 : l’escroquerie (5 points)', consigne: '<p>Quels sont les éléments constitutifs de l’escroquerie ?</p>', corr: [0] },
+  { t: 'texte', k: 'q2', court: 'Question 2', titre: 'Question 2 : corruption et trafic d’influence (5 points)', consigne: '<p>Distingue la corruption et le trafic d’influence.</p>', corr: [1] },
+  { t: 'texte', k: 'refl', court: 'Réflexion', titre: 'Sujet de réflexion (10 points)', consigne: '<p>« Le droit pénal est-il encore l’outil principal de la régulation de la vie des affaires ? »</p><p>Une problématique et un plan argumenté sont attendus, et non une récitation du cours.</p>', corr: [2, 3] },
+];
