@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {} });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [] });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -68,7 +68,7 @@ const Donnees = (() => {
   const charger = () => convertir(lire('donnees:' + session(), {}));
   const data = () => cache || (cache = charger());
   /* Toujours relire avant d'écrire : deux onglets ouverts ne s'écrasent pas. */
-  function maj(fn) { if (!session()) return; cache = charger(); fn(cache); ecrire('donnees:' + session(), cache); }
+  function maj(fn) { if (!session()) return false; cache = charger(); fn(cache); return ecrire('donnees:' + session(), cache); }
   window.addEventListener('storage', () => { cache = null; });
 
   function inscrire({ prenom, nom, email, mdp }) {
@@ -110,10 +110,12 @@ const Donnees = (() => {
     d.erreurs = Object.fromEntries(Object.entries(d.erreurs).filter(([, x]) => Array.isArray(x)));
     d.voix = nombres(d.voix); d.approfs = Object.fromEntries(Object.entries(d.approfs).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(id)])); d.parcours = id('parcours' in s ? d.parcours : data().parcours);
     if (!('approfs' in s)) d.approfs = data().approfs;
+    d.redigees = d.redigees.filter(f => objet(f) && /^redac-[a-z0-9]+$/.test(f.id) && typeof f.html === 'string').map(f => ({ id: f.id, titre: String(f.titre || 'Sans titre').slice(0, 120), matiere: CD.matieres.some(m => m.id === f.matiere) ? f.matiere : CD.matieres[0].id, html: f.html, cree: +f.cree || Date.now(), maj: +f.maj || Date.now() }));
+    if (!('redigees' in s)) d.redigees = data().redigees || []; // une ancienne sauvegarde ne fait pas disparaître les fiches rédigées
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }
-  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
+  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, redigees: (d.redigees || []).length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
   function importer(d) { if (!ecrire('donnees:' + session(), d)) throw Error('La mémoire du navigateur est pleine. Rien n’a été remplacé.'); cache = null; }
   /* Demande au navigateur de ne pas effacer ces données quand il manque de place. */
   const proteger = () => navigator.storage?.persist?.().catch(() => false);
