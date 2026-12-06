@@ -14,7 +14,7 @@ const CHAMPS = {
 const STATUTS = { revoir: ['À revoir', 'o'], encours: ['En cours', ''], acquis: ['Acquise', 'v'] };
 const matiere = id => CD.matieres.find(m => m.id === id) || { id, titre: 'Autre' };
 const tagExemple = x => x.exemple ? '<span class="tag o">Exemple</span>' : '';
-const statut = id => { const s = Donnees.data().fiches[id]?.statut; return s ? `<span class="tag ${STATUTS[s][1]}">${STATUTS[s][0]}</span>` : '<span class="tag">Nouvelle</span>'; };
+const statut = id => { const s = Donnees.data().fiches[id]?.statut; return s ? `<span class="tag ${STATUTS[s][1]}">${STATUTS[s][0]}</span>` : '<span class="tag">À découvrir</span>'; };
 const dernierScore = id => Donnees.data().resultats.filter(r => r.ex === id).pop();
 const note = s => (s / 5).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + '/20';
 /* perso : 0 matières du site seulement (administration, jurisprudence), 1 avec les matières personnelles, 2 avec en plus « + Ajouter une matière ». */
