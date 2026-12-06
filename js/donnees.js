@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto' });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '' });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -133,7 +133,12 @@ const Donnees = (() => {
     d.fautes = d.fautes.filter(objet).map(f => ({ id: id(f.id), ex: id(f.ex), cle: txt(f.cle, 100), fiche: id(f.fiche), matiere: id(f.matiere), type: ['qcm', 'examen', 'redac'].includes(f.type) ? f.type : 'qcm', qt: txt(f.qt, 600), ch: liste(f.ch), bon: liste(f.bon), expl: txt(f.expl, 900), date: +f.date || Date.now(), n: Math.max(1, +f.n || 1), fait: +f.fait || 0 })).filter(f => f.id);
     d.examens = d.examens.filter(x => objet(x) && objet(x.rep) && objet(x.qcm)).map(x => ({ ...x, id: id(x.id), ex: id(x.ex), etat: x.etat === 'fini' ? 'fini' : 'encours', ecoule: Math.max(0, +x.ecoule || 0), rep: Object.fromEntries(Object.entries(x.rep).map(([k, v]) => [id(k), txt(v, 50000)])), qcm: Object.fromEntries(Object.entries(x.qcm).map(([k, v]) => [k, liste(v)])) })).filter(x => x.id);
     d.glossaire = d.glossaire.filter(x => objet(x) && x.terme).map(x => ({ id: id(x.id), terme: txt(x.terme, 100), def: txt(x.def, 2000), ex: txt(x.ex, 1000), rq: txt(x.rq, 1000), matiere: id(x.matiere), theme: txt(x.theme, 60), lex: txt(x.lex, 200), cree: +x.cree || Date.now(), maj: +x.maj || Date.now(), ok: +x.ok || 0, ko: +x.ko || 0 })).filter(x => x.id);
-    for (const k of ['fautes', 'examens', 'glossaire', 'perso']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
+    /* Surlignages, annotations et reprise de lecture */
+    const cleA = k => /^(fiche|arret):[\w-]{1,120}$/.test(k), COUL = ['jaune', 'vert', 'bleu', 'rose'];
+    d.annot = Object.fromEntries(Object.entries(objet(d.annot) ? d.annot : {}).filter(([k, l]) => cleA(k) && Array.isArray(l)).map(([k, l]) => [k, l.filter(a => objet(a) && typeof a.q === 'string' && a.q).slice(0, 500).map(a => ({ id: id(a.id), c: COUL.includes(a.c) ? a.c : 'jaune', q: txt(a.q, 3000), av: txt(a.av, 40), ap: txt(a.ap, 40), note: txt(a.note, 2000), sec: txt(a.sec, 120), titre: txt(a.titre, 160), mat: id(a.mat), t: +a.t || 0, ...(a.m && { m: +a.m }), ...(a.epingle && { epingle: 1 }) }))]).filter(([, l]) => l.length));
+    d.lecture = Object.fromEntries(Object.entries(objet(d.lecture) ? d.lecture : {}).filter(([k, p]) => cleA(k) && objet(p)).map(([k, p]) => [k, { k, r: Math.min(1, Math.max(0, +p.r || 0)), sec: txt(p.sec, 120), ancre: id(p.ancre), titre: txt(p.titre, 160), mat: id(p.mat), t: +p.t || 0 }]));
+    d.derniere = cleA(d.derniere) ? d.derniere : '';
+    for (const k of ['fautes', 'examens', 'glossaire', 'perso', 'annot', 'lecture']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }

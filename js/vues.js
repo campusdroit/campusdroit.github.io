@@ -41,7 +41,8 @@ function prochainPas() { // la prochaine chose utile à faire
 function aContinuer() {
   const d = Donnees.data(), f = CD.fiches.filter(x => ['encours', 'revoir'].includes(d.fiches[x.id]?.statut)).map(x => ['fiches', x.titre, '#/fiche/' + x.id, d.fiches[x.id].vu || 0]);
   const e = CD.exercices.filter(x => { const r = d.reponses[x.id]; return r && Object.values(r.champs || {}).some(t => t?.trim()) && !d.resultats.some(n => n.ex === x.id && n.date >= (r.maj || 0)); }).map(x => [x.type, x.titre, '#/exercice/' + x.id, d.reponses[x.id].maj || 0]);
-  const t = l => l.sort((a, b) => b[3] - a[3]), l = [...t(e).slice(0, 1), ...t(f)].slice(0, 2); return t(l);
+  const r = Annot.derniere(), lu = r && CD.fiches.some(x => '#/fiche/' + x.id === r.lien.split('?')[0]) ? [['fiches', `Reprendre : ${r.titre}${r.sec ? ' › ' + r.sec : ''}`, r.lien, r.t]] : [];
+  const t = l => l.sort((a, b) => b[3] - a[3]), l = [...lu, ...t(e).slice(0, 1), ...t(f).filter(x => !lu.some(y => y[2].startsWith(x[2] + '?')))].slice(0, 2); return t(l);
 }
 const cleQ = q => sansHtml(q.q).slice(0, 80);
 /* Ce qu’il vaut mieux reprendre : erreurs de QCM, dernières notes sous 10, fiches à revoir. */
@@ -112,7 +113,7 @@ const Vues = {
   fiche(id) {
     const f = CD.fiches.find(x => x.id === id); if (!f) return this.perdu();
     const d = Donnees.data().fiches[id] || {}, ex = CD.exercices.filter(e => e.fiche === id);
-    return `<div class="lecture"><article class="carte prose"><div class="tags"><a class="tag" href="#/matiere/${f.matiere}">${matiere(f.matiere).titre}</a>${Methodes.pourFiche(f)}${tagExemple(f)}</div><h1>${f.titre}</h1><p class="chapo">${f.resume}</p>${f.perso ? `<div class="actions noprint" style="margin:0 0 22px"><a class="btn" href="#/explication/${id}">${d.compris?.length ? 'Continuer l’explication' : 'Explique-moi ce cours'}</a><a class="btn gris" href="#/mes-cours/${id}">Voir le cours importé</a>${f.verifier?.length ? `<a class="btn clair" href="#verifier" data-ancre="verifier">${pluriel(f.verifier.length, 'point')} à vérifier</a>` : ''}</div>` : ''}
+    return `<div class="lecture"><article class="carte prose" data-annot="fiche:${id}" data-mat="${f.matiere}"><div class="tags"><a class="tag" href="#/matiere/${f.matiere}">${matiere(f.matiere).titre}</a>${Methodes.pourFiche(f)}${tagExemple(f)}</div><h1>${f.titre}</h1><p class="chapo">${f.resume}</p>${f.perso ? `<div class="actions noprint" style="margin:0 0 22px"><a class="btn" href="#/explication/${id}">${d.compris?.length ? 'Continuer l’explication' : 'Explique-moi ce cours'}</a><a class="btn gris" href="#/mes-cours/${id}">Voir le cours importé</a>${f.verifier?.length ? `<a class="btn clair" href="#verifier" data-ancre="verifier">${pluriel(f.verifier.length, 'point')} à vérifier</a>` : ''}</div>` : ''}
       ${f.plan.map((p, i) => `<h2 id="p${i}"${p.niv > 1 ? ' class="n2"' : ''}>${p.titre}</h2><div class="rich">${p.html}</div>`).join('')}
       ${f.aRetenir?.length ? `<div class="retenir"><h2>À retenir</h2><ul>${f.aRetenir.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
       ${articlesFiche(f)}${arretsFiche(f)}
