@@ -441,3 +441,9 @@ fieldset.groupe-cases{border:0;padding:0;margin:0;min-width:0}fieldset.groupe-ca
 .maj-dispo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;border-radius:14px;background:var(--carte);border:1px solid var(--ligne);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:.92rem}
 @media (min-width:900px){.maj-dispo{bottom:24px}}
 @media print{.maj-dispo{display:none}}
+
+/* Matières personnelles (js/matperso.js) */
+.mp-ajout{display:grid;gap:10px;padding:14px;margin-top:8px;border-radius:14px;background:var(--fond)}
+.mp-ajout .actions{margin:0}
+.redac-infos .mp-ajout{flex-basis:100%}
+.mp-ligne{padding-top:12px;margin-top:12px;border-top:1px solid var(--ligne)}

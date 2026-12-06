@@ -38,8 +38,8 @@ const App = (() => {
 
   function cadre() {
     const c = Donnees.compte(), l = notifs(), neuf = l.length && Donnees.data().notifsVues !== cleNotifs(l);
-    return `<a class="saut" href="#vue" data-ancre="vue">Aller au contenu</a><div class="app"><aside class="cote"><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><nav class="nav" aria-label="Navigation principale">${menuLateral()}</nav><nav class="nav nav-pied" aria-label="Réglages">${lienNav(NAV[NAV.length - 1])}</nav></aside>
-      <div><header class="haut">${route().p !== 'accueil' || Nav.peut() ? `<button class="puce nav-retour" data-a="nav-retour" aria-label="Retour à l’écran précédent" data-bulle="Retour">${ic('gauche')}</button>` : ''}<a class="logo tete-m" href="#/" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
+    return `<a class="saut" href="#vue" data-ancre="vue">Aller au contenu</a><div class="app"><aside class="cote"><a class="logo" href="#/" data-a="logo"><img src="img/logo.svg" alt="">CampusDroit</a><nav class="nav" aria-label="Navigation principale">${menuLateral()}</nav><nav class="nav nav-pied" aria-label="Réglages">${lienNav(NAV[NAV.length - 1])}</nav></aside>
+      <div><header class="haut">${route().p !== 'accueil' || Nav.peut() ? `<button class="puce nav-retour" data-a="nav-retour" aria-label="Retour à l’écran précédent" data-bulle="Retour">${ic('gauche')}</button>` : ''}<a class="logo tete-m" href="#/" data-a="logo" aria-label="CampusDroit, tableau de bord"><img src="img/logo.svg" alt=""><span>CampusDroit</span></a><div class="rech" role="search"><label>${ic('recherche')}<span class="sr">Rechercher</span><input id="rech" type="search" placeholder="Rechercher une fiche, un exercice…" autocomplete="off"><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd></label><div class="res" hidden></div></div>
         ${route().p !== 'accueil' ? `<button class="puce es-ajout" data-es="ajouter" aria-label="Ouvrir dans l’espace de travail" data-bulle="Ouvrir à côté, dans l’espace de travail">${ic('espace')}</button>` : ''}<a class="puce" href="#/minuteur">${ic('minuteur')}<span data-mn="temps"></span></a><button class="cloche ${neuf ? 'neuf' : ''}" data-a="menu" data-v="notifs" aria-label="Notifications" aria-expanded="false">${ic('cloche')}</button>
         <button class="profil" data-a="menu" data-v="profil" aria-label="Mon compte" aria-expanded="false"><b class="avatar">${esc((c.prenom[0] || '') + (c.nom[0] || '')).toUpperCase()}</b><span>${esc(c.prenom)} ${esc(c.nom)}<small>${c.admin ? 'Administration' : Parcours.actuel() ? 'Parcours ' + esc(Parcours.actuel().nom) : 'M1 Droit des affaires'}</small></span>${ic('bas')}</button>
         <div class="menu" id="m-notifs" hidden>${l.map(([t, s, h]) => `<a href="${h}">${esc(t)}<small>${esc(s)}</small></a>`).join('') || '<p>Rien à signaler.</p>'}</div><div class="menu" id="m-profil" hidden>${Vues.sectionsReglages().map(([k, t]) => `<a href="#/parametres${k ? '/' + k : ''}">${t}</a>`).join('')}${c.admin ? '<a href="#/admin">Administration</a>' : ''}<button data-a="sortir">${c.demo ? 'Quitter la démo' : 'Se déconnecter'}</button></div></header>
@@ -47,6 +47,7 @@ const App = (() => {
       <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(x => lienNav(x)).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
   }
   function rendre() {
+    MatPerso.sync(); // matières personnelles du compte connecté (aucune sans connexion)
     Notifs.planifier(); // met à jour les rappels prévus (connexion, déconnexion, planning, réglages)
     Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide' || route().p === 'soutenir' && Soutien.ouvert()) && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
     MesCours.charger(); const { p, id, q } = route(), neuf = location.hash !== dernierHash; dernierHash = location.hash;
@@ -102,6 +103,8 @@ const App = (() => {
     menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
     plus() { const bas = ['', 'matieres', 'fiches', 'exercices']; dialogue(`<h2>Plus</h2>${[...GROUPES, ['', [NAV[NAV.length - 1]]]].map(([g, l]) => { l = l.filter(x => !bas.includes(x[1])); return l.length ? `${g ? `<h3 class="ng-h">${g}</h3>` : ''}<nav class="nav">${l.map(x => lienNav(x, 1)).join('')}</nav>` : ''; }).join('')}<div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
     fermer() { $('#dlg').close(); },
+    /* Logo : retour au tableau de bord et historique repris de zéro (le lien « Tableau de bord » du menu garde l’historique). */
+    logo() { if ($('#dlg').open) $('#dlg').close(); Nav.reinitialiser(); rendre(); scrollTo(0, 0); },
     'nav-retour'() { Nav.retour(parent()); },
     groupe(b) { const o = groupesOuverts(), ouvert = b.getAttribute('aria-expanded') !== 'true'; o[b.dataset.g] = ouvert ? 1 : 0; try { localStorage.setItem(MENU, JSON.stringify(o)); } catch { } b.setAttribute('aria-expanded', ouvert); b.nextElementSibling.hidden = !ouvert; }, 'avis-autre'() { rendre(); },
     jour(b) { Etat.jour = +b.dataset.n ? Etat.jour + +b.dataset.n : 0; const n = b.dataset.n; $('#jour').innerHTML = Vues.jour(); $(`#jour [data-n="${n}"]`).focus(); },
@@ -152,9 +155,9 @@ const App = (() => {
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
     'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A);
+  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A, MatPerso.A);
   const F = {
-    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F,
+    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F, ...MatPerso.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); rendre(); toast('Modifications enregistrées'); },
@@ -181,6 +184,7 @@ const App = (() => {
   document.addEventListener('click', ev => {
     const an = ev.target.closest('[data-ancre]'); if (an) { ev.preventDefault(); const c = document.getElementById(an.dataset.ancre); c.scrollIntoView({ behavior: 'smooth' }); if (c.id === 'vue') c.focus(); return; }
     const b = ev.target.closest('[data-a]'); if (!ev.target.closest('.menu') && b?.dataset.a !== 'menu') fermerMenus(); if (!ev.target.closest('.rech') && $('.res')) $('.res').hidden = true;
+    if (b?.dataset.a === 'logo') { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); }
     if (b) A[b.dataset.a](b); else if (ev.target.closest('.menu a')) fermerMenus();
     if (ev.target.closest('.res a')) { $('.res').hidden = true; $('#rech').value = ''; }
   });

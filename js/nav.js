@@ -13,6 +13,8 @@ const Nav = (() => {
   const etat = () => history.state || {};
   const push = history.pushState.bind(history), remplacer = history.replaceState.bind(history);
   let n = etat().cd ?? 0, base = etat().base ?? n, hash = location.hash, R = null, dir = 0, aVerifier = false;
+  /* debut : première entrée accessible par Retour (le logo la déplace : voir reinitialiser). */
+  let debut = 0, rebond = false; try { if (!CADRE && etat().cd != null) debut = +sessionStorage.getItem(K + ':debut') || 0; } catch { }
   if (etat().cd == null) { M = {}; remplacer({ ...etat(), cd: n, base }, ''); } // nouvelle ouverture : historique neuf
   else R = M[base] || null; // après une actualisation : reprendre la position de lecture
   // Les remplacements faits par l’application gardent le numéro de l’entrée.
@@ -29,6 +31,9 @@ const Nav = (() => {
   /* Appelé à chaque changement d’entrée (nouvelle navigation, retour ou avance). */
   function suivre() {
     const s = etat();
+    // Avant le dernier clic sur le logo : on revient au point de départ (une seule fois : popstate et hashchange arrivent tous deux).
+    if (s.cd != null && s.cd < debut) { if (!rebond) { rebond = true; history.go(debut - s.cd); } return; }
+    rebond = false;
     if (s.cd === n && location.hash === hash) return;
     if (s.cd == null || location.hash !== hash) capturer(); // même écran (étape) : rien à mémoriser
     const ancien = hash; hash = location.hash;
@@ -82,7 +87,13 @@ const Nav = (() => {
   /* Quand l’en-tête n’est plus visible, le bouton Retour flotte pour rester accessible. */
   const flotter = () => document.documentElement.classList.toggle('nav-flottant', scrollY > 90);
   addEventListener('scroll', flotter, { passive: true });
-  const peut = () => n > 0;
+  const peut = () => n > debut;
+  /* Logo : le tableau de bord devient le nouveau point de départ. Les écrans d’avant ne sont plus accessibles par Retour. */
+  function reinitialiser() {
+    n++; base = n; debut = n; push({ cd: n, base }, '', '#/'); hash = location.hash; R = null; aVerifier = false;
+    M = {}; Object.keys(vif).forEach(k => delete vif[k]); ecrire();
+    if (!CADRE) try { sessionStorage.setItem(K + ':debut', debut); } catch { }
+  }
   function retour(secours) { if (peut()) history.back(); else location.hash = secours || '#/'; }
-  return { apres, repris, garder, etape, retour, peut };
+  return { apres, repris, garder, etape, retour, peut, reinitialiser };
 })();

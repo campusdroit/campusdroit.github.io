@@ -85,7 +85,7 @@ const Parcours = (() => {
   const tuile = (m, t) => { const b = bilan(m.id), e = CD.exercices.filter(x => x.matiere === m.id).length; return `<a class="carte tuile" href="#/matiere/${m.id}">${t ? `<div class="tags">${tag(t)}</div>` : ''}<h3>${matiere(m.id).titre}</h3>${t ? `<div class="prog"><i style="width:${part(b)}%"></i></div><div class="pied"><span>${resume(b)}</span></div>` : `<div class="pied">${b.fiches + e ? `<span>${pluriel(b.fiches, 'fiche')}</span><span>${pluriel(e, 'exercice')}</span>` : '<span>Contenu à venir</span>'}</div>`}</a>`; };
   function mesMatieres() {
     const M = matieres(), s = new Set(M.map(m => m.id)), g = (t, l) => l.length ? `<h2 class="ue">${t}</h2><div class="grille">${l.join('')}</div>` : '';
-    return g('Matières obligatoires', M.filter(m => m.genre === 'oral' || m.genre === 'ecrit').map(m => tuile(m, m))) + g('Approfondissements obligatoires', M.filter(m => m.genre === 'approf').map(m => tuile(m, m))) + g('Cours de base à réviser', M.filter(m => m.genre === 'base').map(m => tuile(m, m))) + g('Autres matières du catalogue', CD.matieres.filter(m => !s.has(m.id)).map(m => tuile(m)));
+    return g('Matières obligatoires', M.filter(m => m.genre === 'oral' || m.genre === 'ecrit').map(m => tuile(m, m))) + g('Approfondissements obligatoires', M.filter(m => m.genre === 'approf').map(m => tuile(m, m))) + g('Cours de base à réviser', M.filter(m => m.genre === 'base').map(m => tuile(m, m))) + g('Autres matières du catalogue', CD.matieres.filter(m => !s.has(m.id) && !m.perso).map(m => tuile(m)));
   }
   /* Carte du tableau de bord : une ligne par matière, avec l’épreuve et l’avancement. */
   function tableau() {

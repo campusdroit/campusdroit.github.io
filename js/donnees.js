@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {} });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [] });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -113,16 +113,20 @@ const Donnees = (() => {
     const non = () => Error('Ce fichier n’est pas une sauvegarde CampusDroit.'), s = obj?.donnees, v = vide(), objet = x => x && typeof x === 'object' && !Array.isArray(x);
     if (obj?.application !== 'CampusDroit' || !objet(s) || Object.keys(v).some(k => k in s && !memeType(v[k], s[k]))) throw non();
     const d = convertir(JSON.parse(JSON.stringify(s))), id = x => String(x || '').replace(/[^\w-]/g, '');
+    /* Matières personnelles d’abord : les contenus rangés dedans restent valables. */
+    d.matieresPerso = d.matieresPerso.filter(m => objet(m) && /^mp-[a-z0-9]+$/.test(m.id) && String(m.titre || '').trim()).map(m => ({ id: m.id, titre: String(m.titre).replace(/\s+/g, ' ').trim().slice(0, 60), cree: +m.cree || 0 })).filter((m, i, l) => l.findIndex(x => x.id === m.id) === i);
+    if (!('matieresPerso' in s)) d.matieresPerso = data().matieresPerso || [];
+    const connue = m => CD.matieres.some(x => x.id === m && !x.perso) || d.matieresPerso.some(x => x.id === m);
     d.agenda = d.agenda.filter(e => objet(e) && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.debut) && /^\d\d:\d\d$/.test(e.fin)).map((e, i) => ({ ...e, id: id(e.id) || 'i' + i, titre: String(e.titre || ''), type: ['cours', 'td', 'revision', 'examen'].includes(e.type) ? e.type : 'cours' }));
     d.resultats = d.resultats.filter(r => objet(r) && Number.isFinite(r.score) && Number.isFinite(r.date));
-    d.cours = d.cours.filter(c => objet(c) && /^perso-[a-z0-9]+$/.test(c.id) && typeof c.texte === 'string' && CD.matieres.some(m => m.id === c.matiere)).map(c => ({ ...c, titre: String(c.titre || 'Sans titre') }));
+    d.cours = d.cours.filter(c => objet(c) && /^perso-[a-z0-9]+$/.test(c.id) && typeof c.texte === 'string' && connue(c.matiere)).map(c => ({ ...c, titre: String(c.titre || 'Sans titre') }));
     const nombres = o => Object.fromEntries(Object.entries(o).filter(([, x]) => objet(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, n]) => Number.isFinite(n) && n >= 0))]));
     d.temps = nombres(d.temps); d.tempsMat = nombres(d.tempsMat);
     for (const k of ['fiches', 'reponses']) d[k] = Object.fromEntries(Object.entries(d[k]).filter(([, x]) => objet(x)));
     d.erreurs = Object.fromEntries(Object.entries(d.erreurs).filter(([, x]) => Array.isArray(x)));
     d.voix = nombres(d.voix); d.approfs = Object.fromEntries(Object.entries(d.approfs).filter(([, l]) => Array.isArray(l)).map(([k, l]) => [k, l.map(id)])); d.parcours = id('parcours' in s ? d.parcours : data().parcours);
     if (!('approfs' in s)) d.approfs = data().approfs;
-    d.redigees = d.redigees.filter(f => objet(f) && /^redac-[a-z0-9]+$/.test(f.id) && typeof f.html === 'string').map(f => ({ id: f.id, titre: String(f.titre || 'Sans titre').slice(0, 120), matiere: CD.matieres.some(m => m.id === f.matiere) ? f.matiere : CD.matieres[0].id, html: f.html, cree: +f.cree || Date.now(), maj: +f.maj || Date.now() }));
+    d.redigees = d.redigees.filter(f => objet(f) && /^redac-[a-z0-9]+$/.test(f.id) && typeof f.html === 'string').map(f => ({ id: f.id, titre: String(f.titre || 'Sans titre').slice(0, 120), matiere: connue(f.matiere) ? f.matiere : CD.matieres[0].id, html: f.html, cree: +f.cree || Date.now(), maj: +f.maj || Date.now() }));
     if (!('redigees' in s)) d.redigees = data().redigees || []; // une ancienne sauvegarde ne fait pas disparaître les fiches rédigées
     const txt = (x, n) => String(x ?? '').slice(0, n), liste = x => Array.isArray(x) ? x.map(y => txt(y, 600)).slice(0, 20) : [];
     d.fautes = d.fautes.filter(objet).map(f => ({ id: id(f.id), ex: id(f.ex), cle: txt(f.cle, 100), fiche: id(f.fiche), matiere: id(f.matiere), type: ['qcm', 'examen', 'redac'].includes(f.type) ? f.type : 'qcm', qt: txt(f.qt, 600), ch: liste(f.ch), bon: liste(f.bon), expl: txt(f.expl, 900), date: +f.date || Date.now(), n: Math.max(1, +f.n || 1), fait: +f.fait || 0 })).filter(f => f.id);
