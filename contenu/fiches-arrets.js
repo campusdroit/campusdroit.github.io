@@ -1793,3 +1793,232 @@ cj('62014CJ0240', {
   notions: [['Action directe', 'action de la victime contre l’assureur de responsabilité du responsable'], ['Règlement Rome II', 'règlement (CE) n° 864/2007 sur la loi applicable aux obligations non contractuelles']],
 });
 }
+
+/* ---------- Propriété industrielle ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+const tu = (celex, x) => CD.fichesArrets.push({ officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+/* ECLI et publication relevés sur Légifrance le 6 décembre 2026 */
+const MD = {"7048576":"|P","52267415":"ECLI:FR:CCASS:2025:CR01009|I","46990256":"ECLI:FR:CCASS:2023:CO00029|I","27303970":"ECLI:FR:CCASS:2013:C100377|P","43782051":"ECLI:FR:CCASS:2021:CO00593|I","43106173":"ECLI:FR:CCASS:2021:CO00079|I","28979812":"ECLI:FR:CCASS:2014:CO00506|I"};
+const cc = (id, x) => { const [e, p] = (MD[id] || '|').split('|'); CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT' + id.padStart(12, '0'), verifie: '6 décembre 2026', sources: [], ecli: e || undefined,
+  publication: p === 'I' ? 'Inédit (non publié au Bulletin)' : p === 'P' ? (e ? 'Publié au Bulletin' : 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance pour cette décision.') : undefined, ...x }); };
+cj('61999CJ0299', {
+  ecli: 'ECLI:EU:C:2002:377',
+  ref: 'CJUE, 18 juin 2002, Philips c. Remington, C-299/99',
+  juridiction: 'Cour de justice des Communautés européennes', date: '18 juin 2002', numero: 'Affaire C-299/99',
+  faits: 'En 1966, Philips crée un rasoir électrique à trois têtes rotatives. En 1985, elle enregistre comme marque, au Royaume-Uni, la représentation de la face supérieure de ce rasoir : trois têtes circulaires disposées en triangle équilatéral. En 1995, son concurrent Remington commercialise un rasoir de configuration semblable. Philips agit en contrefaçon ; Remington demande l’annulation de la marque.',
+  procedure: 'La High Court annule la marque. Saisie en appel, la Court of Appeal (Angleterre et pays de Galles) interroge la Cour par des questions préjudicielles.',
+  moyens: 'La forme d’un produit peut-elle être une marque lorsque ses caractéristiques essentielles répondent à une fonction technique ? L’existence d’autres formes permettant le même résultat change-t-elle la réponse ?',
+  probleme: 'Un signe constitué par la forme fonctionnelle d’un produit peut-il être enregistré comme marque ?',
+  solution: '- La forme d’un produit peut être distinctive sans **addition arbitraire** (décoration sans but fonctionnel).\n- Un signe constitué exclusivement par la forme d’un produit **n’est pas susceptible d’enregistrement s’il est démontré que les caractéristiques fonctionnelles essentielles de cette forme sont attribuables uniquement au résultat technique**.\n- **La démonstration de l’existence d’autres formes permettant d’obtenir le même résultat technique n’écarte pas ce motif de refus ou de nullité.**',
+  portee: '- La marque, protégée sans limite de durée, ne doit pas prolonger le monopole d’une solution technique, qui relève du brevet.\n- Fondement de la jurisprudence Lego (2010) et Simba Toys (2016) ; règle aujourd’hui à l’article L. 711-2, 5°, du code de la propriété intellectuelle.',
+  notions: [['Marque de forme', 'marque constituée par la forme d’un produit ou de son conditionnement'], ['Motif absolu de refus', 'cause qui empêche l’enregistrement d’un signe, quels que soient les droits des tiers']],
+});
+cj('62009CJ0048', {
+  ecli: 'ECLI:EU:C:2010:516',
+  ref: 'CJUE, 14 sept. 2010, Lego Juris, C-48/09',
+  juridiction: 'Cour de justice de l’Union européenne, grande chambre', date: '14 septembre 2010', numero: 'Affaire C-48/09 P',
+  faits: 'En 1996, le groupe Lego demande l’enregistrement comme marque communautaire de la forme tridimensionnelle de sa brique rouge, pour des jeux et jouets. La marque est enregistrée, puis annulée à la demande d’un concurrent : les éléments de la brique, notamment les plots de la face supérieure, servent à l’assemblage et avaient été décrits dans d’anciens brevets.',
+  procedure: '- La grande chambre de recours de l’OHMI confirme la nullité ; le Tribunal rejette le recours de Lego.\n- Lego forme un pourvoi devant la Cour.',
+  moyens: 'Selon Lego, le refus ne vise que les formes « nécessaires » au résultat technique ; d’autres formes de briques permettraient le même résultat, et l’OHMI aurait mal identifié les caractéristiques essentielles du signe.',
+  probleme: 'La forme d’un produit dont toutes les caractéristiques essentielles sont fonctionnelles peut-elle être une marque, lorsque d’autres formes permettraient d’obtenir le même résultat ?',
+  solution: '**Rejet du pourvoi.**\n- Le signe est constitué « exclusivement » par la forme nécessaire à un résultat technique lorsque **toutes ses caractéristiques essentielles répondent à la fonction technique** ; la présence de caractéristiques non essentielles sans fonction technique est indifférente.\n- L’existence de **formes alternatives** permettant le même résultat n’écarte pas le motif de refus.\n- L’OHMI avait correctement identifié ces caractéristiques ; il pouvait aussi tenir compte d’éléments invisibles de la brique et des brevets antérieurs.',
+  portee: '- Suite de Philips : une solution technique ne peut pas être monopolisée sans limite de durée par le droit des marques.\n- La concurrence déloyale peut, le cas échéant, prendre le relais.',
+  notions: [['Caractéristiques essentielles', 'éléments les plus importants du signe, à identifier au cas par cas'], ['Brevet', 'titre qui protège une invention pour une durée limitée (20 ans)']],
+});
+cj('62015CJ0030', {
+  ecli: 'ECLI:EU:C:2016:849',
+  ref: 'CJUE, 10 nov. 2016, Simba Toys (Rubik’s Cube), C-30/15',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '10 novembre 2016', numero: 'Affaire C-30/15 P',
+  faits: 'En 1996, le titulaire des droits sur le Rubik’s Cube dépose comme marque de l’Union la forme d’un cube dont chaque face porte une structure en grille, pour des « puzzles en trois dimensions ». En 2006, le fabricant de jouets Simba Toys en demande la nullité, en soutenant que la forme est fonctionnelle.',
+  procedure: '- L’EUIPO rejette la demande en nullité ; par arrêt du 25 novembre 2014 (T-450/09), le Tribunal rejette le recours de Simba Toys.\n- Simba Toys forme un pourvoi devant la Cour.',
+  moyens: 'Selon Simba Toys, le Tribunal aurait dû tenir compte de la capacité de rotation du cube, fonction technique du produit réel, même si elle n’apparaît pas sur la représentation graphique.',
+  probleme: 'Pour apprécier si une forme est fonctionnelle, faut-il tenir compte de la fonction du produit concret, au-delà de la seule représentation déposée ?',
+  solution: '**Annulation** de l’arrêt du Tribunal et de la décision de l’EUIPO. **Les caractéristiques essentielles d’une forme doivent être appréciées au regard de la fonction technique du produit concret concerné.** Le Tribunal devait définir cette fonction (un puzzle en trois dimensions) et en tenir compte, en prenant en considération, le cas échéant, des éléments supplémentaires relatifs à la fonction du produit, et non la seule représentation graphique.',
+  portee: '- On ne peut pas échapper au motif de refus en déposant une représentation qui cache la fonction du produit.\n- Prolonge Philips et Lego.',
+  notions: [['Représentation graphique', 'reproduction du signe dans la demande d’enregistrement'], ['Nullité de la marque', 'annulation rétroactive d’une marque enregistrée en violation de la loi']],
+});
+cj('62001CJ0104', {
+  ecli: 'ECLI:EU:C:2003:244',
+  ref: 'CJCE, 6 mai 2003, Libertel, C-104/01',
+  juridiction: 'Cour de justice des Communautés européennes', date: '6 mai 2003', numero: 'Affaire C-104/01',
+  faits: 'En 1996, Libertel, opérateur néerlandais de téléphonie mobile, dépose comme marque la couleur orange pour des produits et services de télécommunications. Le dépôt comporte un rectangle orange et la mention « orange », sans code de couleur. L’office Benelux des marques refuse l’enregistrement, faute de caractère distinctif.',
+  procedure: 'Saisi du litige, le Hoge Raad der Nederlanden (Pays-Bas) interroge la Cour par des questions préjudicielles.',
+  moyens: 'Une couleur seule, sans délimitation dans l’espace, peut-elle être une marque, et à quelles conditions ?',
+  probleme: 'Une couleur en elle-même peut-elle constituer une marque distinctive ?',
+  solution: '- Une couleur en elle-même, sans délimitation dans l’espace, peut présenter un caractère distinctif pour certains produits et services, à condition de faire l’objet d’une **représentation graphique claire, précise, complète par elle-même, facilement accessible, intelligible, durable et objective**. La simple reproduction sur papier ne suffit pas ; **un code d’identification internationalement reconnu** peut suffire.\n- Il faut tenir compte de **l’intérêt général à ne pas restreindre indûment la disponibilité des couleurs** pour les autres opérateurs.\n- La couleur doit être apte, pour le public pertinent, à identifier le produit comme provenant d’une entreprise déterminée.',
+  portee: '- Une couleur seule n’est que rarement distinctive par nature ; elle le devient souvent par l’usage.\n- Critères de représentation repris par la jurisprudence ultérieure (marques de couleur, Louboutin).',
+  notions: [['Caractère distinctif', 'aptitude du signe à identifier l’origine commerciale du produit'], ['Code de couleur international', 'référence normalisée (par exemple Pantone) qui identifie précisément une nuance']],
+});
+cc('7048576', {
+  ref: 'Ass. plén., 7 mai 2004, n° 02-10.450',
+  juridiction: 'Cour de cassation, Assemblée plénière', date: '7 mai 2004', numero: 'Pourvoi n° 02-10.450',
+  faits: 'Un promoteur immobilier fait réaliser des dépliants publicitaires reproduisant la façade d’un immeuble historique de Rouen, l’hôtel de Girancourt, sans l’autorisation de son propriétaire. Celui-ci, qui avait financé une importante restauration, demande réparation du préjudice causé par l’utilisation de l’image de son bien.',
+  procedure: '- Par arrêt du 31 octobre 2001, la cour d’appel de Rouen rejette sa demande.\n- Le propriétaire se pourvoit en cassation.',
+  moyens: 'Selon le propriétaire, le droit de propriété (article 544 du code civil) emporte le droit exclusif d’exploiter son bien, y compris son image.',
+  probleme: 'Le propriétaire d’un bien peut-il s’opposer à toute utilisation de l’image de ce bien par un tiers ?',
+  solution: '**Rejet.** **Le propriétaire d’une chose ne dispose pas d’un droit exclusif sur l’image de celle-ci ; il peut toutefois s’opposer à l’utilisation de cette image par un tiers lorsqu’elle lui cause un trouble anormal.** Ce trouble n’était pas établi.',
+  portee: '- Fin du droit exclusif du propriétaire sur l’image de son bien.\n- Utile en droit des marques : un propriétaire ne peut s’opposer à une marque reproduisant l’image de son immeuble qu’en prouvant un trouble anormal.',
+  notions: [['Droit de propriété', 'droit de jouir et disposer des choses (article 544 du code civil)'], ['Trouble anormal', 'gêne excédant ce qu’on doit normalement supporter']],
+});
+tu('62023TJ0255', {
+  ecli: 'ECLI:EU:T:2024:240',
+  ref: 'TUE, 17 avr. 2024, Pablo Escobar, T-255/23',
+  juridiction: 'Tribunal de l’Union européenne, troisième chambre', date: '17 avril 2024', numero: 'Affaire T-255/23',
+  faits: 'En 2021, la société Escobar Inc. demande l’enregistrement de la marque de l’Union verbale « Pablo Escobar » pour de très nombreux produits et services. L’EUIPO refuse, la marque étant contraire à l’ordre public et aux bonnes mœurs.',
+  procedure: '- La chambre de recours de l’EUIPO confirme le refus.\n- La société saisit le Tribunal.',
+  moyens: 'Selon la requérante, le refus violait la présomption d’innocence : Pablo Escobar n’a jamais été condamné pénalement.',
+  probleme: 'Le nom d’une personne associée par le public au trafic de drogue peut-il être refusé comme marque contraire à l’ordre public et aux bonnes mœurs, alors qu’elle n’a jamais été condamnée ?',
+  solution: '**Rejet du recours.** La perception est appréciée par rapport aux personnes raisonnables, ayant des seuils moyens de sensibilité et de tolérance, au sein du public pertinent (ici espagnol). Ce public associe le nom au trafic de drogue et aux crimes d’une organisation criminelle : la marque est contraire à l’ordre public et aux bonnes mœurs (article 7, paragraphe 1, sous f), du règlement 2017/1001). L’absence de condamnation pénale, et la présomption d’innocence, ne changent pas cette perception du public.',
+  portee: '- Le refus repose sur la perception du public, non sur la vérité judiciaire des faits.\n- À rapprocher de l’affaire « La Mafia se sienta a la mesa » (2018).',
+  notions: [['Ordre public et bonnes mœurs', 'motif absolu de refus des signes choquants ou contraires aux valeurs fondamentales'], ['Public pertinent', 'public auquel les produits ou services sont destinés']],
+});
+cj('62007CJ0301', {
+  ecli: 'ECLI:EU:C:2009:611',
+  ref: 'CJCE, 6 oct. 2009, Pago, C-301/07',
+  juridiction: 'Cour de justice des Communautés européennes, deuxième chambre', date: '6 octobre 2009', numero: 'Affaire C-301/07',
+  faits: 'Pago est titulaire d’une marque communautaire figurative représentant une bouteille de jus de fruits en verre vert, très connue en Autriche. Un concurrent autrichien commercialise une boisson dans des bouteilles ressemblant à cette marque. Pago demande en référé l’interdiction de cette commercialisation, sur le fondement de la protection des marques renommées.',
+  procedure: 'L’Oberster Gerichtshof (Autriche) interroge la Cour par des questions préjudicielles.',
+  moyens: 'Une marque communautaire connue dans un seul État membre jouit-elle d’une « renommée dans la Communauté » ?',
+  probleme: 'Quelle étendue géographique doit avoir la renommée d’une marque communautaire pour bénéficier de la protection élargie ?',
+  solution: 'Pour bénéficier de la protection de l’article 9, paragraphe 1, sous c), du règlement 40/94, **une marque communautaire doit être connue d’une partie significative du public concerné, dans une partie substantielle du territoire de la Communauté**. Eu égard aux circonstances de l’affaire, **le territoire de l’État membre en cause (l’Autriche) peut constituer une partie substantielle** de ce territoire.',
+  portee: '- La renommée n’exige pas une notoriété dans toute l’Union.\n- Le territoire d’un seul État membre peut suffire, selon les circonstances.',
+  notions: [['Marque renommée', 'marque connue d’une partie significative du public, protégée même pour des produits différents'], ['Protection élargie', 'protection contre l’usage qui tire indûment profit de la renommée ou lui porte préjudice']],
+});
+tu('62021TJ0026', {
+  ecli: 'ECLI:EU:T:2022:350',
+  ref: 'TUE, 8 juin 2022, Apple, Think Different, T-26/21 à T-28/21',
+  juridiction: 'Tribunal de l’Union européenne, sixième chambre', date: '8 juin 2022', numero: 'Affaires jointes T-26/21 à T-28/21',
+  faits: 'Apple est titulaire de trois marques de l’Union verbales « THINK DIFFERENT », enregistrées à partir de 1997, notamment pour des ordinateurs. La société Swatch demande leur déchéance pour défaut d’usage sérieux. Apple produit des preuves de sa campagne publicitaire de 1997, d’articles de presse et des photographies, non datées, d’étiquettes de l’emballage d’un ordinateur iMac portant la marque.',
+  procedure: '- La division d’annulation de l’EUIPO prononce la déchéance ; la chambre de recours confirme.\n- Apple saisit le Tribunal.',
+  moyens: 'Selon Apple, les preuves établissaient l’usage sérieux des marques, et l’EUIPO aurait mal motivé ses décisions et méconnu son droit d’être entendue.',
+  probleme: 'Les éléments produits établissaient-ils l’usage sérieux de la marque, pour les produits visés, pendant la période pertinente ?',
+  solution: '**Rejet des recours.** Les éléments produits (campagne publicitaire ancienne, articles de presse, photographies non datées d’étiquettes où le signe occupe une place secondaire) **ne démontraient pas un usage sérieux** des marques pour les produits concernés pendant la période pertinente. La déchéance est confirmée.',
+  portee: '- Une marque célèbre peut être déchue si son titulaire ne prouve pas un usage sérieux récent.\n- La preuve doit être datée, concrète et liée aux produits enregistrés.',
+  notions: [['Usage sérieux', 'usage réel de la marque, pour les produits enregistrés, pendant cinq ans'], ['Déchéance', 'perte des droits sur une marque, notamment faute d’usage sérieux']],
+});
+tu('62023TJ0058', {
+  ecli: 'ECLI:EU:T:2024:360',
+  ref: 'TUE, 5 juin 2024, Big Mac, T-58/23',
+  juridiction: 'Tribunal de l’Union européenne, sixième chambre', date: '5 juin 2024', numero: 'Affaire T-58/23',
+  faits: 'En 2017, la chaîne irlandaise de restauration rapide Supermac’s demande la déchéance de la marque de l’Union « BIG MAC » de McDonald’s, enregistrée en 1996 pour de nombreux produits alimentaires et services de restauration.',
+  procedure: '- La division d’annulation prononce la déchéance ; la chambre de recours de l’EUIPO la limite à certains produits.\n- Supermac’s saisit le Tribunal.',
+  moyens: 'Selon Supermac’s, McDonald’s ne prouvait pas un usage sérieux pour plusieurs produits et services, notamment au poulet et de restauration.',
+  probleme: 'Le titulaire d’une marque très connue a-t-il prouvé l’usage sérieux pour chacun des produits et services visés ?',
+  solution: '**Annulation partielle et réformation** de la décision de l’EUIPO : la marque est **déchue pour les « sandwiches au poulet », les « aliments à base de volaille » et certains services de restauration** (exploitation de restaurants, « drive-in », plats à emporter), faute de preuve d’un usage sérieux. Pour d’autres produits (aliments à base de viande, sandwiches à la viande), l’usage était établi.',
+  portee: '- Même une marque mondialement connue doit prouver l’usage par catégorie de produits et services.\n- La preuve doit reposer sur des éléments concrets et objectifs.',
+  notions: [['Déchéance partielle', 'perte des droits pour certains produits seulement'], ['Sous-catégorie autonome', 'groupe de produits assez distinct pour que l’usage soit apprécié séparément']],
+});
+cc('52267415', {
+  ref: 'Crim., 10 sept. 2025, Louboutin, n° 24-81.914',
+  juridiction: 'Cour de cassation, chambre criminelle', date: '10 septembre 2025', numero: 'Pourvoi n° 24-81.914',
+  faits: 'En 2017, les douanes découvrent dans les locaux d’une société des sacs et douze paires de chaussures semblant contrefaire des marques, dont la marque de Christian Louboutin consistant en une semelle rouge. Le gérant et la société sont poursuivis pour contrebande, détention et vente de marchandises contrefaisantes.',
+  procedure: '- Le tribunal correctionnel les déclare coupables. Par arrêt du 26 février 2024, la cour d’appel de Paris confirme la culpabilité.\n- Les prévenus se pourvoient en cassation.',
+  moyens: 'Selon les prévenus, la marque était nulle car réduite à la forme d’une semelle, imposée par la nature du produit ; et il n’y avait pas de risque de confusion avec des chaussures entièrement rouges.',
+  probleme: 'Une marque consistant en une couleur appliquée sur la semelle d’une chaussure est-elle valable et peut-elle fonder une condamnation pénale pour contrefaçon ?',
+  solution: '- **Rejet** sur la validité : un signe n’est pas constitué « exclusivement » par la forme lorsque son objet principal est **une couleur précisée par un code international** (CJUE, 12 juin 2018, Louboutin, C-163/16). La cour d’appel a souverainement retenu son caractère distinctif.\n- **Rejet** sur la contrefaçon : la semelle rouge renvoie à la spécificité des chaussures de la marque et peut induire en erreur un consommateur moyen.\n- **Cassation partielle**, limitée aux intérêts civils : les dommages-intérêts n’étaient pas motivés au regard de l’article L. 716-14 du code de la propriété intellectuelle.',
+  portee: '- La marque de couleur appliquée à un endroit précis du produit peut être défendue devant le juge pénal.\n- Le cours conseille toutefois de préférer la voie civile ; ce conseil vient du cours, pas de l’arrêt.',
+  notions: [['Marque de position', 'signe défini par une couleur ou un motif appliqué à un endroit précis du produit'], ['Contrefaçon de marque', 'usage non autorisé d’un signe identique ou similaire créant un risque de confusion (article L. 716-10 du code de la propriété intellectuelle)']],
+});
+cc('46990256', {
+  ref: 'Com., 11 janv. 2023, Thales, n° 19-19.567',
+  juridiction: 'Cour de cassation, chambre commerciale', date: '11 janvier 2023', numero: 'Pourvoi n° 19-19.567',
+  faits: 'En 2010, Thales dépose une demande de brevet intitulée « Procédé d’affichage temporel de la mission d’un aéronef » : une frise chronologique (« timeline ») affichée au pilote. En 2018, le directeur général de l’INPI rejette la demande : son objet ne concernerait qu’une présentation d’informations associée à une méthode mathématique.',
+  procedure: '- Par arrêt du 21 mai 2019, la cour d’appel de Paris annule la décision de l’INPI : l’affichage partiel de la frise serait un moyen technique, distinct du contenu des informations.\n- Le directeur général de l’INPI se pourvoit en cassation.',
+  moyens: 'Selon l’INPI, la manière dont des informations sont agencées à l’écran n’apporte aucune contribution technique.',
+  probleme: 'Une demande de brevet portant sur un mode d’affichage d’informations est-elle exclue de la brevetabilité ?',
+  solution: '**Cassation**, au visa des articles L. 611-10, 2°, d) et L. 612-12 du code de la propriété intellectuelle : les présentations d’informations ne sont pas des inventions. La cour d’appel s’est bornée à reproduire les termes de la revendication, **sans établir l’existence d’une contribution technique** ni expliquer en quoi les moyens revendiqués étaient **des moyens techniques distincts de la simple présentation d’informations**. Renvoi devant la cour d’appel de Paris autrement composée.',
+  portee: '- Les exclusions de l’article L. 611-10 visent les présentations d’informations « en tant que telles ».\n- Le juge doit vérifier concrètement la contribution technique de l’invention.',
+  notions: [['Brevetabilité', 'conditions pour qu’une invention soit protégée : nouveauté, activité inventive, application industrielle'], ['Contribution technique', 'apport de l’invention à la solution d’un problème technique']],
+});
+cc('27303970', {
+  ref: 'Civ. 1re, 2013, Sango c. Coca-Cola',
+  juridiction: 'Cour de cassation, première chambre civile', date: '10 avril 2013', numero: 'Pourvoi n° 12-14.525',
+  faits: 'Coca-Cola commercialise une boisson sous la marque « Coca-Cola light sango », en référence à l’orange sanguine. Un scénariste qui porte le nom Sango, comme nom de famille et nom d’artiste, soutient que cette marque porte atteinte à son nom et demande réparation.',
+  procedure: '- Par arrêt du 25 février 2010, la cour d’appel de Versailles rejette ses demandes.\n- Il se pourvoit en cassation.',
+  moyens: 'Selon le demandeur, son nom d’auteur était protégé par le droit moral (article L. 121-1 du code de la propriété intellectuelle), et sa renommée dans le cinéma rendait l’usage commercial de son nom fautif.',
+  probleme: 'Le titulaire d’un nom de famille, utilisé aussi comme nom d’artiste, peut-il s’opposer à son emploi comme marque par une entreprise ?',
+  solution: '**Rejet.**\n- **Le droit moral de l’auteur au respect de son nom est attaché à l’œuvre de l’esprit** : il ne protège pas le nom patronymique en tant que tel, même utilisé pour une activité artistique.\n- Le demandeur ne prouvait pas que son nom ait acquis une notoriété certaine attachée à sa personne ; ce nom étant porté par de nombreuses personnes, son choix comme marque ne pouvait **induire un risque de confusion** portant atteinte à ses droits de la personnalité.',
+  portee: '- Pour s’opposer à l’usage de son nom comme marque, il faut prouver un risque de confusion et une atteinte à sa personnalité.\n- La date et le numéro de l’arrêt ne figuraient pas dans le cours : ils ont été retrouvés sur Légifrance.',
+  notions: [['Nom patronymique', 'nom de famille, attribut de la personnalité'], ['Droit moral', 'droits de l’auteur attachés à son œuvre, dont le respect de son nom (article L. 121-1 du code de la propriété intellectuelle)']],
+});
+cc('43782051', {
+  ref: 'Com., 13 janv. 2021, Rent a Car',
+  juridiction: 'Cour de cassation, chambre commerciale', date: '7 juillet 2021', numero: 'Pourvoi n° 19-16.028',
+  faits: 'La société Rent A Car, loueur de véhicules, est titulaire de la marque verbale française « Rent A Car », déposée en 1998 pour des véhicules (classe 12) et des services de location (classe 39). Des concurrents, les sociétés du groupe Enterprise, en demandent l’annulation pour défaut de caractère distinctif.',
+  procedure: '- Le tribunal annule la marque. Par arrêt du 15 janvier 2019, rendu sur renvoi après une première cassation (8 juin 2017), la cour d’appel de Paris confirme l’annulation.\n- Rent A Car se pourvoit en cassation.',
+  moyens: 'Selon Rent A Car, l’expression était seulement évocatrice des véhicules, et un sondage montrait que le public l’identifiait comme une marque de location de voitures.',
+  probleme: 'La marque « Rent A Car » est-elle descriptive, et peut-elle avoir acquis un caractère distinctif par l’usage ?',
+  solution: '**Cassation partielle sans renvoi** sur la validité de la marque.\n- Pour les **véhicules** : la cour d’appel n’a pas établi que la marque était **descriptive, et non simplement évocatrice**, de ces produits. **Le signe simplement évocateur n’est pas descriptif.**\n- Pour les **services de location** : **une marque peut acquérir un caractère distinctif par l’usage**. La cour d’appel, qui constatait qu’un sondage montrait que la marque était clairement identifiée par les titulaires du permis de conduire comme une marque de location de voitures, n’en a pas tiré les conséquences.\nLa Cour rejette elle-même la demande d’annulation et renvoie les autres points devant la cour d’appel de Paris.',
+  portee: '- Distinction entre signe descriptif (non distinctif) et signe évocateur (valable).\n- La distinctivité acquise par l’usage se prouve par des éléments concrets, comme un sondage.\n- **Attention** : le cours date l’arrêt du 13 janvier 2021. Aucun arrêt « Rent A Car » n’a été trouvé à cette date sur Légifrance ; la décision correspondante est celle du 7 juillet 2021 (n° 19-16.028), dont la cour d’appel de renvoi a statué le 10 février 2023.',
+  notions: [['Signe descriptif', 'signe qui désigne une caractéristique du produit ; il ne peut pas être une marque'], ['Distinctivité acquise par l’usage', 'un signe d’abord non distinctif peut devenir une marque valable si le public l’identifie comme telle']],
+});
+cc('43106173', {
+  ref: 'Com., 9 juin 2021, Giant',
+  juridiction: 'Cour de cassation, chambre commerciale', date: '27 janvier 2021', numero: 'Pourvoi n° 18-20.702',
+  faits: 'Le groupe Quick est titulaire de la marque internationale « Giant », enregistrée en 2006 pour des aliments, notamment de restauration rapide, et l’utilise pour un hamburger. Il poursuit la société Sodebo, qui vend des pizzas sous la marque « Pizza Giant Sodebo », déposée en 2011, pour contrefaçon et agissements parasitaires. Sodebo demande la nullité de la marque « Giant ».',
+  procedure: '- Par arrêt du 3 juillet 2018, rendu sur renvoi après cassation, la cour d’appel de Paris annule la partie française de la marque « Giant » et rejette les demandes de Quick.\n- Quick se pourvoit en cassation.',
+  moyens: 'Selon Quick, la distinctivité devait s’apprécier au regard des produits tels qu’enregistrés ; un sondage montrait que le public associait le mot à une marque ; et l’usage intense avait rendu le signe distinctif.',
+  probleme: 'Un mot anglais courant désignant la taille d’un produit peut-il être une marque valable pour des aliments ?',
+  solution: '- **Rejet** sur la validité : le mot anglais « Giant » était nécessairement compris par le consommateur francophone de produits de restauration rapide comme signifiant « géant », et **désignait une caractéristique des produits, leur quantité** ; la marque était dépourvue de distinctivité. Le sondage, postérieur de huit ans, ne renseignait pas sur la situation au dépôt.\n- **L’usage, même continu, intense et de longue durée, d’un signe non distinctif ne le rend pas nécessairement apte à identifier l’origine des produits.**\n- **Cassation partielle** sur le parasitisme, au visa de l’ancien article 1382 du code civil : l’action pour agissements parasitaires n’est pas subordonnée à un risque de confusion. Renvoi devant la cour d’appel de Paris.',
+  portee: '- Un mot étranger courant peut être descriptif pour le public français.\n- Le parasitisme reste ouvert à celui qui ne peut pas invoquer de droit privatif.\n- **Attention** : le cours date l’arrêt du 9 juin 2021. Aucun arrêt « Giant » n’a été trouvé à cette date sur Légifrance ; la décision correspondante est celle du 27 janvier 2021 (n° 18-20.702).',
+  notions: [['Caractère distinctif', 'aptitude du signe à identifier l’origine commerciale des produits'], ['Agissements parasitaires', 'fait de tirer profit, sans contrepartie, des efforts et investissements d’autrui']],
+});
+cc('28979812', {
+  ref: 'Com., 2014, Lacoste',
+  juridiction: 'Cour de cassation, chambre commerciale', date: '20 mai 2014', numero: 'Pourvoi n° 13-10.777',
+  faits: 'La société Lacoste utilise depuis 1933 un crocodile tête tournée vers la droite. La société singapourienne Crocodile International utilise depuis 1951 un crocodile tête tournée vers la gauche. En 1983, elles signent un accord de coexistence pour certains pays d’Asie. En 1994, Lacoste dépose en France trois marques représentant un saurien tourné vers la gauche, puis demande leur extension en Chine. Crocodile International demande l’annulation de ces dépôts comme frauduleux.',
+  procedure: '- Par arrêt du 12 octobre 2012, la cour d’appel de Paris juge frauduleux deux de ces dépôts et accorde un euro de dommages-intérêts.\n- Lacoste se pourvoit en cassation.',
+  moyens: 'Selon Lacoste, un dépôt français ne produit d’effet qu’en France, et la fraude suppose l’intention de priver autrui d’un signe qu’il avait le droit d’exploiter.',
+  probleme: 'Le dépôt d’une marque en France destiné à gêner un concurrent à l’étranger peut-il être frauduleux ?',
+  solution: '**Rejet.** Lacoste admettait avoir déposé en France ces marques, reprenant l’élément figuratif visé par l’accord de 1983, **pour se constituer en Chine des antériorités opposables** à son concurrent. Elle connaissait ce signe et avait **l’intention d’entraver son exploitation en Chine** : le dépôt était frauduleux, sans qu’il soit nécessaire de constater une atteinte aux intérêts du concurrent en France.',
+  portee: '- Le dépôt frauduleux s’apprécie au regard de l’intention du déposant, même si le préjudice visé se situe à l’étranger.\n- L’accord de coexistence éclaire la connaissance du signe par le déposant.\n- La date et le numéro de l’arrêt ne figuraient pas dans le cours : ils ont été retrouvés sur Légifrance.',
+  notions: [['Accord de coexistence', 'contrat par lequel deux titulaires de signes proches organisent leur usage respectif'], ['Dépôt frauduleux', 'dépôt fait pour priver autrui d’un signe nécessaire à son activité (article L. 712-6 du code de la propriété intellectuelle)']],
+});
+cc('47878975', {
+  ref: 'TJ Paris, 11 mai 2023, Rolls-Royce',
+  juridiction: 'Tribunal judiciaire de Paris', date: '11 mai 2023', numero: 'RG n° 22/14248', publication: 'Jugement de première instance, publié sur Légifrance.',
+  faits: 'Rolls-Royce Motor Cars est titulaire de la marque de l’Union semi-figurative « RR » (deux R entrelacés), enregistrée pour des automobiles. Un bar à chicha utilise un logo à deux « R » entrelacés sur son enseigne, ses pages Facebook et Instagram, comme nom commercial et dans son nom de domaine. Après deux mises en demeure, Rolls-Royce l’assigne pour atteinte à sa marque renommée.',
+  procedure: 'Le défendeur, régulièrement assigné, ne constitue pas avocat ; le tribunal statue au vu des seules demandes.',
+  moyens: 'Selon Rolls-Royce, l’usage d’un logo similaire par un bar, pour une activité sans rapport avec les automobiles, portait atteinte à la renommée de sa marque.',
+  probleme: 'Le titulaire d’une marque renommée peut-il s’opposer à l’usage d’un signe similaire pour une activité sans lien avec les produits enregistrés ?',
+  solution: 'Le tribunal juge qu’en utilisant le logo de deux « R » entrelacés, **similaire à la marque renommée**, comme enseigne et sur ses réseaux sociaux, le bar **a porté atteinte à la renommée de cette marque**. Il lui interdit cet usage sous astreinte et le condamne à 6 000 euros de dommages-intérêts. Il rejette en revanche les demandes visant le nom commercial au registre du commerce et le nom de domaine.',
+  portee: '- La protection de la marque renommée dépasse le principe de spécialité : elle joue même pour des activités sans rapport.\n- Décision de première instance : elle illustre la règle, sans faire jurisprudence.',
+  notions: [['Marque renommée', 'marque connue d’une partie significative du public, protégée au-delà des produits enregistrés'], ['Principe de spécialité', 'une marque n’est en principe protégée que pour les produits et services désignés']],
+});
+cc('43759837', {
+  ref: 'Affaire Citroën c. Polestar, TJ Paris, 4 juin 2020',
+  juridiction: 'Tribunal judiciaire de Paris', date: '4 juin 2020', numero: 'RG n° 19/08639', publication: 'Jugement de première instance, publié sur Légifrance (qui l’indique comme « tribunal de grande instance de Paris »).',
+  faits: 'Citroën est titulaire de marques figuratives françaises représentant son double chevron, enregistrées notamment pour des véhicules. Polestar, constructeur de voitures électriques, utilise un logo formé de deux chevrons. Citroën agit en contrefaçon et pour atteinte à la renommée de ses marques.',
+  procedure: 'Jugement contradictoire, rendu en premier ressort.',
+  moyens: 'Selon Citroën, le logo de Polestar imitait ses marques, créait un risque de confusion et tirait profit de leur renommée.',
+  probleme: 'L’usage d’un logo à deux chevrons par un concurrent constitue-t-il une contrefaçon ou une atteinte à la renommée des marques de Citroën ?',
+  solution: '- Le tribunal **rejette les demandes fondées sur la contrefaçon** de marques.\n- Il juge en revanche qu’en utilisant ses signes à titre de marque, Polestar **a porté atteinte à la renommée** des deux marques de Citroën. Il lui enjoint de cesser cet usage en France sous astreinte et la condamne à **150 000 euros** de dommages-intérêts pour l’atteinte au caractère distinctif des marques.',
+  portee: '- L’atteinte à la renommée s’examine séparément du risque de confusion : elle peut être retenue même quand la contrefaçon ne l’est pas.\n- Le cours mentionne aussi une suite en 2021 ; seul le jugement de 2020 est résumé ici.',
+  notions: [['Contrefaçon par imitation', 'usage d’un signe similaire créant un risque de confusion dans l’esprit du public'], ['Atteinte à la renommée', 'usage qui tire indûment profit du caractère distinctif ou de la renommée de la marque, ou leur porte préjudice']],
+});
+CD.fichesArrets.push({
+  ref: 'CAA Versailles, 20 juin 2017, n° 16VE00355', officiel: 'https://www.legifrance.gouv.fr/ceta/id/CETATEXT000036035300', verifie: '6 décembre 2026', sources: [],
+  juridiction: 'Cour administrative d’appel de Versailles, 3e chambre', date: '20 juin 2017', numero: 'Requête n° 16VE00355', publication: 'Inédit au recueil Lebon',
+  faits: 'Une chercheuse du CNRS a participé, au sein d’une équipe, à l’invention de deux médicaments anticancéreux, dont le Taxotère. Les brevets, déposés au nom du CNRS, sont concédés à des laboratoires. Elle perçoit chaque année une prime d’intéressement égale à un pourcentage des redevances. L’administration fiscale soumet ces sommes, pour 2005 à 2007, à la taxe sur la valeur ajoutée.',
+  procedure: '- Par jugement du 18 décembre 2015, le tribunal administratif de Versailles rejette sa demande de décharge.\n- Elle fait appel.',
+  moyens: 'Selon la chercheuse, ces primes étaient un complément de salaire lié à une invention de mission, et non le produit d’une activité économique indépendante soumise à la TVA.',
+  probleme: 'Les primes versées à un agent public, co-inventeur d’une invention de mission, sont-elles soumises à la TVA ?',
+  solution: 'Les médicaments ont été inventés par l’équipe **conformément à la mission qui lui avait été confiée** : il s’agit d’une **invention de mission** (article L. 611-7, 1, du code de la propriété intellectuelle). Les brevets appartenaient au CNRS et aucun droit patrimonial n’avait été transféré à la chercheuse. Les primes avaient donc **le caractère de complément de rémunération salariale** et non de contrepartie d’une activité économique indépendante (article 256 A du code général des impôts). **Décharge des rappels de TVA.**',
+  portee: '- Le régime des inventions de salariés commande le régime fiscal des sommes perçues.\n- Le cours l’utilise pour montrer les effets économiques et fiscaux du brevet.',
+  notions: [['Invention de mission', 'invention faite par le salarié dans l’exécution de sa mission inventive ; elle appartient à l’employeur'], ['Rémunération supplémentaire', 'somme due au salarié auteur d’une invention de mission']],
+});
+CD.fichesArrets.push({
+  ref: 'CA Paris, 10 févr. 2023, Rent a Car', officiel: 'https://www.courdecassation.fr/decision/63ecb26dc0a6c305dea9ff84', verifie: '6 décembre 2026', sources: [],
+  juridiction: 'Cour d’appel de Paris', date: '10 février 2023', numero: 'RG n° 21/16169', publication: 'Arrêt d’appel, publié sur Judilibre (site de la Cour de cassation).',
+  faits: 'La société Rent A Car, titulaire de la marque verbale « Rent A Car » (1998), reproche au groupe Enterprise d’utiliser les termes « Rent-A-Car » dans sa marque « Enterprise Rent-A-Car », sa dénomination et ses signes. Enterprise demandait l’annulation et la déchéance de la marque « Rent A Car ».',
+  procedure: '- Le tribunal de grande instance de Paris (22 novembre 2013) avait annulé la marque.\n- Par arrêt du 7 juillet 2021 (n° 19-16.028), la Cour de cassation a rejeté elle-même la demande d’annulation et renvoyé les autres points devant la cour d’appel de Paris.',
+  moyens: 'Enterprise soutenait que la marque verbale n’avait pas été exploitée sous sa forme enregistrée (déchéance) et qu’il n’existait pas de risque de confusion ; Rent A Car invoquait la contrefaçon et la concurrence déloyale.',
+  probleme: 'Après la cassation, la marque « Rent A Car » encourt-elle la déchéance, et son usage par Enterprise constitue-t-il une contrefaçon ?',
+  solution: '- La validité de la marque ayant été tranchée par la Cour de cassation, la demande d’annulation est **irrecevable**.\n- La demande de **déchéance est rejetée**.\n- La marque semi-figurative « Enterprise Rent-A-Car » est **annulée** pour les services de location de véhicules.\n- La société Enterprise Holdings France est condamnée à **60 000 euros pour contrefaçon** et **80 000 euros pour concurrence et pratiques commerciales déloyales**, avec interdiction d’utiliser « Rent A Car » dans sa dénomination, son nom commercial, son enseigne, son nom de domaine et ses marques.',
+  portee: '- Suite de l’affaire : la marque, jugée valable grâce à la distinctivité acquise par l’usage, est ensuite défendue avec succès.\n- Le résumé du cours présentait l’arrêt comme une nouvelle appréciation de la distinctivité ; celle-ci avait en réalité été tranchée par la Cour de cassation.',
+  notions: [['Déchéance pour défaut d’usage', 'perte des droits si la marque n’est pas exploitée sérieusement pendant cinq ans (article L. 714-5 du code de la propriété intellectuelle)'], ['Concurrence déloyale', 'faute commise dans l’exercice d’une activité concurrente, réparée sur le fondement de la responsabilité civile']],
+});
+/* Mêmes décisions citées autrement dans le cours */
+[['Com., 13 janv. 2021, Rent a Car', 'Cass. com., 13 janv. 2021, Rent a car'], ['Affaire Citroën c. Polestar, TJ Paris, 4 juin 2020', 'Citroën / Polestar (2020 et 2021)'], ['TUE, 8 juin 2022, Apple, Think Different, T-26/21 à T-28/21', 'Apple, Think Different'], ['Com., 9 juin 2021, Giant', 'Cass. com., 9 juin 2021, Giant'], ['Com., 2014, Lacoste', 'Cass. com., 2014, Lacoste']].forEach(([a, b]) => { const x = CD.fichesArrets.find(f => f.ref === a); if (x) CD.fichesArrets.push({ ...x, ref: b }); });
+}
