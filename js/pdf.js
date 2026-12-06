@@ -55,14 +55,13 @@ const Pdf = (() => {
   /* La fiche telle qu’elle est affichée : mêmes abréviations développées, mêmes surlignages personnels. */
   const affichee = (z, f) => {
     const c = z.cloneNode(true); c.querySelectorAll('.noprint,.tags,.actions,button,textarea,nav,.an-reprise,details,.sources-fiche .gd-enc').forEach(x => x.remove());
-    c.querySelectorAll('.chapo').forEach(x => { x.textContent = matiere(f.matiere).titre + '. ' + x.textContent; });
+    c.querySelectorAll('.chapo').forEach(x => { x.textContent = (f.slug ? 'Fiche d’arrêt, ' : '') + matiere(f.matiere).titre + (x.textContent ? '. ' + x.textContent : ''); });
     return c.innerHTML + liste('Cartes mémo', f.cartes, k => `<strong>${k.q}</strong> ${k.r}`);
   };
-  const arret = a => `<h1>${a.ref}</h1><p class="chapo">Fiche d’arrêt, ${matiere(a.matiere).titre}${a.theme ? '. ' + a.theme : ''}</p>${[['Faits', a.faits], ['Solution', a.solution], ['Portée', a.portee]].map(([t, x]) => x ? `<h2>${t}</h2><p>${x}</p>` : '').join('')}${a.remarque ? `<p class="note">${a.remarque}</p>` : ''}${liensArret(a.ref).map(([n, u]) => `<p class="petit">${n} : ${u}</p>`).join('')}`;
   const decision = x => `<h1>${esc(x.t)}</h1>${x.s?.length ? `<h2>Sommaire officiel</h2>${x.s.map(l => `<p>${esc(l)}</p>`).join('')}<h2>Texte de la décision</h2>` : ''}${lignesArret(x)}<p class="petit">Texte officiel : ${esc(x.u)}</p>`;
-  return { creer, telecharger, html: { fiche, arret, decision }, A: {
+  return { creer, telecharger, html: { fiche, decision }, A: {
     'pdf-fiche'(b) { const f = CD.fiches.find(x => x.id === b.dataset.id), z = document.querySelector(`[data-annot="fiche:${f.id}"]`); telecharger(z ? affichee(z, f) : fiche(f), f.titre); },
-    'pdf-arret'(b) { const a = toutesDecisions().find(x => x.slug === b.dataset.id); telecharger(arret(a), 'fiche ' + a.ref); },
+    'pdf-arret'(b) { const a = Arret.trouver(b.dataset.id, b.dataset.m), z = document.querySelector(`[data-annot="arret:${a.slug}"]`); telecharger(z ? affichee(z, a) : Arret.corps(a), 'fiche ' + a.ref); },
     async 'pdf-texte'(b) { b.disabled = true; try { const x = await Textes.charger(b.dataset.id); telecharger(decision(x), x.t); } catch (e) { toast(e.message); } b.disabled = false; },
   } };
 })();

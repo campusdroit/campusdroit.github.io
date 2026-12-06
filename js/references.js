@@ -36,7 +36,7 @@ const toutesDecisions = () => {
   CD.fiches.filter(f => !f.perso).forEach(f => (f.arrets || []).forEach(a => ajoute({ matiere: f.matiere, ref: a.ref, theme: f.titre, solution: a.portee, fiche: f.id })));
   toutesDecisions.n = n; Liens.oublier(); return toutesDecisions.l = l;
 };
-const lienJuris = a => '#/jurisprudence?a=' + Refs.slug(a.ref);
+const lienJuris = a => '#/arret/' + Refs.slug(a.ref) + (a.matiere ? '?m=' + a.matiere : '');
 const article = id => (article.m ||= new Map((CD.articles || []).map(a => [a.id, a]))).get(id);
 /* Explications d’un article : celle du site, puis ce qu’en disent les fiches. */
 const explications = () => {
@@ -49,7 +49,7 @@ const corpsArticle = a => `<div class="loi">${a.t ? `<p><strong>${a.t}</strong><
 const expliquer = id => (CD.explications || {})[id] ? `<div class="expl"><h4>Explication</h4>${CD.texte(CD.explications[id])}</div>` : '';
 /* Bloc « Articles à connaître » d’une fiche : rôle, explication et texte complet. */
 const articlesFiche = f => f.articles?.length ? `<h2 id="articles">Articles à connaître</h2><div class="refs">${f.articles.map(a => { const ids = f.perso ? [] : idsArticles(sansHtml(a.ref), f.matiere); return `<div><strong>${a.ref}</strong><p>${a.texte}</p>${ids.map(id => { const x = article(id); return `<details class="lart"><summary>${x.ref} : texte complet${(CD.explications || {})[id] ? ' et explication' : ''}</summary>${expliquer(id)}${corpsArticle(x)}<a class="btn clair" href="#/jurisprudence?vue=articles&id=${id}">Voir dans Articles</a></details>`; }).join('')}</div>`; }).join('')}</div>` : '';
-const arretsFiche = f => f.arrets?.length ? `<h2 id="arrets">Jurisprudence</h2><div class="refs">${f.arrets.map(a => `<div><strong>${f.perso ? a.ref : `<a href="${lienJuris(a)}">${a.ref}</a>`}</strong><p>${a.portee}</p></div>`).join('')}</div>` : '';
+const arretsFiche = f => f.arrets?.length ? `<h2 id="arrets">Jurisprudence</h2><div class="refs">${f.arrets.map(a => `<div><strong>${f.perso ? a.ref : `<a href="${lienJuris({ ...a, matiere: f.matiere })}">${a.ref}</a>`}</strong><p>${a.portee}</p></div>`).join('')}</div>` : '';
 
 /* Rend cliquables les articles et les décisions cités dans un texte affiché. */
 const Liens = (() => {
@@ -82,10 +82,10 @@ const Liens = (() => {
 
 /* Décision étudiée dans un commentaire ou une notule : accès direct au texte. */
 const decisionDe = e => {
-  if (!['commentaire', 'notule'].includes(e.type)) return ''; const v = t => Liens.reperer(sansHtml(t), e.matiere).find(x => x[2].includes('?a=')), r = v(e.titre) || v(e.enonce), ref = r ? r[3] : e.decision; if (!ref) return '';
+  if (!['commentaire', 'notule'].includes(e.type)) return ''; const v = t => Liens.reperer(sansHtml(t), e.matiere).find(x => x[2].includes('#/arret/')), r = v(e.titre) || v(e.enonce), ref = r ? r[3] : e.decision; if (!ref) return '';
   return `<div class="decision"><h3>${ref}</h3><div class="actions">${boutonsArret(ref)}<a class="btn clair" href="${lienJuris({ ref })}">Fiche d’arrêt</a></div></div>`;
 };
-const blocDecision = a => { const p = (t, x) => x ? `<p><strong>${t}</strong> ${x}</p>` : ''; return `<details class="carte" data-slug="${a.slug}" data-mat="${a.matiere}"><summary><strong>${a.ref}</strong><span>${a.theme || ''}</span></summary><div class="prose">${p('Faits.', a.faits)}${p('Solution.', a.solution)}${p('Portée.', a.portee)}${a.remarque ? `<p class="note">${a.remarque}</p>` : ''}</div><div class="actions">${boutonsArret(a.ref)}<button class="btn gris" data-a="pdf-arret" data-id="${a.slug}">Fiche d’arrêt en PDF</button>${a.fiche ? `<a class="btn clair" href="#/fiche/${a.fiche}">Ouvrir la fiche</a>` : ''}</div></details>`; };
+const blocDecision = a => { const p = (t, x) => x ? `<p><strong>${t}</strong> ${x}</p>` : ''; return `<details class="carte" data-slug="${a.slug}" data-mat="${a.matiere}"><summary><strong>${a.ref}</strong><span>${a.theme || ''}</span></summary><div class="prose">${p('Faits.', a.faits)}${p('Solution.', a.solution)}${p('Portée.', a.portee)}${a.remarque ? `<p class="note">${a.remarque}</p>` : ''}</div><div class="actions">${boutonsArret(a.ref)}<a class="btn clair" href="#/arret/${a.slug}?m=${a.matiere}">Fiche d’arrêt</a><button class="btn gris" data-a="pdf-arret" data-id="${a.slug}" data-m="${a.matiere}">Fiche d’arrêt en PDF</button>${a.fiche ? `<a class="btn clair" href="#/fiche/${a.fiche}">Ouvrir la fiche</a>` : ''}</div></details>`; };
 Vues.jurisprudence = (_, q) => {
   const art = q.get('vue') === 'articles', m = q.get('matiere') || '', onglets = `<nav class="onglets" aria-label="Textes"><a href="#/jurisprudence" ${art ? '' : 'aria-current="page"'}>Décisions</a><a href="#/jurisprudence?vue=articles" ${art ? 'aria-current="page"' : ''}>Articles</a></nav>`;
   if (art) {

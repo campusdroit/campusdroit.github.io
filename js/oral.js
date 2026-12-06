@@ -51,7 +51,7 @@ const Oral = (() => {
   /* Décisions et articles cités dans un texte, avec l’explication du site. */
   function references(t, mat, max) {
     const vus = new Set(), o = []; Liens.reperer(t, mat).forEach(r => { if (vus.has(r[2]) || o.length >= max) return; vus.add(r[2]);
-      const d = r[2].includes('?a=') && toutesDecisions().find(a => lienJuris(a) === r[2]), a = !d && CD.articles.find(x => r[2].endsWith('id=' + x.id));
+      const d = r[2].includes('#/arret/') && toutesDecisions().find(a => lienJuris(a) === r[2]), a = !d && CD.articles.find(x => r[2].endsWith('id=' + x.id));
       if (d) o.push(`<p>${lien(r[2], d.ref)}</p>${[['Faits', d.faits], ['Solution', d.solution], ['Portée', d.portee]].map(([n, x]) => x ? `<p><strong>${n} :</strong> ${x}</p>` : '').join('')}`);
       else if (a && CD.explications[a.id]) o.push(`<p>${lien(r[2], a.ref)}</p>${CD.texte(CD.explications[a.id])}`); }); return o;
   }
