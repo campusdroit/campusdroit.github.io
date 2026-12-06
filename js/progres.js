@@ -185,6 +185,8 @@ const Progres = (() => {
       const poser = (min, m, act, titreS, lien) => { const occ = occupes([...agenda, ...nouv], date), t = creneau(occ, min / 60, P.moment, date); if (t === null) return false; nouv.push({ id: nouvelId('p'), titre: titreS.slice(0, 80), date, debut: hm(t), fin: hm(t + min / 60), type: 'revision', prog: 1, matiere: m, act, lien, fait: 0 }); R -= min; nb++; return true; };
       const dues = CD.fiches.filter(f => { const e = echeance(f.id); return e && e <= date; }).length;
       if (dues && M >= 40) { const l = Math.min(20, Math.max(10, dues * 4)); poser(l, '', 'rev', `Révisions espacées · ${pluriel(dues, 'fiche')}`, '#/revisions/seance'); }
+      const nf = d.fautes.filter(f => !f.fait && f.type !== 'redac' && mats.includes(f.matiere)).length; // erreurs à refaire, tous les 3 jours
+      if (nf && k % 3 === 0 && R >= 35) poser(15, '', 'err', `Refaire mes erreurs · ${pluriel(nf, 'question')}`, '#/revisions/erreurs');
       while (R >= 20 && nb < 4) {
         const score = m => { const de = dateExam(m), p = de ? 1 + 5 / (Math.max(0, jusqua(de) - k) + 1) : 1; return F[m] * p / (1 + (alloc[m] || 0) / 90) / (deja.includes(m) ? 3 : 1); };
         const m = libres.slice().sort((a, b) => score(b) - score(a))[0], min = Math.min(+P.seance || 45, R); if (min < 20) break;

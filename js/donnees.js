@@ -106,7 +106,7 @@ const Donnees = (() => {
   }
   function supprimerCompte() {
     const s = session(), c = lire('comptes', {}); delete c[s];
-    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:'].forEach(k => localStorage.removeItem(CLE + k + s)); deconnecter();
+    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:', 'espace:'].forEach(k => localStorage.removeItem(CLE + k + s)); deconnecter();
   }
   /* Vérifie une sauvegarde avant de toucher aux données. Renvoie les données nettoyées. */
   function verifierSauvegarde(obj) {

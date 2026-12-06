@@ -13,13 +13,13 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.5',
+  version: '1.6',
   maj: '6 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
     ['debuter', 'Bien démarrer', 'Présentation, compte, navigation'],
-    ['reviser', 'Réviser avec les fiches', 'Fiches, matières, parcours'],
+    ['reviser', 'Réviser avec les fiches', 'Fiches, carnet, matières, parcours'],
     ['creer', 'Créer tes fiches', 'Import de cours, rédaction'],
     ['espace', 'Espace de travail', 'Plusieurs documents côte à côte'],
     ['progresser', 'S’entraîner et progresser', 'Exercices, résultats'],
@@ -103,6 +103,7 @@ CD.guide = {
           '**Mon compte** : les cinq rubriques des [[parametres|Paramètres]] (Mon compte, Objectif et récompenses, Affichage et application, Mes données, Guide et aide), puis **Se déconnecter**.',
         ]],
         ['img', 'recherche', 'La recherche affiche les résultats au fur et à mesure de la frappe.'],
+        ['p', 'La recherche couvre aussi **tes données** : tes fiches et synthèses, tes cours importés, tes passages surlignés et tes notes, ton glossaire et tes erreurs. Chaque résultat indique son origine ; un passage s’ouvre directement à son emplacement dans la fiche. Les accents ne comptent pas.'],
         ['h', 'Revenir en arrière'],
         ['p', 'Le bouton **←** en haut à gauche te ramène à l’écran précédent, dans l’ordre où tu les as ouverts. Tu retrouves la page **là où tu l’avais laissée** : même position dans la page, mêmes sections dépliées, même recherche, et le QCM en cours là où tu t’étais arrêté. Sans écran précédent, il remonte à la rubrique parente (par exemple d’une fiche vers la liste des fiches).'],
         ['liste', [
@@ -185,6 +186,46 @@ CD.guide = {
       ],
     },
 
+    {
+      id: 'carnet', cat: 'reviser', titre: 'Surligner, annoter et Mon carnet',
+      resume: 'Surlignages, notes, reprise de lecture, carnet de révision, cartes mémo et synthèses.',
+      blocs: [
+        ['ou', 'Dans une fiche de révision ou une fiche d’arrêt ; puis menu **Mon carnet**, dans le groupe Mon travail.'],
+        ['h', 'Surligner et annoter un passage'],
+        ['etapes', [
+          'Dans une fiche, sélectionne un passage avec la souris ou le doigt.',
+          'Choisis une couleur (**jaune, vert, bleu, rose**) pour le surligner, ou **Note** pour écrire une remarque. Des notes toutes prêtes sont proposées, par exemple « Important pour le partiel ».',
+          'Touche un passage surligné pour changer sa couleur, modifier sa note ou le **retirer**.',
+        ]],
+        ['p', 'Tes surlignages et tes notes restent attachés au bon passage et s’enregistrent automatiquement sur ton appareil. Ils apparaissent aussi dans le PDF de la fiche.'],
+        ['h', 'Reprendre ta lecture'],
+        ['p', 'Quand tu reviens sur une fiche commencée, CampusDroit te propose de **Reprendre** là où tu t’étais arrêté, ou de **Rester au début**. Les documents en cours de lecture sont aussi listés dans **Reprendre**, en haut de [[mes-fiches|Mes fiches]], et dans l’[[espace|espace de travail]].'],
+        ['h', 'Mon carnet de révision'],
+        ['p', 'Le carnet réunit, par matière, tes passages surlignés, tes notes, les notes de tes fiches, tes erreurs à retravailler et ton glossaire. Il se remplit tout seul : rien n’est recopié, tout reste relié à son origine.'],
+        ['liste', [
+          'Filtre par **matière** ou par **type**, ou cherche un mot dans tout le carnet.',
+          '**Voir dans la fiche** ouvre la fiche à l’endroit exact du passage.',
+          '**Épingler en haut** garde un passage important en tête de liste.',
+          '**PDF** télécharge le carnet affiché, avec les couleurs de tes surlignages.',
+        ]],
+        ['h', 'Transformer un passage en carte mémo'],
+        ['etapes', [
+          'Dans **Mon carnet**, sous un passage surligné, touche **Créer une carte mémo**.',
+          'Écris la question (recto) et vérifie la réponse (verso), proposée à partir du passage.',
+          'La carte rejoint **Mon glossaire** (onglet de la page [[revisions|Révisions]]), avec un lien vers le passage d’origine. Révise-la avec **Réviser en cartes**.',
+        ]],
+        ['p', 'Rien n’est transformé automatiquement : c’est toi qui choisis les passages.'],
+        ['h', 'Créer une synthèse personnelle'],
+        ['etapes', [
+          'Dans **Mon carnet**, touche **Créer une synthèse**.',
+          'Coche les passages, notes, erreurs et notions à rassembler, même s’ils viennent de plusieurs fiches.',
+          'Touche **Créer la synthèse** : un document est créé, classé par matière et par fiche d’origine, chaque élément gardant le lien vers sa source.',
+          'Il s’ouvre dans l’[[rediger|éditeur]] : réorganise-le, ajoute tes titres et tes explications. Il s’enregistre automatiquement et se télécharge en PDF.',
+        ]],
+        ['conseil', 'Tes synthèses sont rangées dans [[mes-fiches|Mes fiches]], avec l’étiquette **Ma synthèse**.'],
+      ],
+    },
+
     /* ---------------- Créer tes fiches ---------------- */
     {
       id: 'mes-fiches', cat: 'creer', titre: 'Mes fiches',
@@ -196,7 +237,9 @@ CD.guide = {
         ['liste', [
           '**Nouvelle fiche** : ouvre l’éditeur sur une fiche vide. Voir [[rediger|Rédiger une fiche]].',
           '**Importer un cours** : transforme un document en fiche. Voir [[importer|Importer un cours]].',
-          'Les filtres **Toutes / Rédigées / De mes cours** et le menu **Matière** aident à retrouver une fiche.',
+          'Les filtres **Toutes / Rédigées / Synthèses / De mes cours**, le menu **Matière**, le **tri** (modifiées récemment ou par titre) et la **recherche** aident à retrouver une fiche.',
+          '**Reprendre**, en haut de la page : les documents dont la lecture est en cours et tes dernières fiches modifiées.',
+          '**Fiches supprimées récemment**, en bas de la page : une fiche supprimée y reste **30 jours**. Touche **Récupérer** pour la remettre dans Mes fiches, ou **Supprimer définitivement**.',
         ]],
         ['p', 'Tes fiches apparaissent aussi sur la page de leur matière.'],
       ],
@@ -278,8 +321,15 @@ CD.guide = {
         ['h', 'Autres actions'],
         ['liste', [
           '**Dupliquer** : crée une copie de la fiche.',
-          '**Supprimer** : efface la fiche. Une confirmation est demandée.',
+          '**Supprimer** : place la fiche dans les **fiches supprimées récemment** de [[mes-fiches|Mes fiches]], où tu peux la récupérer pendant 30 jours.',
         ]],
+        ['h', 'Retrouver une ancienne version'],
+        ['etapes', [
+          'Dans l’éditeur, touche **Historique**.',
+          'Choisis une version : elles sont datées. Une version est gardée au plus toutes les 10 minutes pendant que tu écris ; les 10 dernières sont conservées.',
+          'Lis-la, puis touche **Restaurer cette version** si tu veux la retrouver. Ta version actuelle reste dans l’historique : rien n’est perdu.',
+        ]],
+        ['p', 'L’historique concerne seulement tes propres fiches et synthèses. Les fiches très lourdes (beaucoup d’images) n’ont pas d’historique, pour ne pas remplir la mémoire du navigateur.'],
         ['attention', 'Les images sont enregistrées dans la mémoire du navigateur, qui est limitée (quelques mégaoctets en tout). Préfère des images légères, et pense à [[sauvegarde|sauvegarder]] régulièrement.'],
       ],
     },
@@ -389,19 +439,19 @@ CD.guide = {
         ['p', 'La page Révisions t’aide à revoir chaque notion **au bon moment**. Elle comporte cinq onglets.'],
         ['img', 'revisions', 'La page Révisions, onglet Aujourd’hui.'],
         ['h', 'Aujourd’hui'],
-        ['p', 'Les fiches à revoir aujourd’hui, celles en retard et les prochaines révisions. Une fiche que tu as ouverte entre dans tes révisions ; elle revient ensuite à intervalles de plus en plus longs selon le niveau que tu indiques. Touche **Lancer la séance** : cartes mémo, essentiel de la fiche, puis tu indiques ton niveau.'],
+        ['p', 'Les fiches à revoir aujourd’hui, celles en retard et les prochaines révisions. Une fiche que tu as ouverte entre dans tes révisions ; elle revient ensuite à intervalles de plus en plus longs selon le niveau que tu indiques. Chaque fiche indique **pourquoi** elle revient (dernière révision difficile, fiche marquée À revoir, erreurs sur ce thème…). Une fiche jamais révisée porte l’étiquette **À découvrir**. Touche **Lancer la séance** : cartes mémo, essentiel de la fiche, puis tu indiques ton niveau.'],
         ['h', 'Partiels'],
         ['liste', [
           '**Mes examens** : ajoute les dates de tes partiels.',
-          '**Mon programme de révision** : indique le temps disponible chaque jour et les matières, puis crée le programme. Les séances se placent dans les **créneaux libres** de ton [[planning|planning]] ; tes événements personnels ne sont jamais modifiés.',
+          '**Mon programme de révision** : indique le temps disponible chaque jour et les matières, puis crée le programme. Les séances se placent dans les **créneaux libres** de ton [[planning|planning]] ; tes événements personnels ne sont jamais modifiés. Si tu as des erreurs à retravailler, une courte séance **Refaire mes erreurs** est prévue tous les trois jours.',
           'Touche une séance pour la modifier, la déplacer, la supprimer ou la marquer comme faite. Tu vois aussi tes priorités et ton avancement par matière.',
         ]],
         ['h', 'Diagnostic'],
         ['p', 'Tes points forts et tes notions fragiles, matière par matière, calculés à partir de tes QCM, de tes exercices notés, de tes examens blancs et de tes séances de révision. Ouvrir une fiche ne suffit pas à prouver que tu la maîtrises. Avec trop peu de résultats, le diagnostic te le signale.'],
         ['h', 'Mes erreurs'],
-        ['p', 'Tes réponses fausses aux QCM et aux examens blancs, filtrables par matière. Elles s’ajoutent automatiquement ; tu peux désactiver cet ajout et utiliser le bouton **Ajouter à Mes erreurs** après une question.'],
+        ['p', 'Tes réponses fausses aux QCM et aux examens blancs, filtrables par matière. Elles s’ajoutent automatiquement ; tu peux désactiver cet ajout et utiliser le bouton **Ajouter à Mes erreurs** après une question. Chaque erreur montre ta réponse, la bonne réponse et l’explication. Tu peux la **chercher**, lui **ajouter une note**, la **marquer maîtrisée** et **refaire** les questions manquées.'],
         ['h', 'Mon glossaire'],
-        ['p', 'Tes propres définitions. Ajoute-les ici, ou touche **Mon glossaire** sur un mot du [[lexique|lexique]]. Tu peux les réviser en cartes.'],
+        ['p', 'Tes propres notions : terme, définition, exemple, remarque, matière et, si tu veux, la **fiche ou l’arrêt lié** (choisis-le dans la liste proposée). Ajoute-les ici, ou touche **Mon glossaire** sur un mot du [[lexique|lexique]]. Tu peux les chercher, les modifier, les supprimer et les réviser en cartes. Les [[carnet|cartes mémo]] créées depuis un passage y apparaissent aussi.'],
         ['h', 'Examens blancs et analyse de ta copie'],
         ['liste', [
           'Un **examen blanc** se trouve dans les [[exercices|Exercices]]. Touche **Lancer l’épreuve** : le temps est compté en conditions réelles. Tu peux **Quitter et reprendre plus tard**, puis **Terminer l’épreuve** pour voir le corrigé et ta note.',
@@ -542,7 +592,7 @@ CD.guide = {
         ['etapes', [
           'Sur le nouvel appareil (ou le nouveau navigateur), ouvre CampusDroit et **crée un compte**.',
           'Ouvre **Paramètres → Mes données**, touche **Importer une sauvegarde** et choisis ton fichier .json.',
-          'Tu retrouves tes fiches, tes notes, tes résultats et ton planning.',
+          'Tu retrouves tes fiches, tes notes, tes résultats et ton planning, mais aussi tes surlignages, tes positions de lecture, ton glossaire et tes cartes, tes erreurs, ton programme, tes synthèses, l’historique de tes fiches et les fiches supprimées récemment.',
         ]],
         ['conseil', 'Le fichier de sauvegarde contient tes données personnelles : ne le partage pas.'],
       ],
