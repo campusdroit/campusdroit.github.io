@@ -75,7 +75,7 @@ const App = (() => {
     Annot.appliquer();
     Nav.apres(neuf);
   }
-  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
+  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...(Donnees.compte() ? Carnet.recherche() : []), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
   function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
   function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   function parent() { // rubrique de secours quand il n’y a pas d’écran précédent
@@ -158,7 +158,7 @@ const App = (() => {
   };
   Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A, MatPerso.A, Carnet.A, Arret.A);
   const F = {
-    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F, ...MatPerso.F, ...Annot.F,
+    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F, ...MatPerso.F, ...Annot.F, ...Carnet.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); rendre(); toast('Modifications enregistrées'); },

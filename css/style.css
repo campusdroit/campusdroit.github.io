@@ -478,3 +478,11 @@ mark.an-vu{outline:3px solid var(--accent);outline-offset:2px}
 .ar-refs,.ar-src{list-style:none;padding-left:0}.ar-refs li,.ar-src li{margin:4px 0}.ar-src a{overflow-wrap:anywhere;color:var(--accent-f);text-decoration:underline}
 .ar-texte{margin-top:28px;border-top:1px solid var(--ligne);padding-top:6px}
 @media screen{[data-mode="sombre"] .ar-etat.ok{background:#16362a;color:#8fdcb4}}
+
+/* Étape 4 : synthèses, historique, corbeille */
+input.chj{background-image:none!important;padding:0 16px}.cn-choix{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-weight:600;cursor:pointer}.cn-choix input{width:20px;height:20px}
+.cn-barre{position:sticky;top:8px;z-index:5;margin-bottom:var(--ecart)}.cn-barre .actions{margin-top:8px}
+.ligne-corb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ligne)}.ligne-corb small{display:block;color:var(--doux)}
+.lienbtn.hist{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:9px 0;border-bottom:1px solid var(--ligne)}.lienbtn.hist small{color:var(--doux);font-weight:400}
+.hist-apercu{max-height:50vh;overflow:auto;border:1px solid var(--ligne);border-radius:12px;padding:14px;margin-top:10px}
+.redac-tete .actions{flex-wrap:wrap}

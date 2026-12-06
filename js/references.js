@@ -109,6 +109,6 @@ Vues.sources = () => titre('Sources', 'Vérifie toujours un article ou un arrêt
 document.addEventListener('input', e => {
   if (!('juri' in e.target.dataset)) return;
   const n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g, '').replace(/’/g, "'"), v = n(e.target.value.trim());
-  document.querySelectorAll('.juris').forEach(s => { let k = 0; s.querySelectorAll('details,.mot,.faute').forEach(d => { const ok = n(d.textContent).includes(v); d.hidden = !ok; k += ok; }); s.hidden = !k; });
+  document.querySelectorAll('.juris').forEach(s => { let k = 0; s.querySelectorAll('details,.mot,.faute,.mf').forEach(d => { const ok = n(d.textContent).includes(v); d.hidden = !ok; k += ok; }); s.hidden = !k; });
 });
 window.addEventListener('beforeprint', () => document.querySelectorAll('.prose details').forEach(d => { d.open = true; }));

@@ -16,7 +16,7 @@ const Redaction = (() => {
         if (x.nodeType !== 1 || JETER.has(x.tagName)) continue;
         let t = x.tagName; if (t === 'H1') t = 'H2'; if (t === 'H5' || t === 'H6') t = 'H4'; if (t === 'FONT') t = 'SPAN';
         if (!GARDER.has(t)) { copier(x, dest); continue; }
-        if ((t === 'A' && !/^(https?:|mailto:)/i.test(x.getAttribute('href') || '')) || (t === 'DIV' && !x.classList.contains('encadre') && !x.getAttribute('style'))) { copier(x, dest); continue; } // lien interne ou bloc neutre : on garde le texte
+        if ((t === 'A' && !/^(https?:|mailto:|#\/[\w/?=&-]+$)/i.test(x.getAttribute('href') || '')) || (t === 'DIV' && !x.classList.contains('encadre') && !x.getAttribute('style'))) { copier(x, dest); continue; } // lien interne ou bloc neutre : on garde le texte
         const e = doc.createElement(t), st = [];
         for (const p of STYLES) {
           const v = x.style?.getPropertyValue(p); if (!v || /url\(|expression|javascript|[<>"]/i.test(v)) continue;
@@ -26,7 +26,7 @@ const Redaction = (() => {
         }
         if (x.tagName === 'FONT') { const f = x.getAttribute('face'), c = x.getAttribute('color'), s = x.getAttribute('size'); if (f && !/[<>"(]/.test(f)) st.push(`font-family:${f}`); if (c && /^#?[\w]+$/.test(c)) st.push(`color:${c}`); if (TAILLES[s]) st.push(`font-size:${TAILLES[s]}`); }
         if (st.length) e.setAttribute('style', st.join(';'));
-        if (t === 'A') { const h = x.getAttribute('href') || ''; if (/^(https?:|mailto:)/i.test(h)) { e.setAttribute('href', h); e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener noreferrer'); } }
+        if (t === 'A') { const h = x.getAttribute('href') || ''; if (/^#\/[\w/?=&-]+$/.test(h)) e.setAttribute('href', h); else if (/^(https?:|mailto:)/i.test(h)) { e.setAttribute('href', h); e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener noreferrer'); } }
         if (t === 'IMG') { const s = x.getAttribute('src') || ''; if (!/^data:image\/(png|jpe?g|gif|webp);base64,[\w+/=]+$/.test(s)) continue; e.setAttribute('src', s); e.setAttribute('alt', (x.getAttribute('alt') || '').slice(0, 200)); }
         if (t === 'DIV') { const c = ENCADRES.find(k => x.classList.contains(k)); if (x.classList.contains('encadre')) e.className = 'encadre' + (c ? ' ' + c : ''); }
         if (t === 'TD' || t === 'TH') for (const a of ['colspan', 'rowspan']) { const v = +x.getAttribute(a); if (v > 1 && v < 50) e.setAttribute(a, v); }
@@ -49,6 +49,15 @@ const Redaction = (() => {
     return f;
   }
 
+  /* ---------- Versions et corbeille ---------- */
+  const VMAX = 10, VPAS = 10 * 60e3, VTAILLE = 300e3; // les fiches très lourdes (images) ne gardent pas d’anciennes versions
+  function versionner(f, force) {
+    if (!texte(f.html) || f.html.length > VTAILLE) return; const v = f.v ||= [];
+    if (!force && v.length && Date.now() - (v.at(-1).cree || 0) < VPAS) return;
+    v.push({ t: f.maj || Date.now(), titre: f.titre, html: f.html, cree: Date.now() }); if (v.length > VMAX) v.splice(0, v.length - VMAX);
+  }
+  const corbeille = () => (Donnees.compte() && Donnees.data().corbeille || []).filter(f => f.sup > Date.now() - 30 * 864e5);
+
   /* ---------- Enregistrement automatique ---------- */
   let attente = null, minuterie = 0, etat = 'ok', V = null; // V : l’éditeur affiché
   const ETATS = { ok: ['Enregistré', 'ok'], encours: ['Enregistrement…', 'encours'], erreur: ['Non enregistré : mémoire pleine', 'erreur'] };
@@ -59,7 +68,7 @@ const Redaction = (() => {
   }
   function enregistrer() {
     clearTimeout(minuterie); if (!attente) return true; const a = attente; attente = null;
-    const ok = Donnees.maj(d => { const f = (d.redigees || []).find(x => x.id === a.id); if (!f) return; if ('html' in a) f.html = propre(a.html); if ('titre' in a) f.titre = String(a.titre).trim().slice(0, 120) || 'Sans titre'; if ('matiere' in a && CD.matieres.some(m => m.id === a.matiere)) f.matiere = a.matiere; f.maj = Date.now(); });
+    const ok = Donnees.maj(d => { const f = (d.redigees || []).find(x => x.id === a.id); if (!f) return; if ('html' in a) { const h = propre(a.html); if (h !== f.html) { versionner(f); f.html = h; } } if ('titre' in a) f.titre = String(a.titre).trim().slice(0, 120) || 'Sans titre'; if ('matiere' in a && CD.matieres.some(m => m.id === a.matiere)) f.matiere = a.matiere; f.maj = Date.now(); });
     if (!ok) { attente = { ...a, ...(attente || {}) }; etat = 'erreur'; afficherEtat(); toast('Ta fiche n’a pas pu être enregistrée : la mémoire du navigateur est pleine. Retire une image ou une ancienne fiche.'); return false; }
     etat = 'ok'; afficherEtat(); return true;
   }
@@ -255,10 +264,16 @@ $(`[data-ed="citation"]`, b).setAttribute('aria-pressed', !!ancetre(n, 'blockquo
       if (g === 'nouvelle') { const f = creer(b.dataset.m); location.hash = '#/redaction/' + f.id; return; }
       if (g === 'dupliquer') { const f = creer(null, de(id)); toast('Fiche dupliquée'); location.hash = '#/redaction/' + f.id; return; }
     } catch (x) { return toast(x.message); }
-    if (g === 'supprimer') return App.dialogue(`<h2>Supprimer « ${esc(de(id)?.titre)} » ?</h2><p>La fiche sera effacée de ce compte. Si tu veux la garder ailleurs, télécharge-la d’abord en PDF.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-g="supprimer-oui" data-id="${esc(id)}">Supprimer la fiche</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
-    if (g === 'supprimer-oui') { Donnees.maj(d => { d.redigees = (d.redigees || []).filter(f => f.id !== id); }); $('#dlg').close(); if (V?.id === id) V = null; toast('Fiche supprimée'); if (location.hash === '#/mes-cours') App.rendre(); else location.hash = '#/mes-cours'; return; }
+    if (g === 'supprimer') return App.dialogue(`<h2>Supprimer « ${esc(de(id)?.titre)} » ?</h2><p>Elle ira dans « Fiches supprimées récemment », en bas de Mes fiches : tu pourras la récupérer pendant 30 jours.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-g="supprimer-oui" data-id="${esc(id)}">Supprimer la fiche</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
+    if (g === 'supprimer-oui') { Donnees.maj(d => { const f = (d.redigees || []).find(x => x.id === id); d.redigees = (d.redigees || []).filter(x => x.id !== id); if (f) d.corbeille = [{ ...f, sup: Date.now() }, ...(d.corbeille || []).filter(x => x.sup > Date.now() - 30 * 864e5)].slice(0, 20); }); $('#dlg').close(); if (V?.id === id) V = null; toast('Fiche supprimée'); if (location.hash === '#/mes-cours') App.rendre(); else location.hash = '#/mes-cours'; return; }
     if (g === 'pdf') return App.dialogue(`<h2>Télécharger en PDF</h2><p>La fenêtre d’impression va s’ouvrir. Pour obtenir un fichier PDF :</p><ul class="rpdf"><li><strong>Ordinateur</strong> : choisis « Enregistrer au format PDF » comme imprimante.</li><li><strong>iPhone et iPad</strong> : touche le bouton Partager de l’aperçu, puis « Enregistrer dans Fichiers ».</li><li><strong>Android</strong> : choisis « Enregistrer au format PDF ».</li></ul><div class="actions" style="margin-top:20px"><button class="btn" data-g="pdf-go" data-id="${esc(id)}">Continuer</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
     if (g === 'pdf-go') { $('#dlg').close(); imprimer(id); }
+    if (g === 'recuperer') { Donnees.maj(d => { const f = d.corbeille.find(x => x.id === id); if (!f) return; d.corbeille = d.corbeille.filter(x => x.id !== id); delete f.sup; (d.redigees ||= []).unshift(f); }); toast('Fiche récupérée'); return App.rendre(); }
+    if (g === 'effacer') return App.dialogue(`<h2>Supprimer définitivement ?</h2><p>« ${esc(corbeille().find(f => f.id === id)?.titre)} » sera effacée pour de bon, avec son historique. Cette action est irréversible.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-g="effacer-oui" data-id="${esc(id)}">Supprimer définitivement</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
+    if (g === 'effacer-oui') { Donnees.maj(d => { d.corbeille = (d.corbeille || []).filter(x => x.id !== id); }); $('#dlg').close(); toast('Fiche effacée'); return App.rendre(); }
+    if (g === 'historique') { const f = de(id), v = (f?.v || []).slice().reverse(); return App.dialogue(`<h2>Historique de « ${esc(f.titre)} »</h2>${v.length ? `<p>Une version est gardée au plus toutes les 10 minutes pendant que tu écris (les 10 dernières).</p><div class="suite large rv" style="margin-top:12px">${v.map((x, i) => `<button class="lienbtn hist" data-g="version" data-id="${esc(id)}" data-i="${v.length - 1 - i}"><span>${esc(x.titre)}</span><small>Version du ${new Date(x.t).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })} · ${pluriel(texte(x.html).split(/\s+/).filter(Boolean).length, 'mot')}</small></button>`).join('')}</div>` : '<p>Pas encore d’ancienne version : elles apparaissent quand tu modifies ta fiche au fil du temps.</p>'}<div class="actions" style="margin-top:18px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); }
+    if (g === 'version') { const x = de(id)?.v?.[+b.dataset.i]; if (!x) return; return App.dialogue(`<h2>${esc(x.titre)}</h2><p class="nb" style="text-align:left">Version du ${new Date(x.t).toLocaleString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}. Ta fiche actuelle sera gardée dans l’historique si tu restaures celle-ci.</p><div class="redac-doc hist-apercu">${propre(x.html)}</div><div class="actions" style="margin-top:18px"><button class="btn" data-g="restaurer" data-id="${esc(id)}" data-i="${b.dataset.i}">Restaurer cette version</button><button class="btn gris" data-g="historique" data-id="${esc(id)}">← Retour à l’historique</button></div>`); }
+    if (g === 'restaurer') { Donnees.maj(d => { const f = d.redigees.find(y => y.id === id), x = f?.v?.[+b.dataset.i]; if (!x) return; versionner(f, true); Object.assign(f, { html: x.html, titre: x.titre, maj: Date.now() }); }); $('#dlg').close(); toast('Version restaurée'); return App.rendre(); }
   }
   function imprimer(id) {
     const f = de(id); if (!f) return; $('#impression')?.remove();
@@ -276,27 +291,37 @@ $(`[data-ed="citation"]`, b).setAttribute('aria-pressed', !!ancetre(n, 'blockquo
     const f = de(id); if (!f) return Vues.perdu(); V = { id }; etat = attente?.id === id ? 'encours' : 'ok'; image = null; plage = null;
     setTimeout(() => { afficherEtat(); if (f.titre === 'Nouvelle fiche' && !texte(f.html)) { const t = $('[data-redac=titre]'); t?.focus(); t?.select(); } }, 0);
     return `<div class="redac"><div class="redac-tete"><a class="btn gris" href="#/mes-cours">← Mes fiches</a><p id="redac-etat" class="redac-etat ok" role="status" aria-live="polite"></p>
-      <div class="actions"><button class="btn" data-g="pdf" data-id="${f.id}"><span class="rlong">Télécharger en </span>PDF</button><button class="btn gris" data-g="dupliquer" data-id="${f.id}">Dupliquer</button><button class="btn gris danger-t" data-g="supprimer" data-id="${f.id}">Supprimer</button></div></div>
+      <div class="actions"><button class="btn" data-g="pdf" data-id="${f.id}"><span class="rlong">Télécharger en </span>PDF</button><button class="btn gris" data-g="historique" data-id="${f.id}">Historique</button><button class="btn gris" data-g="dupliquer" data-id="${f.id}">Dupliquer</button><button class="btn gris danger-t" data-g="supprimer" data-id="${f.id}">Supprimer</button></div></div>
       <div class="redac-infos"><input class="redac-titre" data-redac="titre" value="${esc(f.titre)}" maxlength="120" aria-label="Titre de la fiche" placeholder="Titre de la fiche"><label class="redac-mat"><span>Matière</span><select class="sel" data-redac="matiere">${optsMatieres(f.matiere, '', 2).replace('<option value=""></option>', '')}</select></label></div>
       ${barre()}
       <div class="redac-feuille"><div id="redac-doc" class="redac-doc" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Contenu de la fiche" spellcheck="true" lang="fr">${propre(f.html) || '<p><br></p>'}</div><p class="redac-aide">Astuce : choisis « Titre 1 » ou « Titre 2 » pour structurer ta fiche. Tout est enregistré automatiquement.</p></div></div>`;
   };
   const carteFiche = (f, perso) => perso
     ? `<article class="carte tuile mf"><a href="#/fiche/${f.id}"><div class="tags"><span class="tag mf-auto">Tirée de mon cours</span></div><h3>${esc(texte(f.titre))}</h3><p>Fiche créée automatiquement à partir du cours importé.</p></a><div class="pied"><a href="#/mes-cours/${f.id}">Modifier le cours</a></div></article>`
-    : `<article class="carte tuile mf"><a href="#/redaction/${f.id}"><div class="tags"><span class="tag mf-redac">Rédigée par moi</span></div><h3>${esc(f.titre)}</h3><p>${esc(texte(f.html).slice(0, 140)) || 'Fiche vide'}</p></a><div class="pied"><span>Modifiée ${quand(f.maj)}</span><button class="lien" data-g="dupliquer" data-id="${f.id}">Dupliquer</button><button class="lien" data-g="supprimer" data-id="${f.id}">Supprimer</button></div></article>`;
+    : `<article class="carte tuile mf"><a href="#/redaction/${f.id}"><div class="tags"><span class="tag mf-redac">${f.genre === 'synthese' ? 'Ma synthèse' : 'Rédigée par moi'}</span></div><h3>${esc(f.titre)}</h3><p>${esc(texte(f.html).slice(0, 140)) || 'Fiche vide'}</p></a><div class="pied"><span>Modifiée ${quand(f.maj)}</span><button class="lien" data-g="dupliquer" data-id="${f.id}">Dupliquer</button><button class="lien" data-g="supprimer" data-id="${f.id}">Supprimer</button></div></article>`;
   Vues['mes-cours'] = (id, q) => {
     if (id) return Vues.importer(id === 'importer' ? '' : id);
-    const m = q.get('matiere') || '', g = q.get('genre') || '', R = g === 'cours' ? [] : liste().filter(f => !m || f.matiere === m), C = g === 'redigees' ? [] : MesCours.liste().filter(c => !m || c.matiere === m), par = {};
+    const m = q.get('matiere') || '', g = q.get('genre') || '', tri = q.get('tri') || '', synth = f => f.genre === 'synthese';
+    const R = g === 'cours' ? [] : liste().filter(f => (!m || f.matiere === m) && (g !== 'syntheses' || synth(f)) && (g !== 'redigees' || !synth(f))), C = g === 'redigees' || g === 'syntheses' ? [] : MesCours.liste().filter(c => !m || c.matiere === m), par = {};
+    if (tri === 'titre') { R.sort((a, b) => a.titre.localeCompare(b.titre, 'fr')); C.sort((a, b) => texte(a.titre).localeCompare(texte(b.titre), 'fr')); } else R.sort((a, b) => b.maj - a.maj);
     R.forEach(f => (par[f.matiere] ||= { r: [], c: [] }).r.push(f)); C.forEach(c => (par[c.matiere] ||= { r: [], c: [] }).c.push(c));
     const mes = new Set(Parcours.matieres().map(x => x.id)), ordre = Object.keys(par).sort((a, b) => (mes.has(b) - mes.has(a)) || CD.matieres.findIndex(x => x.id === a) - CD.matieres.findIndex(x => x.id === b));
     const filtre = (k, v, t) => `<a class="chip" href="#/mes-cours?${new URLSearchParams({ ...(m && { matiere: m }), ...(v && { genre: v }) })}" ${g === v ? 'aria-current="true"' : ''}>${t}</a>`;
     return titre('Mes fiches', 'Tes fiches rédigées et les fiches tirées de tes cours. Elles restent dans ton compte et ne changent pas avec les mises à jour du site.', `<div class="actions"><button class="btn" data-g="nouvelle" data-m="${esc(m)}">${ic('plus')} Nouvelle fiche</button><a class="btn gris" href="#/mes-cours/importer">Importer un cours</a></div>`)
-      + `<div class="filtres">${filtre('genre', '', 'Toutes')}${filtre('genre', 'redigees', `Rédigées (${liste().length})`)}${filtre('genre', 'cours', `De mes cours (${MesCours.liste().length})`)}<select class="sel" data-filtre="matiere" aria-label="Matière">${optsMatieres(m, 'Toutes les matières', 1)}</select></div>`
-      + (ordre.length ? ordre.map(k => `<h2 class="ue">${matiere(k).titre}${mes.has(k) ? ' <span class="tag">Mon parcours</span>' : ''}</h2><div class="grille">${par[k].r.map(f => carteFiche(f)).join('')}${par[k].c.map(c => carteFiche(c, true)).join('')}</div>`).join('')
-        : vide(m || g ? 'Aucune fiche ici' : 'Aucune fiche pour le moment', 'Rédige ta propre fiche avec l’éditeur, ou importe un cours pour obtenir une fiche automatique.', `<button class="btn" data-g="nouvelle" data-m="${esc(m)}">Rédiger une fiche</button>`));
+      + `<div class="filtres">${filtre('genre', '', 'Toutes')}${filtre('genre', 'redigees', `Rédigées (${liste().filter(f => !synth(f)).length})`)}${liste().some(synth) ? filtre('genre', 'syntheses', `Synthèses (${liste().filter(synth).length})`) : ''}${filtre('genre', 'cours', `De mes cours (${MesCours.liste().length})`)}<select class="sel" data-filtre="matiere" aria-label="Matière">${optsMatieres(m, 'Toutes les matières', 1)}</select><select class="sel" data-filtre="tri" aria-label="Trier"><option value="">Modifiées récemment</option><option value="titre" ${tri === 'titre' ? 'selected' : ''}>Par titre</option></select><input class="sel chj" type="search" data-juri placeholder="Chercher dans mes fiches" aria-label="Chercher dans mes fiches"></div>`
+      + reprendre()
+      + (ordre.length ? ordre.map(k => `<section class="juris mf-mat"><h2 class="ue">${matiere(k).titre}${mes.has(k) ? ' <span class="tag">Mon parcours</span>' : ''}</h2><div class="grille">${par[k].r.map(f => carteFiche(f)).join('')}${par[k].c.map(c => carteFiche(c, true)).join('')}</div></section>`).join('')
+        : vide(m || g ? 'Aucune fiche ici' : 'Aucune fiche pour le moment', 'Rédige ta propre fiche avec l’éditeur, ou importe un cours pour obtenir une fiche automatique.', `<button class="btn" data-g="nouvelle" data-m="${esc(m)}">Rédiger une fiche</button>`))
+      + (corbeille().length ? `<details class="faq" style="margin-top:var(--ecart)"><summary>Fiches supprimées récemment (${corbeille().length})</summary><p>Elles sont gardées 30 jours sur cet appareil, puis effacées.</p><div class="suite large rv">${corbeille().map(f => `<div class="ligne-corb"><span><b>${esc(f.titre)}</b><small>Supprimée ${quand(f.sup)}</small></span><span><button class="btn gris petit" data-g="recuperer" data-id="${f.id}">Récupérer</button> <button class="btn danger petit" data-g="effacer" data-id="${f.id}">Supprimer définitivement</button></span></div>`).join('')}</div></details>` : '');
   };
+  /* Accès rapide : les documents dont la lecture est en cours et les fiches modifiées récemment */
+  function reprendre() {
+    const L = Object.values(Donnees.data().lecture || {}).filter(p => p.r > .02 && p.r < .98).sort((a, b) => b.t - a.t).slice(0, 3).map(p => [Annot.lien(p.k) + '?reprendre=1', p.titre || 'Document', `Lecture à ${Math.round(p.r * 100)} %${p.sec ? ' · ' + p.sec : ''}`]);
+    const M = liste().slice().sort((a, b) => b.maj - a.maj).slice(0, 3).map(f => ['#/redaction/' + f.id, f.titre, 'Modifiée ' + quand(f.maj)]);
+    const l = [...L, ...M]; return l.length ? `<section class="carte" style="margin-bottom:var(--ecart)"><h2>Reprendre</h2><div class="suite large rv">${l.map(([h, t, s]) => `<a href="${h}"><span>${esc(texte(t))}</span><small>${esc(s)}</small></a>`).join('')}</div><p class="nb" style="text-align:left;margin-top:8px">Tes passages surlignés et tes notes sont dans <a href="#/carnet">Mon carnet</a>.</p></section>` : '';
+  }
   const pourMatiere = id => { const l = liste().filter(f => f.matiere === id); return l.length ? `<h2 class="ue">Mes fiches rédigées (${l.length})</h2><div class="grille">${l.map(f => carteFiche(f)).join('')}</div>` : ''; };
-  const recherche = () => liste().map(f => [f.titre, 'Ma fiche, ' + matiere(f.matiere).titre, '#/redaction/' + f.id, texte(f.html).slice(0, 200)]);
+  const recherche = () => liste().map(f => [f.titre, (f.genre === 'synthese' ? 'Ma synthèse, ' : 'Ma fiche, ') + matiere(f.matiere).titre, '#/redaction/' + f.id, texte(f.html).slice(0, 200)]);
   /* Espace de travail : ajout d’un passage copié depuis une autre fenêtre, sans perdre la position du curseur. */
   function envelopper(h) { // le texte hors paragraphe est rangé dans des paragraphes
     const d = document.createElement('div'); d.innerHTML = propre(h); let p = null;

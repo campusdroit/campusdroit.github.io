@@ -238,9 +238,10 @@ const Espace = (() => {
     const bloc = (t, h) => h ? `<section><h3>${t}</h3><div class="es-liste">${h}</div></section>` : '';
     r.innerHTML = `<div class="es-act"><button class="btn" data-es="nouvelle">Nouvelle fiche</button><button class="btn gris" data-es="ouvrir-h" data-h="#/mes-cours/importer">Importer un cours</button></div>`
       + bloc('Ouverts récemment', rec.map(x => lien(x.h, x.t, type(x.h)[1])).join(''))
-      + bloc('Mes fiches rédigées', mes.map(f => lien('#/redaction/' + f.id, f.titre, 'Ma fiche')).join(''))
+      + bloc('Reprendre la lecture', Object.values(Donnees.data().lecture || {}).filter(p => p.r > .02 && p.r < .98 && !ouverts.has(Annot.lien(p.k))).sort((x, y) => y.t - x.t).slice(0, 4).map(p => lien(Annot.lien(p.k) + '?reprendre=1', p.titre || 'Document', `Lu à ${Math.round(p.r * 100)} %`)).join(''))
+      + bloc('Mes fiches rédigées', mes.map(f => lien('#/redaction/' + f.id, f.titre, f.genre === 'synthese' ? 'Ma synthèse' : 'Ma fiche')).join(''))
       + bloc('Mes cours importés', cours.map(f => lien('#/fiche/' + f.id, f.titre, 'Mon cours')).join(''))
-      + bloc('Parcourir', [['#/fiches', 'Fiches de révision'], ['#/methodes', 'Méthodologie'], ['#/jurisprudence', 'Jurisprudence'], ['#/exercices', 'Exercices'], ['#/matieres', 'Matières'], ['#/lexique', 'Lexique'], ['#/mes-cours', 'Mes fiches']].map(([h, t]) => lien(h, t)).join(''));
+      + bloc('Parcourir', [['#/fiches', 'Fiches de révision'], ['#/methodes', 'Méthodologie'], ['#/jurisprudence', 'Jurisprudence'], ['#/exercices', 'Exercices'], ['#/matieres', 'Matières'], ['#/lexique', 'Lexique'], ['#/mes-cours', 'Mes fiches'], ['#/carnet', 'Mon carnet'], ['#/revisions/erreurs', 'Mes erreurs'], ['#/revisions/glossaire', 'Mon glossaire']].map(([h, t]) => lien(h, t)).join(''));
   }
 
   /* ---------- Actions ---------- */
