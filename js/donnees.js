@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [] });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto' });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -119,6 +119,7 @@ const Donnees = (() => {
     const connue = m => CD.matieres.some(x => x.id === m && !x.perso) || d.matieresPerso.some(x => x.id === m);
     d.agenda = d.agenda.filter(e => objet(e) && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.debut) && /^\d\d:\d\d$/.test(e.fin)).map((e, i) => ({ ...e, id: id(e.id) || 'i' + i, titre: String(e.titre || ''), type: ['cours', 'td', 'revision', 'examen'].includes(e.type) ? e.type : 'cours' }));
     d.resultats = d.resultats.filter(r => objet(r) && Number.isFinite(r.score) && Number.isFinite(r.date));
+    d.mode = ['auto', 'clair', 'sombre'].includes(d.mode) ? d.mode : 'auto';
     d.cours = d.cours.filter(c => objet(c) && /^perso-[a-z0-9]+$/.test(c.id) && typeof c.texte === 'string' && connue(c.matiere)).map(c => ({ ...c, titre: String(c.titre || 'Sans titre'), src: objet(c.src) ? Object.fromEntries(['ens', 'etab', 'annee', 'nature', 'refs'].filter(k => typeof c.src[k] === 'string' && c.src[k]).map(k => [k, c.src[k].slice(0, 200)])) : undefined }));
     const nombres = o => Object.fromEntries(Object.entries(o).filter(([, x]) => objet(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, n]) => Number.isFinite(n) && n >= 0))]));
     d.temps = nombres(d.temps); d.tempsMat = nombres(d.tempsMat);

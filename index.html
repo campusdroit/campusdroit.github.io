@@ -29,7 +29,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CampusDroit">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="css/style.css?v=20261206020027">
+<script>/* Apparence appliquée avant l’affichage : pas de flash blanc en mode sombre (voir js/themes.js). */
+try { var m = localStorage.getItem('campusdroit:mode'); if (m === 'sombre' || (m !== 'clair' && matchMedia('(prefers-color-scheme: dark)').matches)) { document.documentElement.dataset.mode = 'sombre'; document.querySelector('meta[name=theme-color]').content = '#141417'; } } catch (e) { }</script>
+<link rel="stylesheet" href="css/style.css?v=20261206020914">
 </head>
 <body>
 <div id="racine"></div>
@@ -38,105 +40,105 @@
 <noscript>Active JavaScript dans ton navigateur pour utiliser CampusDroit.</noscript>
 
 <!-- CONTENUS : une ligne par fichier du dossier « contenu » -->
-<script src="contenu/matieres.js?v=20261206020027"></script>
-<script src="contenu/reglages.js?v=20261206020027"></script>
-<script src="contenu/parcours.js?v=20261206020027"></script>
-<script src="contenu/atelier.js?v=20261206020027"></script>
-<script src="contenu/dip-1-competence.js?v=20261206020027"></script>
-<script src="contenu/dip-2-jugements-arbitrage.js?v=20261206020027"></script>
-<script src="contenu/dip-cas.js?v=20261206020027"></script>
-<script src="contenu/dip-entrainements.js?v=20261206020027"></script>
-<script src="contenu/dip-arrets.js?v=20261206020027"></script>
-<script src="contenu/dip-complements.js?v=20261206020027"></script>
-<script src="contenu/suretes-fiches.js?v=20261206020027"></script>
-<script src="contenu/suretes-entrainements.js?v=20261206020027"></script>
-<script src="contenu/compta-fiches.js?v=20261206020027"></script>
-<script src="contenu/compta-entrainements.js?v=20261206020027"></script>
-<script src="contenu/pi-fiches.js?v=20261206020027"></script>
-<script src="contenu/pi-questions.js?v=20261206020027"></script>
-<script src="contenu/pi-entrainements.js?v=20261206020027"></script>
-<script src="contenu/pii-fiches.js?v=20261206020027"></script>
-<script src="contenu/pii-entrainements.js?v=20261206020027"></script>
-<script src="contenu/dmf-fiches.js?v=20261206020027"></script>
-<script src="contenu/dmf-entrainements.js?v=20261206020027"></script>
-<script src="contenu/complements-2025.js?v=20261206020027"></script>
-<script src="contenu/suretes-complements.js?v=20261206020027"></script>
-<script src="contenu/dip-approfondi.js?v=20261206020027"></script>
-<script src="contenu/penal-fiches.js?v=20261206020027"></script>
-<script src="contenu/penal-questions.js?v=20261206020027"></script>
-<script src="contenu/assurances-fiches.js?v=20261206020027"></script>
-<script src="contenu/assurances-notules.js?v=20261206020027"></script>
-<script src="contenu/fiscal.js?v=20261206020027"></script>
-<script src="contenu/jurisprudence.js?v=20261206020027"></script>
-<script src="contenu/oraux-s1.js?v=20261206020027"></script>
-<script src="contenu/lexique.js?v=20261206020027"></script>
-<script src="contenu/articles.js?v=20261206020027"></script>
-<script src="contenu/liens-arrets.js?v=20261206020027"></script>
-<script src="contenu/exemple-suretes.js?v=20261206020027"></script>
+<script src="contenu/matieres.js?v=20261206020914"></script>
+<script src="contenu/reglages.js?v=20261206020914"></script>
+<script src="contenu/parcours.js?v=20261206020914"></script>
+<script src="contenu/atelier.js?v=20261206020914"></script>
+<script src="contenu/dip-1-competence.js?v=20261206020914"></script>
+<script src="contenu/dip-2-jugements-arbitrage.js?v=20261206020914"></script>
+<script src="contenu/dip-cas.js?v=20261206020914"></script>
+<script src="contenu/dip-entrainements.js?v=20261206020914"></script>
+<script src="contenu/dip-arrets.js?v=20261206020914"></script>
+<script src="contenu/dip-complements.js?v=20261206020914"></script>
+<script src="contenu/suretes-fiches.js?v=20261206020914"></script>
+<script src="contenu/suretes-entrainements.js?v=20261206020914"></script>
+<script src="contenu/compta-fiches.js?v=20261206020914"></script>
+<script src="contenu/compta-entrainements.js?v=20261206020914"></script>
+<script src="contenu/pi-fiches.js?v=20261206020914"></script>
+<script src="contenu/pi-questions.js?v=20261206020914"></script>
+<script src="contenu/pi-entrainements.js?v=20261206020914"></script>
+<script src="contenu/pii-fiches.js?v=20261206020914"></script>
+<script src="contenu/pii-entrainements.js?v=20261206020914"></script>
+<script src="contenu/dmf-fiches.js?v=20261206020914"></script>
+<script src="contenu/dmf-entrainements.js?v=20261206020914"></script>
+<script src="contenu/complements-2025.js?v=20261206020914"></script>
+<script src="contenu/suretes-complements.js?v=20261206020914"></script>
+<script src="contenu/dip-approfondi.js?v=20261206020914"></script>
+<script src="contenu/penal-fiches.js?v=20261206020914"></script>
+<script src="contenu/penal-questions.js?v=20261206020914"></script>
+<script src="contenu/assurances-fiches.js?v=20261206020914"></script>
+<script src="contenu/assurances-notules.js?v=20261206020914"></script>
+<script src="contenu/fiscal.js?v=20261206020914"></script>
+<script src="contenu/jurisprudence.js?v=20261206020914"></script>
+<script src="contenu/oraux-s1.js?v=20261206020914"></script>
+<script src="contenu/lexique.js?v=20261206020914"></script>
+<script src="contenu/articles.js?v=20261206020914"></script>
+<script src="contenu/liens-arrets.js?v=20261206020914"></script>
+<script src="contenu/exemple-suretes.js?v=20261206020914"></script>
 
 <!-- Développements des fiches et corrigés rédigés : à charger en dernier -->
-<script src="contenu/dev-penal.js?v=20261206020027"></script>
-<script src="contenu/corriges-penal.js?v=20261206020027"></script>
-<script src="contenu/dev-assurances.js?v=20261206020027"></script>
-<script src="contenu/dev-fiscal.js?v=20261206020027"></script>
-<script src="contenu/corriges-fiscal.js?v=20261206020027"></script>
-<script src="contenu/dev-suretes.js?v=20261206020027"></script>
-<script src="contenu/corriges-suretes.js?v=20261206020027"></script>
-<script src="contenu/dev-compta.js?v=20261206020027"></script>
-<script src="contenu/corriges-compta.js?v=20261206020027"></script>
-<script src="contenu/dev-dip.js?v=20261206020027"></script>
-<script src="contenu/corriges-dip.js?v=20261206020027"></script>
-<script src="contenu/dev-dmf-pi.js?v=20261206020027"></script>
-<script src="contenu/corriges-dmf-pi.js?v=20261206020027"></script>
-<script src="contenu/explications.js?v=20261206020027"></script>
+<script src="contenu/dev-penal.js?v=20261206020914"></script>
+<script src="contenu/corriges-penal.js?v=20261206020914"></script>
+<script src="contenu/dev-assurances.js?v=20261206020914"></script>
+<script src="contenu/dev-fiscal.js?v=20261206020914"></script>
+<script src="contenu/corriges-fiscal.js?v=20261206020914"></script>
+<script src="contenu/dev-suretes.js?v=20261206020914"></script>
+<script src="contenu/corriges-suretes.js?v=20261206020914"></script>
+<script src="contenu/dev-compta.js?v=20261206020914"></script>
+<script src="contenu/corriges-compta.js?v=20261206020914"></script>
+<script src="contenu/dev-dip.js?v=20261206020914"></script>
+<script src="contenu/corriges-dip.js?v=20261206020914"></script>
+<script src="contenu/dev-dmf-pi.js?v=20261206020914"></script>
+<script src="contenu/corriges-dmf-pi.js?v=20261206020914"></script>
+<script src="contenu/explications.js?v=20261206020914"></script>
 <!-- Modifications faites dans l’espace administrateur : toujours la dernière version, sans cache -->
-<script src="contenu/mises-en-situation.js?v=20261206020027"></script>
-<script src="contenu/sujets-examen.js?v=20261206020027"></script>
-<script src="contenu/approfondissements.js?v=20261206020027"></script>
-<script src="contenu/suretes-appro-td.js?v=20261206020027"></script>
-<script src="contenu/plus-pi.js?v=20261206020027"></script>
-<script src="contenu/plus-penal.js?v=20261206020027"></script>
-<script src="contenu/plus-compta.js?v=20261206020027"></script>
-<script src="contenu/plus-autres.js?v=20261206020027"></script>
-<script src="contenu/plus-qcm-dip.js?v=20261206020027"></script>
-<script src="contenu/plus-qcm-ass-fiscal.js?v=20261206020027"></script>
-<script src="contenu/plus-qcm-penal.js?v=20261206020027"></script>
-<script src="contenu/plus-qcm-suretes-app.js?v=20261206020027"></script>
-<script src="contenu/plus-qcm-divers.js?v=20261206020027"></script>
-<script src="contenu/methodes.js?v=20261206020027"></script>
-<script src="contenu/guide.js?v=20261206020027"></script>
-<script src="contenu/legal.js?v=20261206020027"></script>
+<script src="contenu/mises-en-situation.js?v=20261206020914"></script>
+<script src="contenu/sujets-examen.js?v=20261206020914"></script>
+<script src="contenu/approfondissements.js?v=20261206020914"></script>
+<script src="contenu/suretes-appro-td.js?v=20261206020914"></script>
+<script src="contenu/plus-pi.js?v=20261206020914"></script>
+<script src="contenu/plus-penal.js?v=20261206020914"></script>
+<script src="contenu/plus-compta.js?v=20261206020914"></script>
+<script src="contenu/plus-autres.js?v=20261206020914"></script>
+<script src="contenu/plus-qcm-dip.js?v=20261206020914"></script>
+<script src="contenu/plus-qcm-ass-fiscal.js?v=20261206020914"></script>
+<script src="contenu/plus-qcm-penal.js?v=20261206020914"></script>
+<script src="contenu/plus-qcm-suretes-app.js?v=20261206020914"></script>
+<script src="contenu/plus-qcm-divers.js?v=20261206020914"></script>
+<script src="contenu/methodes.js?v=20261206020914"></script>
+<script src="contenu/guide.js?v=20261206020914"></script>
+<script src="contenu/legal.js?v=20261206020914"></script>
 <script>document.write('<script src="contenu/modifications.js?t=' + Date.now() + '"><\/script>')</script>
 
-<script src="js/donnees.js?v=20261206020027"></script>
-<script src="js/outils.js?v=20261206020027"></script>
-<script src="js/minuteur.js?v=20261206020027"></script>
-<script src="js/vues.js?v=20261206020027"></script>
-<script src="js/themes.js?v=20261206020027"></script>
-<script src="js/mescours.js?v=20261206020027"></script>
-<script src="js/fiche-auto.js?v=20261206020027"></script>
-<script src="js/liens.js?v=20261206020027"></script>
-<script src="js/references.js?v=20261206020027"></script>
-<script src="js/assistant.js?v=20261206020027"></script>
-<script src="js/pdf.js?v=20261206020027"></script>
-<script src="js/transcription.js?v=20261206020027"></script>
-<script src="js/oral.js?v=20261206020027"></script>
-<script src="js/explication.js?v=20261206020027"></script>
-<script src="js/parcours.js?v=20261206020027"></script>
-<script src="js/methodes.js?v=20261206020027"></script>
-<script src="js/installer.js?v=20261206020027"></script>
-<script src="js/redaction.js?v=20261206020027"></script>
-<script src="js/espace.js?v=20261206020027"></script>
-<script src="js/guide.js?v=20261206020027"></script>
-<script src="js/soutien.js?v=20261206020027"></script>
-<script src="js/notifs.js?v=20261206020027"></script>
-<script src="js/legal.js?v=20261206020027"></script>
-<script src="js/modifs.js?v=20261206020027"></script>
-<script src="js/admin.js?v=20261206020027"></script>
-<script src="js/progres.js?v=20261206020027"></script>
-<script src="js/abrev.js?v=20261206020027"></script>
-<script src="js/matperso.js?v=20261206020027"></script>
-<script src="js/nav.js?v=20261206020027"></script>
-<script src="js/app.js?v=20261206020027"></script>
+<script src="js/donnees.js?v=20261206020914"></script>
+<script src="js/outils.js?v=20261206020914"></script>
+<script src="js/minuteur.js?v=20261206020914"></script>
+<script src="js/vues.js?v=20261206020914"></script>
+<script src="js/themes.js?v=20261206020914"></script>
+<script src="js/mescours.js?v=20261206020914"></script>
+<script src="js/fiche-auto.js?v=20261206020914"></script>
+<script src="js/liens.js?v=20261206020914"></script>
+<script src="js/references.js?v=20261206020914"></script>
+<script src="js/assistant.js?v=20261206020914"></script>
+<script src="js/pdf.js?v=20261206020914"></script>
+<script src="js/transcription.js?v=20261206020914"></script>
+<script src="js/oral.js?v=20261206020914"></script>
+<script src="js/explication.js?v=20261206020914"></script>
+<script src="js/parcours.js?v=20261206020914"></script>
+<script src="js/methodes.js?v=20261206020914"></script>
+<script src="js/installer.js?v=20261206020914"></script>
+<script src="js/redaction.js?v=20261206020914"></script>
+<script src="js/espace.js?v=20261206020914"></script>
+<script src="js/guide.js?v=20261206020914"></script>
+<script src="js/soutien.js?v=20261206020914"></script>
+<script src="js/notifs.js?v=20261206020914"></script>
+<script src="js/legal.js?v=20261206020914"></script>
+<script src="js/modifs.js?v=20261206020914"></script>
+<script src="js/admin.js?v=20261206020914"></script>
+<script src="js/progres.js?v=20261206020914"></script>
+<script src="js/abrev.js?v=20261206020914"></script>
+<script src="js/matperso.js?v=20261206020914"></script>
+<script src="js/nav.js?v=20261206020914"></script>
+<script src="js/app.js?v=20261206020914"></script>
 </body>
 </html>

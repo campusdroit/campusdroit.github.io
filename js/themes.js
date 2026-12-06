@@ -1,11 +1,31 @@
 /* Couleur du site, choisie dans Paramètres. */
 const THEMES = { bleu: ['Bleu', '#1f5eff'], rose: ['Rose', '#d42f6b'], vert: ['Vert', '#17794b'], orange: ['Orange', '#cb4700'], jaune: ['Jaune', '#f4c40d'], violet: ['Violet', '#6a3ae0'], beige: ['Beige', '#c9a87c'] };
+/* Apparence : automatique (comme l’appareil), claire ou sombre. Le choix est rangé dans le compte (donc dans la sauvegarde)
+   et recopié sur l’appareil (campusdroit:mode) pour être appliqué avant l’affichage, sans flash blanc (voir index.html). */
+const MODES = { auto: 'Automatique', clair: 'Clair', sombre: 'Sombre' }, MODE_CLE = 'campusdroit:mode';
+const sombreSysteme = matchMedia('(prefers-color-scheme: dark)');
 const Theme = {
   lire() { const t = Donnees.compte() && Donnees.data().theme; return THEMES[t] ? t : 'bleu'; },
-  appliquer() { document.documentElement.dataset.theme = this.lire(); },
-  choix() { const a = this.lire(); return `<fieldset class="couleurs"><legend>Couleur du site</legend>${Object.entries(THEMES).map(([k, [n, c]]) => `<label><input type="radio" name="theme" value="${k}" data-theme-choix ${k === a ? 'checked' : ''}><i style="background:${c}"></i>${n}</label>`).join('')}</fieldset>`; },
+  mode() { let m = Donnees.compte() && Donnees.data().mode; if (!MODES[m]) try { m = localStorage.getItem(MODE_CLE); } catch { } return MODES[m] ? m : 'auto'; },
+  appliquer() {
+    const h = document.documentElement, m = this.mode(), sombre = m === 'sombre' || m === 'auto' && sombreSysteme.matches;
+    h.dataset.theme = this.lire(); h.dataset.mode = sombre ? 'sombre' : 'clair';
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', sombre ? '#141417' : '#f3f3f3');
+    try { if (Donnees.compte() && localStorage.getItem(MODE_CLE) !== m) localStorage.setItem(MODE_CLE, m); } catch { }
+  },
+  choix() {
+    const a = this.lire(), m = this.mode();
+    return `<fieldset class="couleurs modes"><legend>Apparence</legend>${Object.entries(MODES).map(([k, n]) => `<label><input type="radio" name="mode" value="${k}" data-mode-choix ${k === m ? 'checked' : ''}>${n}</label>`).join('')}</fieldset><p class="nb" style="text-align:left;margin:-4px 0 14px">Automatique : CampusDroit suit le mode clair ou sombre de ton appareil, même s’il change pendant que tu révises.</p>`
+      + `<fieldset class="couleurs"><legend>Couleur du site</legend>${Object.entries(THEMES).map(([k, [n, c]]) => `<label><input type="radio" name="theme" value="${k}" data-theme-choix ${k === a ? 'checked' : ''}><i style="background:${c}"></i>${n}</label>`).join('')}</fieldset>`;
+  },
 };
-document.addEventListener('change', e => { if ('themeChoix' in e.target.dataset) { Donnees.maj(d => { d.theme = e.target.value; }); Theme.appliquer(); } });
+document.addEventListener('change', e => {
+  if ('themeChoix' in e.target.dataset) { Donnees.maj(d => { d.theme = e.target.value; }); Theme.appliquer(); }
+  if ('modeChoix' in e.target.dataset && MODES[e.target.value]) { Donnees.maj(d => { d.mode = e.target.value; }); Theme.appliquer(); }
+});
+/* L’appareil passe en clair ou en sombre : en mode automatique, le site suit aussitôt. */
+const suivreSysteme = () => Theme.appliquer();
+sombreSysteme.addEventListener ? sombreSysteme.addEventListener('change', suivreSysteme) : sombreSysteme.addListener?.(suivreSysteme);
 
 /* Aide et avis. Les messages ne sont ni affichés ni enregistrés sur le site. */
 const FAQ = [
