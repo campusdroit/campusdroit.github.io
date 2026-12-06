@@ -1,15 +1,20 @@
 /* Page « Fiche d’arrêt » (#/arret/slug).
    Fiche complète quand elle a été rédigée d’après le texte officiel (contenu/fiches-arrets.js), sinon le résumé du cours, présenté comme tel. */
 const Arret = (() => {
-  let M;
-  const detail = slug => (M ||= new Map((CD.fichesArrets || []).map(x => [Refs.slug(x.ref), x]))).get(slug);
+  let M, I;
+  const idOff = u => (String(u || '').match(/(JURITEXT\d+|CELEX:\w+)/) || [])[1]?.replace('CELEX:', '');
+  /* Fiche complète d’une décision : par sa référence, sinon par son texte officiel (même décision citée autrement dans un autre cours) */
+  const detail = slug => {
+    M ||= new Map((CD.fichesArrets || []).map(x => [Refs.slug(x.ref), x])); I ||= new Map((CD.fichesArrets || []).map(x => [idOff(x.officiel), x]));
+    if (M.has(slug)) return M.get(slug); const a = toutesDecisions().find(d => d.slug === slug), id = a && ((CD.officiels || {})[Refs.cle(a.ref)]); return id ? I.get(id) : undefined;
+  };
   const trouver = (slug, m) => { const l = toutesDecisions().filter(a => a.slug === slug); return l.find(a => a.matiere === m) || l[0]; };
   const SECTIONS = [['faits', 'Faits'], ['procedure', 'Procédure'], ['moyens', 'Prétentions et moyens'], ['probleme', 'Problème de droit'], ['solution', 'Solution'], ['portee', 'Portée']];
   /* Contenu de la fiche, commun à la page et au PDF */
   function corps(a) {
     const x = detail(a.slug), off = x?.officiel || liensArret(a.ref)[0]?.[1];
     const refs = x ? [['Juridiction', x.juridiction], ['Date', x.date], ['Numéro', x.numero], ['ECLI', x.ecli], ['Publication', x.publication]].filter(r => r[1]) : [];
-    const sec = x ? SECTIONS.filter(([k]) => x[k]).map(([k, t]) => `<h2 id="${k}">${t}</h2>${CD.texte(x[k])}`).join('')
+    const sec = x ? SECTIONS.filter(([k]) => x[k]).map(([k, t]) => `<h2 id="${k}">${k === 'moyens' && x.question ? 'Question posée à la Cour' : t}</h2>${CD.texte(x[k])}`).join('')
       : [['faits', 'Faits', a.faits], ['solution', 'Solution', a.solution], ['portee', 'Portée', a.portee]].filter(s => s[2]).map(([k, t, v]) => `<h2 id="${k}">${t}</h2><p>${v}</p>`).join('');
     const sources = x ? (x.sources || []) : [];
     return `<h1>${a.ref}</h1><p class="chapo">${a.theme || ''}</p>

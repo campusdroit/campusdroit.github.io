@@ -1,6 +1,6 @@
 /* Fiches d’arrêt complètes, rédigées d’après le texte officiel de chaque décision (jamais d’après un résumé).
    { ref : référence exacte telle qu’elle figure dans le cours, juridiction, date, numero, ecli, publication, officiel : adresse du texte officiel,
-     faits, procedure, moyens, probleme, solution, portee : texte court (CD.texte), notions : [[terme, explication]], sources : [[titre, adresse]], verifie : date de vérification }
+     faits, procedure, moyens, probleme, solution, portee : texte court (CD.texte) ; question: 1 pour un renvoi préjudiciel (« moyens » contient alors la question posée), notions : [[terme, explication]], sources : [[titre, adresse]], verifie : date de vérification }
    Une décision sans fiche ici garde le résumé du cours, signalé comme tel sur sa page. */
 CD.fichesArrets = [];
 
@@ -539,3 +539,897 @@ CD.fichesArrets.push({
   sources: [['Article 2360 du Code civil, sur Légifrance', 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006448968']],
   verifie: '6 décembre 2026',
 });
+
+/* ---------- Droit international privé : champ du règlement Bruxelles I bis et matières contractuelle / délictuelle ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('62022CJ0098', {
+  ref: 'CJUE, 22 déc. 2022, Eurelec et Scabel, C-98/22',
+  juridiction: 'Cour de justice de l’Union européenne', date: '22 décembre 2022', numero: 'Affaire C-98/22', publication: 'Arrêt rendu sur renvoi préjudiciel d’une juridiction française',
+  faits: 'Le ministre français de l’Économie reproche à deux sociétés établies en Belgique, Eurelec Trading et Scabel, des pratiques restrictives de concurrence à l’égard de fournisseurs établis en France. Il agit contre elles sur le fondement du livre VI du Code de commerce, pour faire reconnaître, sanctionner et cesser ces pratiques.',
+  procedure: '- Les sociétés contestent la compétence des juridictions françaises.\n- La juridiction française saisie interroge la Cour de justice sur l’interprétation de l’article 1er, paragraphe 1, du règlement Bruxelles I bis (n° 1215/2012).',
+  moyens: 'L’action d’une autorité publique d’un État membre contre des sociétés établies dans un autre État membre, pour faire cesser et sanctionner des pratiques restrictives de concurrence, relève-t-elle de la « matière civile et commerciale » ?',
+  probleme: 'L’action du ministre de l’Économie contre des pratiques restrictives de concurrence entre-t-elle dans le champ du règlement Bruxelles I bis ?',
+  solution: 'La notion de « matière civile et commerciale » **n’inclut pas** l’action d’une autorité publique d’un État membre contre des sociétés établies dans un autre État membre, aux fins de faire reconnaître, sanctionner et cesser des pratiques restrictives de concurrence, **lorsque cette autorité exerce des pouvoirs d’agir en justice ou des pouvoirs d’enquête exorbitants** par rapport aux règles applicables entre particuliers.',
+  portee: '- La seule présence d’une autorité publique ne suffit pas à exclure le règlement : ce sont les pouvoirs exorbitants qui comptent (comparer avec Movic, 16 juillet 2020, C-73/19).\n- Hors du règlement, le juge français applique ses règles de compétence de droit commun.',
+  notions: [['Matière civile et commerciale', 'notion autonome du droit de l’Union qui délimite le champ du règlement'], ['Acta jure imperii', 'actes accomplis dans l’exercice de la puissance publique, exclus du règlement']],
+});
+cj('61987CJ0189', {
+  ref: 'CJCE, 27 sept. 1988, Kalfelis, 189/87',
+  juridiction: 'Cour de justice des Communautés européennes, cinquième chambre', date: '27 septembre 1988', numero: 'Affaire 189/87', publication: 'Arrêt rendu sur renvoi préjudiciel du Bundesgerichtshof (Allemagne)',
+  faits: 'De 1980 à 1981, un particulier réalise des opérations de bourse sur l’argent-métal avec une banque établie au Luxembourg, par l’intermédiaire de sa société mère de Francfort et d’un fondé de pouvoir de celle-ci. Les opérations à terme se soldent par une perte totale. Il assigne les trois défendeurs en Allemagne, comme codébiteurs solidaires, en invoquant à la fois la responsabilité contractuelle, la responsabilité délictuelle et l’enrichissement sans cause.',
+  procedure: '- Le Bundesgerichtshof interroge la Cour de justice sur les articles 5, point 3, et 6, point 1, de la Convention de Bruxelles du 27 septembre 1968.',
+  moyens: 'Quelles conditions la pluralité de défendeurs (article 6, point 1) exige-t-elle ? Qu’est-ce que la matière délictuelle (article 5, point 3), et le juge compétent à ce titre peut-il connaître des fondements non délictuels de la même demande ?',
+  probleme: 'Comment définir la matière délictuelle au sens de la Convention de Bruxelles, et jusqu’où s’étend la compétence du juge du délit ?',
+  solution: '- Pour appliquer l’article 6, point 1, il doit exister entre les demandes contre les différents défendeurs **un lien de connexité** tel qu’il y a intérêt à les juger ensemble, afin d’éviter des solutions inconciliables.\n- La matière délictuelle est une **notion autonome** qui comprend **toute demande visant à mettre en jeu la responsabilité d’un défendeur et qui ne se rattache pas à la matière contractuelle**.\n- Le tribunal compétent pour l’élément délictuel d’une demande **n’est pas compétent pour ses autres éléments** reposant sur des fondements non délictuels.',
+  portee: '- Définition négative et large de la matière délictuelle : on cherche d’abord le contrat, le délit recueille le reste.\n- Le prix à payer est le morcellement possible du litige.\n- La condition de connexité figure aujourd’hui à l’article 8, point 1, du règlement Bruxelles I bis.',
+  notions: [['Notion autonome', 'notion définie par la Cour de justice, indépendamment des droits nationaux'], ['Pluralité de défendeurs', 'option de compétence permettant d’attraire plusieurs défendeurs devant le juge du domicile de l’un d’eux']],
+});
+cj('61991CJ0026', {
+  ref: 'CJCE, 17 juin 1992, Jakob Handte, C-26/91',
+  juridiction: 'Cour de justice des Communautés européennes', date: '17 juin 1992', numero: 'Affaire C-26/91', publication: 'Arrêt rendu sur renvoi préjudiciel de la Cour de cassation française (arrêt du 8 janvier 1991)',
+  faits: 'En 1984 et 1985, une société française achète à une société suisse deux machines à polir les métaux. Elle y fait ajouter un système d’aspiration fabriqué par une société allemande, mais vendu et installé par une société française du même groupe. L’installation se révèle non conforme et impropre à son usage.',
+  procedure: '- En 1987, l’acheteuse assigne notamment le fabricant allemand devant un tribunal français.\n- Saisie de la question de compétence, la Cour de cassation interroge la Cour de justice sur l’article 5, point 1, de la Convention de Bruxelles.',
+  moyens: 'L’action du sous-acquéreur contre le fabricant, qui n’est pas le vendeur, en raison des défauts de la chose, relève-t-elle de la « matière contractuelle » ?',
+  probleme: 'L’action du sous-acquéreur contre le fabricant relève-t-elle de la matière contractuelle au sens de la Convention de Bruxelles ?',
+  solution: 'L’article 5, point 1, **ne s’applique pas** au litige entre le sous-acquéreur d’une chose et le fabricant, qui n’est pas le vendeur, au sujet des défauts de la chose ou de son impropriété à l’usage. La matière contractuelle suppose **un engagement librement assumé d’une partie envers une autre**, qui fait défaut ici.',
+  portee: '- La qualification française (action contractuelle directe dans les chaînes de contrats) est écartée au profit d’une notion autonome.\n- L’arrêt protège la prévisibilité pour le fabricant, qui ne sait pas toujours à qui son produit sera revendu.\n- Le critère de l’engagement librement assumé reste central (voir Refcomp, 2013 ; Feniks, 2018).',
+  notions: [['Engagement librement assumé', 'critère de la matière contractuelle en droit de l’Union'], ['Sous-acquéreur', 'personne qui a acheté la chose à un acheteur intermédiaire']],
+});
+cj('62012CJ0548', {
+  ref: 'CJUE, 13 mars 2014, Brogsitter, C-548/12',
+  juridiction: 'Cour de justice de l’Union européenne, septième chambre', date: '13 mars 2014', numero: 'Affaire C-548/12', publication: 'Arrêt rendu sur renvoi préjudiciel d’une juridiction allemande',
+  faits: 'Un vendeur de montres établi en Allemagne charge un maître horloger, établi en France, et sa société de développer des mouvements d’horlogerie. L’horloger et sa société développent en parallèle d’autres mouvements, qu’ils vendent pour leur propre compte. Le vendeur agit en Allemagne en invoquant la concurrence déloyale et la responsabilité délictuelle du droit allemand.',
+  procedure: '- La juridiction allemande saisie interroge la Cour de justice sur l’article 5, point 1, du règlement Bruxelles I (n° 44/2001).',
+  moyens: 'Des actions en responsabilité qualifiées de délictuelles en droit national relèvent-elles de la matière contractuelle lorsque les parties sont liées par un contrat ?',
+  probleme: 'Une action fondée sur un délit en droit national peut-elle relever de la matière contractuelle au sens du règlement ?',
+  solution: 'Ces actions relèvent de la **matière contractuelle** si le comportement reproché **peut être considéré comme un manquement aux obligations contractuelles**, telles qu’elles peuvent être déterminées compte tenu de l’objet du contrat.',
+  portee: '- L’existence d’un contrat ne suffit pas : il faut que l’interprétation du contrat soit indispensable pour juger si le comportement est licite.\n- Le demandeur ne peut pas échapper au juge du contrat en changeant de fondement.\n- La formule, jugée très large, a été précisée par l’arrêt Wikingerhof (2020).',
+  notions: [['Matière contractuelle', 'notion autonome : obligation librement assumée d’une partie envers une autre'], ['Requalification', 'le juge retient la qualification européenne, pas celle du droit national']],
+});
+cj('62019CJ0059', {
+  ref: 'CJUE, gr. ch., 24 nov. 2020, Wikingerhof c. Booking.com, C-59/19',
+  juridiction: 'Cour de justice de l’Union européenne, grande chambre', date: '24 novembre 2020', numero: 'Affaire C-59/19', publication: 'Arrêt rendu sur renvoi préjudiciel d’une juridiction allemande',
+  faits: 'Un hôtel allemand est lié par contrat à la plateforme néerlandaise Booking.com. Il soutient avoir dû accepter des modifications des conditions générales et certaines pratiques en raison de la position dominante de la plateforme. Il demande en Allemagne la cessation de ces pratiques, qu’il qualifie d’abus de position dominante.',
+  procedure: '- La juridiction allemande saisie interroge la Cour de justice sur l’article 7, point 2, du règlement Bruxelles I bis.',
+  moyens: 'Une action en cessation de pratiques mises en œuvre dans le cadre d’un contrat, fondée sur un abus de position dominante, relève-t-elle de la matière délictuelle ?',
+  probleme: 'L’action fondée sur le droit de la concurrence entre cocontractants relève-t-elle de la matière délictuelle ?',
+  solution: 'L’article 7, point 2, **s’applique** à une action visant à faire cesser des agissements mis en œuvre dans le cadre de la relation contractuelle, fondée sur une allégation d’**abus de position dominante** en violation du droit de la concurrence.',
+  portee: '- La grande chambre précise Brogsitter : on regarde l’obligation invoquée comme fondement de la demande. L’interdiction d’abuser d’une position dominante vient de la loi, indépendamment du contrat, dont l’interprétation n’est pas indispensable.\n- Le demandeur retrouve un vrai choix de fondement.\n- La validité d’une clause attributive pose une question distincte (CDC Hydrogen Peroxide, 2015).',
+  notions: [['Abus de position dominante', 'exploitation abusive par une entreprise de sa puissance sur un marché'], ['Matière délictuelle', 'toute demande qui met en jeu la responsabilité du défendeur et ne relève pas de la matière contractuelle']],
+});
+cj('61976CJ0021', {
+  ref: 'CJCE, 30 nov. 1976, Mines de potasse d’Alsace (Bier), 21/76',
+  juridiction: 'Cour de justice des Communautés européennes', date: '30 novembre 1976', numero: 'Affaire 21/76', publication: 'Arrêt rendu sur renvoi préjudiciel du Gerechtshof de La Haye (Pays-Bas)',
+  faits: 'Une entreprise horticole néerlandaise et une fondation pour la qualité de l’eau du Rhin agissent contre les Mines de potasse d’Alsace, établies à Mulhouse. Elles leur reprochent de rejeter dans le Rhin des déchets salins, qui polluent l’eau utilisée pour irriguer les cultures aux Pays-Bas.',
+  procedure: '- Le litige porte sur la compétence des juridictions néerlandaises.\n- Le Gerechtshof de La Haye interroge la Cour de justice sur l’article 5, point 3, de la Convention de Bruxelles.',
+  moyens: 'Lorsque le fait générateur et le dommage se situent dans des États différents, que désigne le « lieu où le fait dommageable s’est produit » ?',
+  probleme: 'En cas de délit complexe, quel juge est compétent au titre du lieu du fait dommageable ?',
+  solution: 'L’expression vise **à la fois le lieu où le dommage est survenu et le lieu de l’événement causal**. Le défendeur peut être attrait, **au choix du demandeur**, devant le tribunal de l’un ou l’autre de ces lieux.',
+  portee: '- Point de départ de toute la jurisprudence sur les délits « à distance ».\n- Les deux lieux ont un lien étroit avec le litige, notamment pour la preuve.\n- Retenir le seul événement causal aurait souvent ramené au domicile du défendeur et privé la règle d’utilité. La solution vaut sous l’article 7, point 2, du règlement Bruxelles I bis.',
+  notions: [['Délit complexe', 'délit dont le fait générateur et le dommage se situent dans des États différents'], ['Option de compétence', 'choix laissé au demandeur entre plusieurs juges']],
+});
+cj('61993CJ0068', {
+  ref: 'CJCE, 7 mars 1995, Fiona Shevill, C-68/93',
+  juridiction: 'Cour de justice des Communautés européennes', date: '7 mars 1995', numero: 'Affaire C-68/93', publication: 'Arrêt rendu sur renvoi préjudiciel de la House of Lords (Royaume-Uni)',
+  faits: 'Un journal français publie un article laissant entendre qu’une personne domiciliée en Angleterre et plusieurs sociétés de change participent à un réseau de blanchiment. La quasi-totalité des exemplaires est vendue en France, quelques centaines en Angleterre. Les intéressés agissent en diffamation en Angleterre contre l’éditeur.',
+  procedure: '- La House of Lords interroge la Cour de justice sur l’article 5, point 3, de la Convention de Bruxelles.',
+  moyens: 'Où se situe le « lieu où le fait dommageable s’est produit » en cas de diffamation par un article de presse diffusé dans plusieurs États ?',
+  probleme: 'Quels juges peuvent connaître d’une action en diffamation contre un éditeur dont la publication est diffusée dans plusieurs États, et pour quel dommage ?',
+  solution: 'La victime peut agir contre l’éditeur soit devant les juridictions de l’État **d’établissement de l’éditeur**, compétentes pour **l’intégralité** du dommage, soit devant les juridictions de **chaque État où la publication a été diffusée** et où elle dit avoir subi une atteinte à sa réputation, compétentes pour **le seul dommage causé dans cet État**.',
+  portee: '- C’est la « théorie de la mosaïque » : le juge local est bien placé pour apprécier l’atteinte locale.\n- Le morcellement est compensé par la possibilité de tout demander au juge de l’éditeur.\n- Adaptée à Internet par eDate (2011), qui ajoute le juge du centre des intérêts de la victime.',
+  notions: [['Théorie de la mosaïque', 'chaque juge du lieu de diffusion ne répare que le dommage subi sur son territoire'], ['Événement causal', 'ici, le lieu d’établissement de l’éditeur']],
+});
+}
+
+/* ---------- DIP : lieu du fait dommageable (préjudices immatériels et financiers) ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('62009CJ0509', {
+  ref: 'CJUE, gr. ch., 25 oct. 2011, eDate Advertising et Martinez, C-509/09 et C-161/10',
+  juridiction: 'Cour de justice de l’Union européenne, grande chambre', date: '25 octobre 2011', numero: 'Affaires jointes C-509/09 et C-161/10', publication: 'Arrêt rendu sur deux renvois préjudiciels, l’un allemand, l’autre français',
+  faits: '- Affaire eDate : un homme domicilié en Allemagne, condamné en 1993 pour meurtre puis libéré en 2008, se plaint qu’un portail Internet exploité par une société établie en Autriche ait laissé en ligne, jusqu’en 2007, une information le citant nommément.\n- Affaire Martinez : un acteur français et son père se plaignent d’un article mis en ligne par un journal britannique sur la vie privée de l’acteur.',
+  procedure: '- Les juridictions saisies, allemande et française, interrogent la Cour de justice sur l’article 5, point 3, du règlement Bruxelles I et, dans l’affaire eDate, sur l’article 3 de la directive « commerce électronique » (2000/31).',
+  moyens: 'En cas d’atteinte aux droits de la personnalité par un contenu en ligne, quelles juridictions sont compétentes au titre du lieu du fait dommageable ? La directive impose-t-elle une règle de conflit de lois ?',
+  probleme: 'Comment localiser le dommage causé par une publication sur Internet portant atteinte aux droits de la personnalité ?',
+  solution: '- La victime peut agir **pour l’intégralité du dommage** soit devant les juridictions de l’État **d’établissement de l’émetteur** des contenus, soit devant celles de l’État où se trouve **le centre de ses intérêts**.\n- Elle peut aussi agir devant les juridictions de **chaque État où le contenu est ou a été accessible**, pour le **seul dommage causé dans cet État**.\n- L’article 3 de la directive n’impose pas de règle spécifique de conflit de lois, mais le prestataire ne doit pas être soumis à des exigences plus strictes que celles du droit de son État d’établissement (domaine coordonné, sous réserve des dérogations).',
+  portee: '- Nouveauté : le for du centre des intérêts de la victime, en général sa résidence habituelle, justifié par la diffusion mondiale des contenus en ligne.\n- La solution de Shevill est conservée pour les autres juges.\n- Les actions en rectification ou suppression d’un contenu relèvent des seuls juges compétents pour l’intégralité du dommage (Bolagsupplysningen, 2017).',
+  notions: [['Centre des intérêts', 'lieu où la victime a l’essentiel de ses attaches, en général sa résidence habituelle'], ['Droits de la personnalité', 'droits protégeant la vie privée, l’honneur, l’image']],
+});
+cj('61993CJ0364', {
+  ref: 'CJCE, 19 sept. 1995, Marinari, C-364/93',
+  juridiction: 'Cour de justice des Communautés européennes', date: '19 septembre 1995', numero: 'Affaire C-364/93', publication: 'Arrêt rendu sur renvoi préjudiciel de la Corte suprema di cassazione (Italie)',
+  faits: 'Un Italien dépose des billets à ordre auprès d’une banque en Angleterre. La banque, soupçonnant une origine frauduleuse, alerte la police : il est arrêté et les titres sont saisis. De retour en Italie, il demande réparation à la banque devant le juge italien, notamment pour le préjudice qu’il dit y avoir subi.',
+  procedure: '- La Corte suprema di cassazione interroge la Cour de justice sur l’article 5, point 3, de la Convention de Bruxelles.',
+  moyens: 'Le « lieu où le fait dommageable s’est produit » comprend-il le lieu où la victime subit un préjudice patrimonial consécutif à un dommage initial survenu dans un autre État ?',
+  probleme: 'La victime peut-elle saisir le juge du lieu où elle ressent les conséquences financières d’un dommage subi ailleurs ?',
+  solution: 'Non. La notion **ne vise pas le lieu où la victime prétend avoir subi un préjudice patrimonial consécutif** à un dommage initial survenu et subi par elle dans un autre État contractant.',
+  portee: '- L’arrêt fixe une limite à Bier : seul compte le lieu du dommage initial, pas celui de ses répercussions.\n- Sans cette limite, la victime pourrait presque toujours agir chez elle, ce qui viderait la règle du domicile du défendeur.',
+  notions: [['Dommage initial', 'atteinte directe subie par la victime'], ['Préjudice consécutif (par ricochet)', 'conséquences financières de ce dommage, ressenties ailleurs']],
+});
+cj('62002CJ0168', {
+  ref: 'CJCE, 10 juin 2004, Kronhofer, C-168/02',
+  juridiction: 'Cour de justice des Communautés européennes, deuxième chambre', date: '10 juin 2004', numero: 'Affaire C-168/02', publication: 'Arrêt rendu sur renvoi préjudiciel d’une juridiction autrichienne',
+  faits: 'Un Autrichien est incité par téléphone, par des conseillers en placement établis en Allemagne, à acheter des options d’achat sur actions, sans être averti des risques. En 1997, il vire 82 500 dollars sur un compte de placement en Allemagne, utilisé pour des options très spéculatives à la Bourse de Londres. Il en perd une grande partie.',
+  procedure: '- Il demande réparation devant le Landesgericht Feldkirch (Autriche), en invoquant la responsabilité délictuelle des défendeurs.\n- La juridiction autrichienne saisie du litige interroge la Cour de justice sur l’article 5, point 3, de la Convention de Bruxelles.',
+  moyens: 'Le lieu du fait dommageable peut-il être celui du domicile de la victime, où se trouve le centre de son patrimoine ?',
+  probleme: 'Le préjudice financier permet-il de saisir le juge du domicile de la victime, en tant que centre de son patrimoine ?',
+  solution: 'Non. L’expression « lieu où le fait dommageable s’est produit » **ne vise pas le lieu du domicile du demandeur où serait localisé « le centre de son patrimoine »**, au seul motif qu’il y aurait subi un préjudice financier résultant de la perte d’éléments de son patrimoine intervenue et subie dans un autre État.',
+  portee: '- Confirmation de Marinari en matière de placements financiers.\n- On peut regretter que le démarchage subi au domicile n’ait pas pesé davantage.\n- La jurisprudence a ensuite assoupli la solution (Kolassa, 2015 ; Löber, 2018).',
+  notions: [['Centre du patrimoine', 'lieu où la victime gère l’essentiel de ses biens, en principe son domicile'], ['Préjudice purement financier', 'perte d’argent sans atteinte à une personne ou à un bien matériel']],
+});
+cj('62013CJ0375', {
+  ref: 'CJUE, 28 janv. 2015, Kolassa, C-375/13',
+  juridiction: 'Cour de justice de l’Union européenne, quatrième chambre', date: '28 janvier 2015', numero: 'Affaire C-375/13', publication: 'Arrêt rendu sur renvoi préjudiciel du Handelsgericht Wien (Autriche)',
+  faits: 'Un consommateur autrichien investit, par l’intermédiaire d’une banque autrichienne, environ 68 000 euros dans des certificats émis par Barclays Bank, banque britannique. Le prospectus de base a été diffusé en Autriche à la demande de l’émetteur. La valeur des certificats s’effondre ; l’investisseur reproche à l’émetteur un prospectus et une information défaillants.',
+  procedure: '- Il agit contre Barclays Bank devant le Handelsgericht Wien, qui interroge la Cour de justice sur les articles 15, 5, point 1, et 5, point 3, du règlement Bruxelles I.',
+  moyens: 'L’investisseur peut-il invoquer les règles protectrices du consommateur, la matière contractuelle ou la matière délictuelle contre l’émetteur, avec lequel il n’a pas conclu de contrat ?',
+  probleme: 'Devant quel juge l’acquéreur d’un titre peut-il agir contre l’émetteur, avec lequel il n’a pas de lien contractuel direct ?',
+  solution: '- Sans contrat conclu avec l’émetteur, le consommateur **ne peut pas invoquer** la compétence protectrice des consommateurs (article 15), ni la **matière contractuelle** (article 5, point 1), faute d’obligation librement assumée par l’émetteur envers lui.\n- L’action relève de la **matière délictuelle** (article 5, point 3). Les juridictions du domicile du demandeur sont compétentes, au titre de la matérialisation du dommage, **notamment lorsque le dommage se réalise directement sur un compte bancaire du demandeur** auprès d’une banque établie dans leur ressort.\n- Au stade de la compétence, le juge n’a pas à procéder à une administration détaillée de la preuve des faits qui commandent aussi le fond.',
+  portee: '- Assouplissement de Kronhofer : l’émetteur qui diffuse son prospectus dans un autre État doit s’attendre à y être assigné.\n- La Cour a ensuite précisé que le compte bancaire seul ne suffit pas (Universal Music, 2016 ; Löber, 2018 ; BP, 2021).',
+  notions: [['Matérialisation du dommage', 'lieu où le dommage se produit, l’un des deux lieux de l’option Bier'], ['Prospectus', 'document d’information obligatoire lors d’une offre de titres au public']],
+});
+cj('62017CJ0304', {
+  ref: 'CJUE, 12 sept. 2018, Löber, C-304/17',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '12 septembre 2018', numero: 'Affaire C-304/17', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberster Gerichtshof (Autriche)',
+  faits: 'Barclays Bank émet des certificats souscrits par des investisseurs institutionnels puis revendus sur le marché secondaire, notamment à des consommateurs autrichiens. Le prospectus a été notifié à l’autorité autrichienne compétente. Une investisseuse domiciliée en Autriche en achète ; tous les paiements partent de ses comptes autrichiens. Elle met en cause le prospectus.',
+  procedure: '- L’investisseuse agit en Autriche contre l’émetteur. L’Oberster Gerichtshof interroge la Cour de justice sur l’article 5, point 3, du règlement Bruxelles I.',
+  moyens: 'Le juge du domicile de l’investisseur est-il compétent, au titre du lieu du dommage, lorsque le préjudice se réalise sur son compte bancaire ?',
+  probleme: 'À quelles conditions le juge du domicile de l’investisseur est-il compétent pour l’action en responsabilité du fait du prospectus ?',
+  solution: 'Les juridictions du domicile de l’investisseur sont compétentes, en tant que juridictions du lieu du fait dommageable, lorsque le dommage consiste en un préjudice financier **se réalisant directement sur un compte bancaire** de l’investisseur dans leur ressort **et que les autres circonstances particulières** de la situation concourent aussi à leur attribuer compétence.',
+  portee: '- Le compte bancaire seul ne suffit pas (Universal Music, 2016) : il faut un faisceau d’indices.\n- Ici, tout était autrichien : domicile, comptes, banques, marché secondaire, prospectus notifié en Autriche.',
+  notions: [['Marché secondaire', 'marché où les titres déjà émis sont revendus entre investisseurs'], ['Faisceau d’indices', 'ensemble d’éléments concordants qui justifient la compétence']],
+});
+cj('62019CJ0709', {
+  ref: 'CJUE, 12 mai 2021, Vereniging van Effectenbezitters c. BP, C-709/19',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '12 mai 2021', numero: 'Affaire C-709/19', publication: 'Arrêt rendu sur renvoi préjudiciel du Hoge Raad der Nederlanden (Pays-Bas)',
+  faits: 'Le 20 avril 2010, la plateforme pétrolière Deepwater Horizon, louée par BP, explose dans le golfe du Mexique. Une association néerlandaise représentant des actionnaires reproche à BP des informations inexactes ou trompeuses, avant et après l’accident. Les actions de BP sont cotées à Londres et à Francfort ; des investisseurs détenaient leurs titres sur des comptes d’investissement aux Pays-Bas.',
+  procedure: '- L’association engage une action collective aux Pays-Bas. Le Hoge Raad interroge la Cour de justice sur l’article 7, point 2, du règlement Bruxelles I bis.',
+  moyens: 'Le préjudice financier subi directement sur un compte d’investissement aux Pays-Bas permet-il de saisir le juge néerlandais au titre du lieu du dommage ?',
+  probleme: 'Le lieu où est tenu le compte d’investissement fonde-t-il la compétence pour une action contre une société cotée qui a diffusé des informations trompeuses ?',
+  solution: 'Non. La survenance directe, sur un compte d’investissement, d’un préjudice purement financier résultant de décisions prises sur la foi d’informations **aisément accessibles dans le monde entier** mais inexactes, provenant d’une société cotée, **ne permet pas** de retenir la compétence des juridictions de l’État où est établie la banque qui tient ce compte, **lorsque la société n’était pas soumise à des obligations légales de publicité dans cet État**.',
+  portee: '- La prévisibilité pour l’émetteur devient décisive : on regarde les États où il devait remplir des obligations de publicité liées à sa cotation, pas seulement son siège.\n- Le caractère collectif de l’action ne change pas la solution.',
+  notions: [['Obligations de publicité', 'informations qu’une société cotée doit publier dans les États où ses titres sont admis'], ['Action collective', 'action exercée par une association pour le compte d’un groupe de personnes']],
+});
+}
+
+/* ---------- DIP : matière contractuelle et clauses attributives de juridiction ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('61976CJ0014', {
+  ref: 'CJCE, 6 oct. 1976, De Bloos, 14/76',
+  juridiction: 'Cour de justice des Communautés européennes', date: '6 octobre 1976', numero: 'Affaire 14/76', publication: 'Arrêt rendu sur renvoi préjudiciel de la cour d’appel de Mons (Belgique)',
+  faits: 'La société française Bouyer a confié à la société belge De Bloos la distribution exclusive de ses produits en Belgique. De Bloos lui reproche d’avoir rompu le contrat unilatéralement, sans préavis.',
+  procedure: '- De Bloos assigne son concédant devant le juge belge pour obtenir la résolution du contrat et des dommages-intérêts.\n- Saisie de l’affaire, la cour d’appel de Mons interroge la Cour de justice sur l’article 5, points 1 et 5, de la Convention de Bruxelles.',
+  moyens: 'Quelle obligation retenir pour localiser le « lieu d’exécution de l’obligation » dans un litige né de la rupture d’une concession exclusive ? Le concessionnaire est-il une succursale ou un établissement du concédant ?',
+  probleme: 'Pour fixer la compétence en matière contractuelle, faut-il retenir l’obligation caractéristique du contrat ou celle qui sert de base à la demande ?',
+  solution: '- Le terme « obligation » vise **l’obligation contractuelle servant de base à l’action judiciaire**, c’est-à-dire celle du concédant correspondant au droit invoqué par le concessionnaire.\n- Si la demande porte sur les conséquences de la violation (dommages-intérêts, résolution), on retient **l’obligation dont l’inexécution est invoquée**.\n- Pour les indemnités compensatoires, le juge national vérifie, d’après le droit applicable au contrat, s’il s’agit d’une obligation autonome ou d’une obligation remplaçant l’obligation inexécutée.\n- Le concessionnaire exclusif **n’est pas** une succursale, une agence ou un établissement du concédant lorsqu’il n’est soumis **ni à son contrôle ni à sa direction**.',
+  portee: '- Le choix évite de donner compétence à tous les lieux d’exécution du contrat, mais il conduit à découper le contrat obligation par obligation.\n- Il survit au a) de l’article 7, point 1, du règlement Bruxelles I bis ; pour la vente et les services, le b) retient un lieu unique.',
+  notions: [['Obligation litigieuse', 'obligation dont l’exécution ou l’inexécution fonde la demande'], ['Concession exclusive', 'contrat par lequel un fournisseur réserve à un distributeur la revente de ses produits sur un territoire']],
+});
+cj('61985CJ0266', {
+  ref: 'CJCE, 15 janv. 1987, Shenavai, 266/85',
+  juridiction: 'Cour de justice des Communautés européennes', date: '15 janvier 1987', numero: 'Affaire 266/85', publication: 'Arrêt rendu sur renvoi préjudiciel du Landgericht Kaiserslautern (Allemagne)',
+  faits: 'Un architecte établi à Rockenhausen (Allemagne) réclame ses honoraires à un client résidant à Geleen (Pays-Bas), pour l’élaboration de plans de trois maisons de vacances près de Rockenhausen.',
+  procedure: '- L’Amtsgericht Rockenhausen accueille l’exception d’incompétence soulevée par le client.\n- Sur appel, le Landgericht Kaiserslautern interroge la Cour de justice sur l’article 5, point 1, de la Convention de Bruxelles.',
+  moyens: 'Faut-il retenir l’obligation de payer les honoraires, ou l’obligation caractéristique de l’architecte, pour déterminer le lieu d’exécution ?',
+  probleme: 'La solution De Bloos s’applique-t-elle à une action en paiement d’honoraires, ou faut-il retenir l’obligation caractéristique du contrat ?',
+  solution: 'L’obligation à prendre en considération est **l’obligation contractuelle qui sert concrètement de base à l’action judiciaire**, ici l’obligation de payer les honoraires.',
+  portee: '- Confirmation de De Bloos.\n- L’exception admise pour le contrat de travail (Ivenel, 1982) n’est pas étendue aux autres contrats.\n- Si plusieurs obligations sont en cause, l’accessoire suit le principal.\n- La fiche du cours date l’arrêt du 16 janvier : la date exacte est le 15.',
+  notions: [['Obligation caractéristique', 'prestation propre au contrat (ici la conception des plans), opposée au paiement du prix']],
+});
+cj('62008CJ0381', {
+  ref: 'CJUE, 25 févr. 2010, Car Trim, C-381/08',
+  juridiction: 'Cour de justice de l’Union européenne, quatrième chambre', date: '25 février 2010', numero: 'Affaire C-381/08', publication: 'Arrêt rendu sur renvoi préjudiciel du Bundesgerichtshof (Allemagne)',
+  faits: 'La société KeySafety, établie en Italie, fournit des airbags à des constructeurs italiens. Elle achète à Car Trim, société allemande, des composants, selon cinq contrats de livraison (juillet 2001 à décembre 2003). Elle les résilie fin 2003 ; Car Trim estime qu’ils devaient courir en partie jusqu’en 2007.',
+  procedure: '- Car Trim demande des dommages-intérêts devant le Landgericht Chemnitz, juridiction du site de production. Celui-ci se déclare incompétent, et l’Oberlandesgericht rejette l’appel.\n- Le Bundesgerichtshof interroge la Cour de justice sur l’article 5, point 1, sous b), du règlement Bruxelles I.',
+  moyens: 'Un contrat de livraison de marchandises à fabriquer selon les exigences de l’acheteur est-il une vente ou une prestation de services ? En cas de vente à distance, où se trouve le lieu de livraison ?',
+  probleme: 'Comment qualifier un contrat de fourniture de biens à fabriquer et localiser la livraison, pour la compétence en matière contractuelle ?',
+  solution: '- Un contrat ayant pour objet la livraison de marchandises **à fabriquer ou à produire**, même si l’acheteur a formulé des exigences, **sans fournir les matériaux**, et si le fournisseur répond de la qualité et de la conformité, est une **« vente de marchandises »**.\n- En cas de vente à distance, le lieu de livraison se détermine **d’après les stipulations du contrat**. À défaut, c’est le lieu de la **remise matérielle** des marchandises qui donne à l’acheteur le pouvoir d’en disposer effectivement, **à la destination finale** de l’opération.',
+  portee: '- Des critères de distinction simples et une localisation concrète, sans passer par la loi applicable au contrat.\n- C’est le cœur de la méthode du b) (aujourd’hui article 7, point 1, sous b), du règlement Bruxelles I bis).',
+  notions: [['Lieu de livraison', 'lieu unique retenu pour tout le contrat de vente, quelle que soit l’obligation litigieuse'], ['Vente à distance', 'vente impliquant le transport des marchandises vers l’acheteur']],
+});
+cj('62012CJ0009', {
+  ref: 'CJUE, 19 déc. 2013, Corman-Collins, C-9/12',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '19 décembre 2013', numero: 'Affaire C-9/12', publication: 'Arrêt rendu sur renvoi préjudiciel du tribunal de commerce de Verviers (Belgique)',
+  faits: 'Pendant une dizaine d’années, la société belge Corman-Collins achète à La Maison du Whisky, société française, des whiskys livrés en France pour les revendre en Belgique, sous l’appellation « Maison du Whisky Belgique ». En 2010-2011, la société française lui interdit cette appellation et confie deux marques à un autre distributeur.',
+  procedure: '- Corman-Collins assigne La Maison du Whisky devant le tribunal de commerce de Verviers, sur le fondement de la loi belge de 1961 sur les concessions de vente exclusive.\n- Le tribunal interroge la Cour de justice sur les articles 2 et 5, point 1, du règlement Bruxelles I.',
+  moyens: 'Une règle nationale de compétence protectrice du concessionnaire peut-elle s’appliquer à un défendeur domicilié dans un autre État membre ? Le contrat de concession est-il une vente ou une prestation de services ?',
+  probleme: 'Quelle règle de compétence s’applique au contrat de concession, en matière contractuelle ?',
+  solution: '- Lorsque le défendeur est domicilié dans un autre État membre, l’article 2 du règlement **s’oppose à l’application d’une règle de compétence nationale** comme celle de la loi belge de 1961.\n- Le contrat de concession relève de la règle des **contrats de fourniture de services** (article 5, point 1, sous b), second tiret), à condition qu’il comporte des **stipulations particulières sur la distribution** des marchandises par le concessionnaire ; le juge national le vérifie.\n- La Cour précise dans ses motifs qu’une relation de livraisons successives sans telles stipulations relève plutôt de la vente.',
+  portee: '- Le concessionnaire peut agir devant le juge du lieu où il distribue les produits.\n- La rémunération du service est entendue largement : avantage concurrentiel lié à l’exclusivité, aide publicitaire, formation, facilités de paiement.',
+  notions: [['Fourniture de services', 'activité déterminée réalisée contre rémunération'], ['Règle de compétence nationale', 'règle propre à un État, écartée quand le règlement s’applique']],
+});
+cj('62013CJ0366', {
+  ref: 'CJUE, 20 avr. 2016, Profit Investment, C-366/13',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '20 avril 2016', numero: 'Affaire C-366/13', publication: 'Arrêt rendu sur renvoi préjudiciel de la Corte suprema di cassazione (Italie)',
+  faits: 'En 2004, la banque allemande Commerzbank lance un programme d’émission de titres obligataires indexés sur un risque de crédit. Le prospectus, approuvé par la Bourse de Dublin, contient une clause attributive de juridiction en faveur des juges anglais. Un intermédiaire souscrit les titres puis les revend à la société italienne Profit Investment, qui fait ensuite faillite.',
+  procedure: '- Le liquidateur de Profit agit en Italie, notamment en nullité des contrats et en restitution des sommes versées.\n- La Corte suprema di cassazione interroge la Cour de justice sur les articles 23, 5, point 1, et 6, point 1, du règlement Bruxelles I.',
+  moyens: 'La clause du prospectus est-elle valable en la forme et opposable au tiers acquéreur ? L’action en nullité relève-t-elle de la matière contractuelle ? Les demandes sont-elles connexes ?',
+  probleme: 'Une clause attributive de juridiction insérée dans un prospectus d’émission peut-elle être opposée au tiers qui a acquis les titres sur le marché secondaire ?',
+  solution: '- La forme écrite n’est respectée que si le contrat signé lors de l’émission **mentionne l’acceptation de la clause ou renvoie expressément au prospectus**.\n- La clause est **opposable au tiers acquéreur** s’il est établi qu’elle est valable entre l’émetteur et l’intermédiaire, que le tiers a **succédé** à l’intermédiaire dans ses droits et obligations selon le droit national applicable, et qu’il a **pu prendre connaissance** du prospectus.\n- L’insertion dans un prospectus peut constituer une forme admise par un **usage du commerce international**, sous conditions vérifiées par le juge national.\n- Les actions en **annulation du contrat et en restitution** relèvent de la **matière contractuelle**.\n- Pour la pluralité de défendeurs, il ne suffit pas qu’une demande puisse se refléter sur l’autre pour caractériser un risque de décisions inconciliables, lorsque leurs objets et fondements diffèrent sans lien de subsidiarité ou d’incompatibilité.',
+  portee: '- La Cour concilie la circulation des titres et la réalité du consentement à la clause.\n- Elle prolonge Tilly Russ (1984) et Coreck (2000) sur l’opposabilité de la clause au tiers successeur.',
+  notions: [['Clause attributive de juridiction', 'clause désignant le juge compétent'], ['Usage du commerce international', 'pratique suivie généralement et régulièrement dans une branche, qui fait présumer le consentement']],
+});
+cj('62010CJ0543', {
+  ref: 'CJUE, 7 févr. 2013, Refcomp, C-543/10',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '7 février 2013', numero: 'Affaire C-543/10', publication: 'Arrêt rendu sur renvoi préjudiciel de la Cour de cassation (France)',
+  faits: 'La société Doumer fait rénover un ensemble immobilier à Courbevoie. Des groupes de climatisation y sont installés. Leurs compresseurs ont été fabriqués par la société italienne Refcomp, assemblés par Climaveneta (Italie), puis vendus à Doumer par une société française. Des pannes dues à un défaut de fabrication des compresseurs apparaissent.',
+  procedure: '- L’assureur de Doumer, Axa Corporate, agit en France contre les intervenants, dont le fabricant. Refcomp invoque une clause attributive de juridiction stipulée dans son contrat avec Climaveneta.\n- La Cour de cassation interroge la Cour de justice sur l’article 23 du règlement Bruxelles I.',
+  moyens: 'La clause attributive de juridiction stipulée entre le fabricant et son acquéreur est-elle opposable au sous-acquéreur qui agit contre le fabricant ?',
+  probleme: 'Une clause attributive de juridiction conclue entre le fabricant et le premier acquéreur suit-elle le bien dans une chaîne de contrats ?',
+  solution: 'Non, en principe. La clause convenue entre le fabricant et l’acquéreur **ne peut pas être opposée au sous-acquéreur** qui, au terme d’une chaîne de contrats translatifs de propriété entre parties établies dans différents États membres, agit en responsabilité contre le fabricant, **sauf s’il est établi qu’il a donné son consentement effectif** à cette clause dans les conditions de l’article 23.',
+  portee: '- La conception française de la clause transmise comme accessoire de l’action est écartée.\n- Le raisonnement prolonge Jakob Handte (1992) : le sous-acquéreur n’a pas d’engagement librement assumé envers le fabricant.',
+  notions: [['Chaîne de contrats', 'suite de contrats portant sur le même bien'], ['Consentement effectif', 'accord réel de la partie à laquelle la clause est opposée']],
+});
+}
+
+/* ---------- DIP : pluralité de défendeurs et compétences exclusives ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('62013CJ0352', {
+  ref: 'CJUE, 21 mai 2015, CDC Hydrogen Peroxide, C-352/13',
+  juridiction: 'Cour de justice de l’Union européenne, quatrième chambre', date: '21 mai 2015', numero: 'Affaire C-352/13', publication: 'Arrêt rendu sur renvoi préjudiciel du Landgericht Dortmund (Allemagne)',
+  faits: 'La société belge CDC a pour objet le recouvrement des créances de réparation d’entreprises victimes d’ententes. Elle a acquis celles de victimes d’un cartel du peroxyde d’hydrogène, sanctionné par une décision de la Commission du 3 mai 2006. Certains contrats de livraison conclus avec les victimes contenaient des clauses attributives de juridiction ou compromissoires.',
+  procedure: '- En 2009, CDC assigne six entreprises du cartel devant le Landgericht Dortmund, en condamnation solidaire à des dommages-intérêts. Une seule, Evonik Degussa, a son siège en Allemagne ; CDC se désiste ensuite à son égard.\n- Le Landgericht interroge la Cour de justice sur les articles 6, point 1, 5, point 3, et 23 du règlement Bruxelles I.',
+  moyens: 'Le juge du codéfendeur « ancre » reste-t-il compétent après le désistement à son égard ? Où localiser le fait dommageable d’une entente ? Les clauses attributives des contrats de livraison couvrent-elles l’action en réparation ?',
+  probleme: 'Quel juge est compétent pour l’action en réparation contre les membres d’un cartel établis dans plusieurs États membres ?',
+  solution: '- La concentration en cas de pluralité de défendeurs **peut s’appliquer** à une action solidaire contre des entreprises ayant participé à une infraction unique et continue constatée par la Commission, **même après désistement** à l’égard du seul codéfendeur domicilié dans l’État du juge saisi, **sauf collusion** entre le demandeur et ce codéfendeur pour créer artificiellement la compétence.\n- Le fait dommageable se produit à l’égard de **chaque victime prise individuellement** : elle peut agir soit au lieu où l’entente a été **définitivement conclue** (ou d’un arrangement spécifique, cause à lui seul du dommage), soit au lieu de **son propre siège social**.\n- Les clauses attributives des contrats de livraison peuvent être prises en compte, même si elles dérogent aux articles 5, point 3, et 6, point 1, **à condition qu’elles se réfèrent aux différends relatifs à la responsabilité pour infraction au droit de la concurrence**.',
+  portee: '- Une clause peut couvrir un litige délictuel, mais la victime doit avoir pu le prévoir en signant : quand elle a acheté, elle ignorait l’entente.\n- La solution a été nuancée pour les abus de position dominante (Apple Sales, 2018).',
+  notions: [['Codéfendeur ancre', 'défendeur domicilié dans l’État du juge saisi, qui permet d’attraire les autres'], ['Infraction unique et continue', 'entente formée de comportements multiples poursuivant un même objectif']],
+});
+cj('61987CJ0158', {
+  ref: 'CJCE, 6 juill. 1988, Scherrens, 158/87',
+  juridiction: 'Cour de justice des Communautés européennes, sixième chambre', date: '6 juillet 1988', numero: 'Affaire 158/87', publication: 'Arrêt rendu sur renvoi préjudiciel du Gerechtshof d’Arnhem (Pays-Bas)',
+  faits: 'Un fermier soutient avoir conclu verbalement un bail à ferme portant sur une ferme d’environ 5 hectares à Maldegem (Belgique) et sur quatre parcelles d’environ 12 hectares à Sluis (Pays-Bas).',
+  procedure: '- Le litige porte sur l’existence de ce bail. Le Gerechtshof d’Arnhem interroge la Cour de justice sur l’article 16, point 1, de la Convention de Bruxelles.',
+  moyens: 'Lorsque le bail porte sur des immeubles situés dans deux États, un seul juge peut-il statuer sur l’ensemble ?',
+  probleme: 'Comment s’applique la compétence exclusive du juge de l’immeuble quand le bail porte sur des biens situés dans deux États ?',
+  solution: 'Dans un litige sur l’existence d’un bail portant sur une propriété immobilière située dans deux États contractants, **les tribunaux de chaque État sont exclusivement compétents pour les biens situés sur son territoire**.',
+  portee: '- Le lien étroit entre le bail et les règles impératives locales l’emporte sur l’unité du contrat.',
+  notions: [['Compétence exclusive', 'compétence qui s’impose aux parties et exclut tout autre juge'], ['Lex rei sitae', 'loi du lieu de situation du bien']],
+});
+cj('62015CJ0417', {
+  ref: 'CJUE, 16 nov. 2016, Schmidt, C-417/15',
+  juridiction: 'Cour de justice de l’Union européenne, deuxième chambre', date: '16 novembre 2016', numero: 'Affaire C-417/15', publication: 'Arrêt rendu sur renvoi préjudiciel du tribunal régional des affaires civiles de Vienne (Autriche)',
+  faits: 'Par acte notarié du 14 novembre 2013, un père domicilié en Autriche donne à sa fille, résidant en Allemagne, un immeuble situé à Vienne ; elle est inscrite au registre foncier. Une expertise révèle chez lui des troubles graves remontant à mai 2013, et il est placé sous tutelle en novembre 2014.',
+  procedure: '- Représenté par son tuteur, il demande au Landesgericht de Vienne l’annulation de la donation pour incapacité et la radiation de l’inscription de sa fille au registre foncier.\n- Le tribunal interroge la Cour de justice sur le règlement Bruxelles I bis.',
+  moyens: 'Ces actions relèvent-elles de la compétence exclusive du juge de l’immeuble en matière de droits réels immobiliers ?',
+  probleme: 'L’action en annulation d’une donation immobilière et l’action en radiation du registre foncier relèvent-elles du juge de l’immeuble ?',
+  solution: '- L’action en **annulation de la donation** pour incapacité du donateur **ne relève pas** de la compétence exclusive de l’article 24, point 1, mais de la **matière contractuelle** (article 7, point 1, sous a)).\n- L’action en **radiation du registre foncier** relève de la **compétence exclusive** du juge de l’immeuble.',
+  portee: '- Deux demandes liées n’ont pas forcément le même juge.\n- La Cour indique toutefois que l’article 8, point 4, permet de joindre l’action contractuelle à l’action réelle immobilière devant le juge de l’immeuble, contre le même défendeur.',
+  notions: [['Action réelle immobilière', 'action qui tend à faire reconnaître un droit opposable à tous sur un immeuble'], ['Donation', 'contrat par lequel une personne transmet gratuitement un bien']],
+});
+cj('62017CJ0630', {
+  ref: 'CJUE, 14 févr. 2019, Milivojević, C-630/17',
+  juridiction: 'Cour de justice de l’Union européenne, deuxième chambre', date: '14 février 2019', numero: 'Affaire C-630/17', publication: 'Arrêt rendu sur renvoi préjudiciel du tribunal municipal de Rijeka, antenne de Rab (Croatie)',
+  faits: 'Le 5 janvier 2007, une personne domiciliée en Croatie emprunte 47 000 euros à une banque autrichienne, pour rénover l’immeuble où elle habite, notamment afin d’y offrir un hébergement touristique. Une hypothèque garantit le prêt. Une loi croate déclare ensuite nuls les contrats conclus avec des prêteurs étrangers non agréés en Croatie.',
+  procedure: '- En 2015, l’emprunteuse demande au juge croate la nullité du contrat de crédit et de l’acte d’hypothèque, et la radiation de l’hypothèque du registre foncier.\n- Le juge croate interroge la Cour de justice sur l’article 56 TFUE et sur le règlement Bruxelles I bis.',
+  moyens: 'La loi croate est-elle compatible avec la libre prestation de services et avec les règles de compétence du règlement ? L’emprunteuse est-elle consommatrice ? Les actions relèvent-elles du juge de l’immeuble ?',
+  probleme: 'Quelles règles de compétence s’appliquent à l’action en nullité d’un crédit garanti par une hypothèque et à la radiation de cette hypothèque ?',
+  solution: '- La libre prestation de services **s’oppose** à une loi qui annule rétroactivement les crédits conclus avec des prêteurs étrangers non agréés.\n- Le règlement **s’oppose** à une règle nationale qui ouvre aux emprunteurs un for à leur domicile et réserve aux juges de ce domicile les actions des prêteurs, que les emprunteurs soient consommateurs ou professionnels.\n- L’emprunteur qui finance des travaux dans son domicile notamment pour un **hébergement touristique** n’est **pas un consommateur**, sauf si le lien avec cette activité professionnelle est si ténu que le contrat poursuit **essentiellement des fins privées**.\n- L’action en **radiation de l’hypothèque** relève du juge de l’immeuble ; l’action en **nullité du contrat de crédit et de l’acte d’hypothèque** n’en relève pas.',
+  portee: '- Confirmation de Schmidt (2016) à propos d’une sûreté réelle.\n- Le résumé du cours parlait de « logements à louer » : l’arrêt vise des travaux de rénovation de son domicile, notamment pour un hébergement touristique.',
+  notions: [['Consommateur', 'personne qui contracte pour un usage étranger à son activité professionnelle'], ['Hypothèque', 'sûreté sur un immeuble, inscrite au registre foncier']],
+});
+cj('62017CJ0722', {
+  ref: 'CJUE, 10 juill. 2019, Reitbauer, C-722/17',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '10 juillet 2019', numero: 'Affaire C-722/17', publication: 'Arrêt rendu sur renvoi préjudiciel du tribunal de district de Villach (Autriche)',
+  faits: 'Un couple de concubins domiciliés à Rome achète en 2010 une maison à Villach (Autriche), inscrite au nom de la seule compagne. Des entrepreneurs qui y ont fait des travaux obtiennent sa condamnation à les payer. En 2014, devant un juge romain, elle reconnaît devoir à son ancien compagnon environ 350 000 euros et s’engage à garantir cette dette par une hypothèque sur la maison.',
+  procedure: '- La maison est vendue aux enchères judiciaires en Autriche. Les entrepreneurs contestent l’état de distribution du prix : selon eux, la créance de l’ancien compagnon est éteinte par compensation, et l’hypothèque leur est inopposable.\n- Le Bezirksgericht Villach interroge la Cour de justice sur l’article 24, points 1 et 5, du règlement Bruxelles I bis.',
+  moyens: 'Cette contestation relève-t-elle de la compétence exclusive du juge de l’immeuble ou de celle du juge de l’exécution forcée ?',
+  probleme: 'La contestation de la répartition du prix d’adjudication d’un immeuble relève-t-elle des compétences exclusives ?',
+  solution: 'Non. L’action d’un créancier contestant l’état de distribution du prix d’adjudication d’un immeuble, tendant à faire constater **l’extinction par compensation** d’une créance concurrente et **l’inopposabilité de la sûreté** qui la garantit, **ne relève pas** de la compétence exclusive du juge du lieu de l’immeuble **ni de celle du juge de l’exécution forcée**.',
+  portee: '- Suite logique de Feniks (4 oct. 2018, C-337/17) sur l’action paulienne.\n- Le juge de l’exécution n’est exclusif que pour les contestations portant sur la contrainte elle-même.',
+  notions: [['Adjudication', 'vente aux enchères d’un bien saisi'], ['Compensation', 'extinction de deux dettes réciproques à concurrence de la plus faible']],
+});
+cj('62007CJ0372', {
+  ref: 'CJCE, 2 oct. 2008, Hassett et Doherty, C-372/07',
+  juridiction: 'Cour de justice des Communautés européennes, première chambre', date: '2 octobre 2008', numero: 'Affaire C-372/07', publication: 'Arrêt rendu sur renvoi préjudiciel de la Supreme Court (Irlande)',
+  faits: 'Deux patientes obtiennent, par transaction, une indemnité de services de santé irlandais après des fautes de médecins qu’ils employaient. Les services appellent en cause les médecins. Ceux-ci sont membres de la Medical Defence Union (MDU), société anglaise qui indemnise ses adhérents ; son conseil d’administration refuse de les couvrir.',
+  procedure: '- Les médecins agissent en Irlande contre la MDU. Celle-ci invoque la compétence exclusive des juges anglais, siège de la société.\n- La Supreme Court interroge la Cour de justice sur l’article 22, point 2, du règlement Bruxelles I.',
+  moyens: 'L’action contestant une décision du conseil d’administration au regard des statuts porte-t-elle sur « la validité des décisions des organes » de la société ?',
+  probleme: 'La compétence exclusive du juge du siège couvre-t-elle toute contestation d’une décision prise par un organe de la société ?',
+  solution: 'Non. **Ne concerne pas la validité des décisions des organes** d’une société une action dans laquelle une partie soutient qu’une décision d’un organe a **violé les droits qu’elle tire des statuts**.',
+  portee: '- Les compétences exclusives s’interprètent strictement.\n- Sinon, presque tout litige contre une société reviendrait au juge de son siège, car une société agit toujours par ses organes.',
+  notions: [['Organes sociaux', 'assemblée, conseil d’administration, dirigeants'], ['Interprétation stricte', 'les exceptions au principe du domicile du défendeur ne s’étendent pas']],
+});
+}
+
+/* ---------- DIP : organes des sociétés, forum non conveniens, champ d’application ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('62010CJ0144', {
+  ref: 'CJUE, 12 mai 2011, BVG, C-144/10',
+  juridiction: 'Cour de justice de l’Union européenne, troisième chambre', date: '12 mai 2011', numero: 'Affaire C-144/10', publication: 'Arrêt rendu sur renvoi préjudiciel du Kammergericht Berlin (Allemagne)',
+  faits: 'En 2007, la BVG, personne morale de droit public qui assure les transports publics de Berlin, conclut avec la banque américaine JPMorgan un contrat d’échange (« swap ») comportant une clause attributive de juridiction en faveur des juges anglais. Elle s’engage à payer jusqu’à 220 millions de dollars en cas de défaillance de certaines sociétés tierces, contre une prime d’environ 7,8 millions. Des défaillances surviennent à partir de 2008 ; la BVG refuse de payer.',
+  procedure: '- JPMorgan l’assigne en Angleterre en paiement d’environ 112 millions de dollars. La BVG agit à son tour en Allemagne, en soutenant que le contrat lui est inopposable : ses organes auraient dépassé les limites de ses statuts.\n- Le Kammergericht Berlin interroge la Cour de justice sur l’article 22, point 2, du règlement Bruxelles I.',
+  moyens: 'Le litige porte-t-il sur « la validité des décisions des organes » de la BVG, ce qui donnerait compétence exclusive aux juges allemands, malgré la clause ?',
+  probleme: 'Une société peut-elle écarter une clause attributive de juridiction en invoquant l’invalidité de la décision de ses organes qui a conduit au contrat ?',
+  solution: 'Non. L’article 22, point 2, **ne s’applique pas** à un litige dans lequel une société invoque l’inopposabilité d’un contrat en raison de la prétendue invalidité, pour violation de ses statuts, d’une décision de ses organes ayant conduit à le conclure.',
+  portee: '- L’objet principal du litige est le contrat ; la décision sociale n’est qu’une question accessoire.\n- La clause attributive est protégée contre une manœuvre facile.',
+  notions: [['Swap', 'contrat d’échange de flux financiers, ici une garantie contre la défaillance de tiers'], ['Question préalable', 'point à trancher avant le fond, qui ne détermine pas la compétence']],
+});
+cj('62016CJ0560', {
+  ref: 'CJUE, 7 mars 2018, E.ON Czech Holding, C-560/16',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '7 mars 2018', numero: 'Affaire C-560/16', publication: 'Arrêt rendu sur renvoi préjudiciel du Nejvyšší soud (Cour suprême, République tchèque)',
+  faits: 'Le 8 décembre 2006, l’assemblée générale de la société tchèque Jihočeská plynárenská décide le transfert obligatoire de toutes ses actions à son actionnaire principal, E.ON, établi en Allemagne, et fixe la contrepartie due aux minoritaires.',
+  procedure: '- En 2007, des minoritaires demandent à la cour régionale de České Budějovice de contrôler le caractère raisonnable de cette contrepartie. E.ON soulève l’incompétence des juges tchèques au profit des juges allemands ; l’exception est rejetée.\n- Saisie de l’affaire, la Cour suprême tchèque interroge la Cour de justice sur l’article 22, point 2, du règlement Bruxelles I.',
+  moyens: 'Le recours en contrôle de la contrepartie porte-t-il sur la validité d’une décision des organes de la société, au sens de la compétence exclusive du juge du siège ?',
+  probleme: 'Le contrôle du prix d’un retrait obligatoire des minoritaires relève-t-il de la compétence exclusive du juge du siège de la société ?',
+  solution: 'Oui. Un recours ayant pour objet le **contrôle du caractère raisonnable de la contrepartie** due aux minoritaires en cas de transfert obligatoire de leurs actions **relève de la compétence exclusive des juges de l’État où la société est établie**.',
+  portee: '- La Cour raisonne de façon autonome : peu importe que le droit tchèque ne permette pas d’annuler formellement la résolution.\n- Le lien avec le juge du siège est étroit : société, loi, langue et formalités sont tchèques.',
+  notions: [['Retrait obligatoire (squeeze-out)', 'transfert forcé des actions des minoritaires à l’actionnaire principal'], ['Compétence exclusive du siège', 'juge du lieu où la société est établie, pour sa validité et celle des décisions de ses organes']],
+});
+cj('62002CJ0281', {
+  ref: 'CJCE, 1er mars 2005, Owusu, C-281/02',
+  juridiction: 'Cour de justice des Communautés européennes, grande chambre', date: '1er mars 2005', numero: 'Affaire C-281/02', publication: 'Arrêt rendu sur renvoi préjudiciel de la Court of Appeal (England & Wales)',
+  faits: 'Le 10 octobre 1997, un Britannique en vacances en Jamaïque plonge dans la mer, heurte un banc de sable immergé et devient tétraplégique. Il avait loué une villa à M. Jackson, domicilié au Royaume-Uni, avec accès à une plage privée. Un accident similaire s’était produit deux ans plus tôt.',
+  procedure: '- Il agit au Royaume-Uni contre M. Jackson (responsabilité contractuelle) et contre plusieurs sociétés jamaïquaines qui exploitaient ou géraient la plage (responsabilité délictuelle).\n- Les défendeurs demandent au juge anglais de se dessaisir au profit des juges jamaïquains, plus appropriés (forum non conveniens). La Court of Appeal interroge la Cour de justice.',
+  moyens: 'Le juge d’un État contractant compétent au titre du domicile du défendeur peut-il décliner sa compétence au profit du juge d’un État tiers, jugé plus approprié ?',
+  probleme: 'La doctrine du forum non conveniens est-elle compatible avec la Convention de Bruxelles ?',
+  solution: 'Non. La Convention **s’oppose** à ce qu’une juridiction d’un État contractant **décline la compétence** qu’elle tire de l’article 2 (domicile du défendeur) au motif qu’une juridiction d’un **État non contractant** serait un for plus approprié, même si le litige n’a aucun lien avec un autre État contractant.',
+  portee: '- Pas de forum non conveniens dans le système de Bruxelles : la règle du domicile du défendeur est impérative et garantit la sécurité juridique.\n- Le règlement Bruxelles I bis a ensuite admis, aux articles 33 et 34, un sursis à statuer limité en cas de procédure parallèle dans un État tiers.',
+  notions: [['Forum non conveniens', 'pouvoir du juge de refuser de statuer au profit d’un juge étranger plus approprié'], ['Effet réflexe', 'question de l’application des règles européennes en faveur d’un État tiers']],
+});
+cj('62019CJ0073', {
+  ref: 'CJUE, 16 juill. 2020, Movic, C-73/19',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '16 juillet 2020', numero: 'Affaire C-73/19', publication: 'Arrêt rendu sur renvoi préjudiciel de la cour d’appel d’Anvers (Belgique)',
+  faits: 'Des sociétés établies aux Pays-Bas revendent en Belgique, par leurs sites Internet, des billets d’accès à des événements à un prix supérieur au prix initial, ce que la loi belge interdit.',
+  procedure: '- En 2016, les autorités belges les assignent en référé devant le tribunal de commerce d’Anvers, pour faire constater les infractions et ordonner leur cessation, avec publicité de la décision et astreinte.\n- Le tribunal se déclare incompétent : selon lui, l’action relève de la puissance publique. Sur appel, la cour d’appel d’Anvers interroge la Cour de justice sur l’article 1er du règlement Bruxelles I bis.',
+  moyens: 'L’action en cessation exercée par une autorité publique pour protéger les consommateurs relève-t-elle de la « matière civile et commerciale » ?',
+  probleme: 'Une autorité publique qui agit en justice contre des pratiques commerciales déloyales agit-elle dans l’exercice de la puissance publique ?',
+  solution: 'Oui, l’action relève de la matière civile et commerciale. Y entre l’action des autorités d’un État contre des professionnels d’un autre État, tendant à **faire constater des pratiques commerciales déloyales et à les faire cesser**, avec, à titre accessoire, des **mesures de publicité et une astreinte**.',
+  portee: '- Ce qui compte, c’est que l’autorité dispose des mêmes moyens qu’un particulier ; elle n’use pas de prérogatives exorbitantes.\n- La Cour précise que la faculté de constater les infractions futures par simple procès-verbal relève, elle, de la puissance publique.\n- À comparer avec Eurelec (2022), où le ministre français agissait en restitution.',
+  notions: [['Puissance publique', 'prérogatives exorbitantes du droit commun, exclues du règlement'], ['Action en cessation', 'action qui tend à faire cesser un comportement illicite']],
+});
+cj('61976CJ0029', {
+  ref: 'CJCE, 14 oct. 1976, Eurocontrol, 29/76',
+  juridiction: 'Cour de justice des Communautés européennes', date: '14 octobre 1976', numero: 'Affaire 29/76 (LTU c. Eurocontrol)', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberlandesgericht de Düsseldorf (Allemagne)',
+  faits: 'Eurocontrol, organisation internationale chargée de la sécurité de la navigation aérienne, a obtenu en Belgique la condamnation de la compagnie aérienne allemande LTU à lui payer des redevances pour l’usage de ses installations et services.',
+  procedure: '- Eurocontrol demande l’exécution de ce jugement en Allemagne, selon la Convention de Bruxelles.\n- L’Oberlandesgericht de Düsseldorf interroge la Cour de justice : faut-il définir la « matière civile et commerciale » d’après le droit de l’État d’origine ou de l’État requis ?',
+  moyens: 'La notion de « matière civile et commerciale » relève-t-elle du droit national d’un des États concernés ?',
+  probleme: 'Comment définir la « matière civile et commerciale », et une créance de redevances publiques en relève-t-elle ?',
+  solution: '- La notion s’interprète **de façon autonome**, d’après les **objectifs et le système de la Convention** et les **principes généraux** communs aux droits nationaux, et non d’après le droit d’un État.\n- Est exclue une décision rendue dans un litige entre une **autorité publique** et une personne privée, lorsque l’autorité a agi **dans l’exercice de la puissance publique**.',
+  portee: '- Origine de l’interprétation autonome des notions du droit européen de la compétence.\n- Le critère de la puissance publique est toujours appliqué (Movic, 2020 ; Eurelec, 2022).',
+  notions: [['Interprétation autonome', 'sens propre au texte européen, identique dans tous les États'], ['Redevance', 'somme due pour l’usage d’un service ou d’un équipement public']],
+});
+cj('61982CJ0034', {
+  ref: 'CJCE, 22 mars 1983, Martin Peters, 34/82',
+  juridiction: 'Cour de justice des Communautés européennes', date: '22 mars 1983', numero: 'Affaire 34/82', publication: 'Arrêt rendu sur renvoi préjudiciel du Hoge Raad (Pays-Bas)',
+  faits: 'Une association néerlandaise d’entrepreneurs (ZNAV) réclame à l’un de ses adhérents, une société allemande établie à Aix-la-Chapelle, des sommes mises à sa charge par une règle interne de l’association, obligatoire pour ses membres.',
+  procedure: '- Le tribunal de Bois-le-Duc rejette l’exception d’incompétence, en jugeant le litige contractuel ; la cour d’appel confirme.\n- Saisi du pourvoi, le Hoge Raad interroge la Cour de justice sur l’article 5, point 1, de la Convention de Bruxelles.',
+  moyens: 'Les obligations nées de l’adhésion à une association relèvent-elles de la « matière contractuelle », même si elles résultent de décisions de ses organes ?',
+  probleme: 'Le lien d’affiliation à une association relève-t-il de la matière contractuelle ?',
+  solution: '- Les obligations de payer une somme d’argent fondées sur **le lien d’affiliation** entre une association et ses adhérents relèvent de la **matière contractuelle**.\n- Il est **indifférent** qu’elles découlent directement de l’adhésion ou à la fois de l’adhésion et de **décisions des organes** de l’association.',
+  portee: '- Notion autonome et large de la matière contractuelle, précisée ensuite par Jakob Handte (1992) : un engagement librement assumé d’une partie envers une autre.',
+  notions: [['Matière contractuelle', 'notion autonome du droit européen, distincte des qualifications nationales'], ['Affiliation', 'adhésion volontaire à une association']],
+});
+}
+
+/* ---------- DIP : qualification contractuelle, action paulienne, insolvabilité ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('62002CJ0027', {
+  ref: 'CJCE, 20 janv. 2005, Engler, C-27/02',
+  juridiction: 'Cour de justice des Communautés européennes, deuxième chambre', date: '20 janvier 2005', numero: 'Affaire C-27/02', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberlandesgericht Innsbruck (Autriche)',
+  faits: 'Début 2001, une consommatrice domiciliée en Autriche reçoit d’une société allemande de vente par correspondance un courrier personnel contenant un « bon de paiement » qui lui fait croire qu’elle a gagné 455 000 schillings. Le courrier contient aussi un catalogue et un formulaire de « demande d’essai sans engagement ». Elle renvoie le bon, mais le prix ne lui est pas versé.',
+  procedure: '- Elle agit en Autriche, sur le fondement de la loi autrichienne, pour obtenir le prix. L’Oberlandesgericht Innsbruck interroge la Cour de justice sur les articles 5, points 1 et 3, et 13 de la Convention de Bruxelles.',
+  moyens: 'L’action en remise d’un prix promis relève-t-elle des contrats conclus par les consommateurs, de la matière contractuelle ou de la matière délictuelle ?',
+  probleme: 'Quelle qualification donner à l’action du consommateur qui réclame le gain promis par un professionnel, sans avoir passé commande ?',
+  solution: '- L’action est **de nature contractuelle** (article 5, point 1), à condition que la société ait adressé au consommateur, **nommément désigné**, un envoi donnant l’impression qu’un prix lui sera attribué s’il retourne le bon, et que le consommateur **accepte les conditions** et **réclame effectivement** le gain.\n- Il est **indifférent** que l’attribution du prix ne dépende pas d’une commande et qu’aucune commande n’ait été passée.\n- Faute de contrat de vente conclu, la Cour écarte dans ses motifs la compétence protectrice des consommateurs de l’article 13.',
+  portee: '- Importance de l’obligation **librement consentie** par le professionnel, critère de la matière contractuelle.\n- Sous le règlement Bruxelles I, la Cour a ensuite admis la compétence consumériste quand le gain est lié à une commande (Ilsinger, 2009).',
+  notions: [['Loterie publicitaire', 'promesse de gain adressée pour inciter à commander'], ['Engagement librement assumé', 'critère de la matière contractuelle depuis Jakob Handte']],
+});
+cj('62015CJ0196', {
+  ref: 'CJUE, 14 juill. 2016, Granarolo, C-196/15',
+  juridiction: 'Cour de justice de l’Union européenne, deuxième chambre', date: '14 juillet 2016', numero: 'Affaire C-196/15', publication: 'Arrêt rendu sur renvoi préjudiciel de la cour d’appel de Paris (France)',
+  faits: 'Depuis environ 25 ans, la société niçoise Ambrosi distribue en France les produits alimentaires de la société italienne Granarolo, sans contrat-cadre ni exclusivité. Par lettre du 10 décembre 2012, Granarolo l’informe qu’à partir du 1er janvier 2013 une autre société distribuera ses produits en France et en Belgique.',
+  procedure: '- Ambrosi demande réparation devant le tribunal de commerce de Marseille pour rupture brutale de relations commerciales établies (ancien article L. 442-6 du code de commerce). Le tribunal se déclare compétent, en jugeant l’action délictuelle et le dommage localisé à Nice.\n- Sur contredit de Granarolo, la cour d’appel de Paris interroge la Cour de justice sur l’article 5, points 1 et 3, du règlement Bruxelles I.',
+  moyens: 'L’action pour rupture brutale de relations commerciales établies, qualifiée de délictuelle en droit français, relève-t-elle de la matière délictuelle au sens du règlement ?',
+  probleme: 'L’action pour rupture brutale d’une relation commerciale établie sans contrat écrit relève-t-elle de la matière contractuelle ?',
+  solution: '- L’action **ne relève pas de la matière délictuelle** s’il existait entre les parties une **relation contractuelle tacite**, ce que le juge national vérifie.\n- Cette relation se prouve par un **faisceau d’éléments concordants** : relations établies de longue date, bonne foi, régularité des transactions et leur évolution en quantité et en valeur, accords sur les prix ou rabais, correspondance échangée.\n- La relation est une **vente de marchandises** si l’obligation caractéristique est la livraison d’un bien, une **fourniture de services** si c’est une prestation de services.',
+  portee: '- Le droit européen qualifie de façon autonome : la qualification délictuelle française ne lie pas le juge.',
+  notions: [['Relation contractuelle tacite', 'contrat né du comportement des parties, sans écrit'], ['Rupture brutale', 'fin d’une relation commerciale établie sans préavis suffisant']],
+});
+cj('62017CJ0337', {
+  ref: 'CJUE, 4 oct. 2018, Feniks, C-337/17',
+  juridiction: 'Cour de justice de l’Union européenne, deuxième chambre', date: '4 octobre 2018', numero: 'Affaire C-337/17', publication: 'Arrêt rendu sur renvoi préjudiciel du tribunal régional de Szczecin (Pologne)',
+  faits: 'La société polonaise Feniks fait construire un ensemble immobilier à Gdańsk par l’entrepreneur général Coliseum. Celui-ci ne paie pas ses sous-traitants ; Feniks doit les payer et devient créancière de Coliseum d’environ 336 000 euros. En janvier 2012, Coliseum vend un immeuble de Szczecin à Azteca, société espagnole liée à ses dirigeants.',
+  procedure: '- Faute d’actifs chez Coliseum, Feniks agit en 2016 devant le tribunal régional de Szczecin pour faire déclarer la vente inopposable à son égard (action paulienne). Azteca soulève l’incompétence des juges polonais au profit des juges espagnols.\n- Le tribunal interroge la Cour de justice sur l’article 7, point 1, sous a), du règlement Bruxelles I bis.',
+  moyens: 'L’action paulienne exercée par un créancier contractuel contre le tiers acquéreur relève-t-elle de la matière contractuelle ?',
+  probleme: 'Devant quel juge le créancier peut-il exercer l’action paulienne contre le tiers acquéreur établi dans un autre État ?',
+  solution: 'Une action paulienne, par laquelle le titulaire d’une **créance issue d’un contrat** demande que l’acte de cession préjudiciable conclu par son débiteur avec un tiers lui soit **déclaré inopposable**, relève de la **matière contractuelle** (article 7, point 1, sous a)).',
+  portee: '- Le tiers acquéreur peut être assigné au lieu d’exécution du contrat initial, ici en Pologne.\n- Prévisibilité : un acquéreur diligent doit s’attendre à ce que l’acte soit attaqué là où le débiteur devait exécuter ses obligations.\n- L’action paulienne ne relève pas non plus de la compétence exclusive du juge de l’immeuble (Reichert, 1990).',
+  notions: [['Action paulienne', 'action du créancier contre l’acte de son débiteur fait en fraude de ses droits'], ['Inopposabilité', 'l’acte reste valable entre les parties mais ne produit pas d’effet contre le créancier']],
+});
+cj('62016CJ0641', {
+  ref: 'CJUE, 9 nov. 2017, Tünkers, C-641/16',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '9 novembre 2017', numero: 'Affaire C-641/16', publication: 'Arrêt rendu sur renvoi préjudiciel de la Cour de cassation (France)',
+  faits: 'La société allemande Expert Maschinenbau fabrique du matériel pour l’industrie automobile, distribué en France en exclusivité par Expert France. En 2006, une procédure d’insolvabilité est ouverte contre elle en Allemagne ; une branche d’activité est cédée à une filiale de la société allemande Tünkers. Tünkers écrit aux clients d’Expert France, en se présentant comme cessionnaire, pour qu’ils s’adressent désormais à elle.',
+  procedure: '- En 2013, Expert France assigne Tünkers et sa filiale française devant le tribunal de commerce de Paris pour concurrence déloyale. Les défenderesses soutiennent que l’action relève du juge allemand de l’insolvabilité.\n- La Cour de cassation interroge la Cour de justice sur l’article 3, paragraphe 1, du règlement n° 1346/2000.',
+  moyens: 'L’action en concurrence déloyale contre le cessionnaire d’une branche d’activité acquise dans une procédure d’insolvabilité relève-t-elle du juge de l’insolvabilité ?',
+  probleme: 'Une action en concurrence déloyale liée à une cession réalisée dans une procédure collective dérive-t-elle directement de cette procédure ?',
+  solution: 'Non. **Ne relève pas** du tribunal qui a ouvert la procédure d’insolvabilité l’action en concurrence déloyale reprochant au cessionnaire d’une branche d’activité de s’être présenté à tort comme le distributeur exclusif des produits du débiteur.',
+  portee: '- Deux critères pour l’attraction au juge de l’insolvabilité : l’action doit **dériver directement** de la procédure et **s’y insérer étroitement** ; le fondement de l’action est décisif.\n- Ici, l’action relève du droit commun de la responsabilité et du règlement Bruxelles I.',
+  notions: [['Vis attractiva concursus', 'attraction au juge de la faillite des actions qui en dérivent directement'], ['Concurrence déloyale', 'faute dans l’exercice de la concurrence, ici une présentation trompeuse aux clients']],
+});
+cj('62009CJ0396', {
+  ref: 'CJUE, 20 oct. 2011, Interedil, C-396/09',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '20 octobre 2011', numero: 'Affaire C-396/09', publication: 'Arrêt rendu sur renvoi préjudiciel du Tribunale di Bari (Italie)',
+  faits: 'La société italienne Interedil transfère son siège statutaire de Monopoli à Londres le 18 juillet 2001 et est rayée du registre italien. Elle est rachetée par un groupe britannique, ses immeubles de Tarente sont transférés, puis elle est radiée du registre britannique en 2002.',
+  procedure: '- En 2003, un créancier demande au Tribunale di Bari d’ouvrir une faillite. Interedil conteste la compétence italienne. La Corte suprema di cassazione juge les juges italiens compétents ; le Tribunale, qui avait déjà déclaré la faillite, est saisi d’un recours contre ce jugement.\n- Il interroge la Cour de justice sur le règlement n° 1346/2000 et sur l’autorité des appréciations de la juridiction supérieure.',
+  moyens: 'Où se trouve le centre des intérêts principaux d’une société qui a transféré son siège avant la demande d’ouverture ? Le juge est-il lié par l’appréciation de la juridiction supérieure ?',
+  probleme: 'Comment déterminer le centre des intérêts principaux d’une société débitrice qui a transféré son siège statutaire ?',
+  solution: '- Le juge national **n’est pas lié** par l’appréciation d’une juridiction supérieure contraire au droit de l’Union.\n- Le centre des intérêts principaux est une **notion du droit de l’Union**, déterminée en privilégiant le lieu de **l’administration centrale**, établi par des éléments **objectifs et vérifiables par les tiers**.\n- La présence d’actifs ou de contrats dans un autre État ne renverse la présomption du siège statutaire que si une **appréciation globale** montre que le centre effectif de direction et de contrôle s’y trouve.\n- En cas de **transfert du siège avant la demande** d’ouverture, le centre est présumé se trouver au **nouveau siège**.\n- Un « établissement » suppose une structure avec un minimum d’organisation et une certaine stabilité ; des biens isolés ou des comptes bancaires ne suffisent pas.',
+  portee: '- Limite au forum shopping : seule une localisation réelle et visible des tiers compte.\n- Le règlement (UE) 2015/848 a ajouté une « période suspecte » : la présomption ne joue pas si le siège a été transféré dans les trois mois précédant la demande.',
+  notions: [['Centre des intérêts principaux (COMI)', 'lieu où le débiteur gère habituellement ses intérêts, de façon vérifiable par les tiers'], ['Forum shopping', 'choix d’un for pour obtenir une loi plus favorable']],
+});
+cj('62004CJ0341', {
+  ref: 'CJCE, 2 mai 2006, Eurofood, C-341/04',
+  juridiction: 'Cour de justice des Communautés européennes, grande chambre', date: '2 mai 2006', numero: 'Affaire C-341/04', publication: 'Arrêt rendu sur renvoi préjudiciel de la Supreme Court (Irlande)',
+  faits: 'Eurofood, société immatriculée à Dublin, est une filiale à 100 % de la société italienne Parmalat, chargée de financer les sociétés du groupe. Fin 2003, Parmalat est admise en Italie à une procédure d’administration extraordinaire.',
+  procedure: '- Le 27 janvier 2004, à la demande d’une banque, la High Court irlandaise nomme un syndic provisoire d’Eurofood. Le 9 février 2004, Eurofood est admise en Italie à l’administration extraordinaire, et le tribunal de Parme situe ensuite son centre des intérêts principaux en Italie ; la High Court ouvre elle aussi la liquidation.\n- La Supreme Court irlandaise interroge la Cour de justice sur le règlement n° 1346/2000.',
+  moyens: 'Où se trouve le centre des intérêts principaux d’une filiale contrôlée par une société mère étrangère ? Quel juge a ouvert le premier la procédure ? L’autre État peut-il refuser de la reconnaître ?',
+  probleme: 'Quand deux juges veulent ouvrir la procédure principale d’une filiale, lequel l’emporte et le second peut-il contrôler la compétence du premier ?',
+  solution: '- La présomption de centre des intérêts principaux **au siège statutaire** de la filiale ne cède que devant des éléments **objectifs et vérifiables par les tiers** (par exemple une société sans activité dans l’État de son siège). Le **contrôle** des choix économiques par une société mère étrangère **ne suffit pas**.\n- La procédure principale ouverte dans un État membre doit être **reconnue** dans les autres **sans contrôle de la compétence** du juge d’ouverture.\n- Constitue une décision d’ouverture celle qui entraîne le **dessaisissement** du débiteur et nomme un syndic de l’annexe C, ce qui inclut la nomination d’un syndic provisoire.\n- Un État peut refuser la reconnaissance si la décision viole **manifestement le droit d’être entendu**.',
+  portee: '- Confiance mutuelle : la première décision d’ouverture l’emporte et seule une voie de recours dans l’État d’ouverture permet de la contester.\n- Ici, la procédure irlandaise, ouverte en premier, prévaut.',
+  notions: [['Confiance mutuelle', 'chaque État fait confiance aux juges des autres États membres'], ['Dessaisissement', 'perte par le débiteur de ses pouvoirs de gestion sur son patrimoine']],
+});
+}
+
+/* ---------- DIP : lieu d’exécution, établissement, propriété intellectuelle, consommateurs ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('61976CJ0012', {
+  ref: 'CJCE, 6 oct. 1976, Tessili, 12/76',
+  juridiction: 'Cour de justice des Communautés européennes', date: '6 octobre 1976', numero: 'Affaire 12/76 (Tessili c. Dunlop)', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberlandesgericht de Francfort-sur-le-Main (Allemagne)',
+  faits: 'Une entreprise allemande de Hanau achète à un fabricant italien de Côme des combinaisons de ski pour dames, fabriquées selon ses indications et remises à Côme à un transporteur qu’elle a désigné. Après réclamations de ses clients, elle estime la marchandise défectueuse et non conforme.',
+  procedure: '- Elle assigne le fabricant devant le tribunal de son siège, qui se déclare compétent. Sur appel du fabricant, l’Oberlandesgericht de Francfort interroge la Cour de justice sur l’article 5, point 1, de la Convention de Bruxelles.',
+  moyens: 'Comment déterminer le « lieu où l’obligation a été ou doit être exécutée » ?',
+  probleme: 'Le lieu d’exécution de l’obligation se détermine-t-il de façon autonome ou d’après une loi nationale ?',
+  solution: 'Le lieu d’exécution est déterminé **conformément à la loi qui régit l’obligation litigieuse selon les règles de conflit de la juridiction saisie**.',
+  portee: '- Méthode dite « Tessili » : le juge passe par la loi applicable au contrat.\n- Combinée avec De Bloos (même jour), elle reste la règle de l’article 7, point 1, sous a), du règlement Bruxelles I bis ; le b) l’écarte pour la vente et les services (Car Trim, Rehder).',
+  notions: [['Lex contractus', 'loi applicable au contrat, désignée par les règles de conflit du for'], ['Lieu d’exécution', 'lieu où l’obligation litigieuse doit être exécutée']],
+});
+cj('62007CJ0533', {
+  ref: 'CJCE, 23 avr. 2009, Falco, C-533/07',
+  juridiction: 'Cour de justice des Communautés européennes, quatrième chambre', date: '23 avril 2009', numero: 'Affaire C-533/07 (Falco Privatstiftung et Rabitsch)', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberster Gerichtshof (Autriche)',
+  faits: 'Les titulaires de droits sur l’enregistrement d’un concert ont concédé à un cocontractant établi en Allemagne le droit d’exploiter les enregistrements vidéo, contre une redevance sur les ventes. Ils réclament cette redevance et une redevance supplémentaire, y compris pour les enregistrements audio, vendus selon eux sans fondement contractuel.',
+  procedure: '- Le Handelsgericht Wien se déclare compétent pour l’ensemble ; l’Oberlandesgericht Wien juge au contraire que ni l’article 5, point 3, ni l’article 5, point 1, sous b), ne fondent la compétence pour la demande contractuelle.\n- L’Oberster Gerichtshof interroge la Cour de justice.',
+  moyens: 'Le contrat de licence d’un droit de propriété intellectuelle est-il un contrat de « fourniture de services » au sens de l’article 5, point 1, sous b) ?',
+  probleme: 'Le contrat de licence relève-t-il de la règle spéciale des services, ou de la règle générale de l’article 5, point 1, sous a) ?',
+  solution: '- Le contrat par lequel le titulaire d’un droit de propriété intellectuelle **concède le droit de l’exploiter** contre rémunération **n’est pas un contrat de fourniture de services**.\n- Pour l’action en paiement de la rémunération, on applique l’article 5, point 1, sous a), en se référant à la **jurisprudence antérieure** sur la Convention de Bruxelles (De Bloos, Tessili).',
+  portee: '- Définition du service : une **activité déterminée** exercée contre rémunération ; le concédant d’une licence n’accomplit pas de prestation, il s’engage seulement à laisser exploiter.\n- Définition reprise et assouplie par Corman-Collins (2013).',
+  notions: [['Licence', 'autorisation d’exploiter un droit de propriété intellectuelle'], ['Service', 'activité déterminée réalisée contre rémunération']],
+});
+cj('62015CJ0191', {
+  ref: 'CJUE, 28 juill. 2016, VKI c. Amazon, C-191/15',
+  juridiction: 'Cour de justice de l’Union européenne, troisième chambre', date: '28 juillet 2016', numero: 'Affaire C-191/15', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberster Gerichtshof (Autriche)',
+  faits: 'Amazon EU, établie au Luxembourg, vend en ligne à des consommateurs autrichiens par le site amazon.de, sans établissement en Autriche. Ses conditions générales prévoient notamment l’application du droit luxembourgeois et divers traitements de données personnelles.',
+  procedure: '- Le VKI, association autrichienne de consommateurs habilitée à agir en cessation, demande aux juges autrichiens d’interdire l’usage de toutes ces clauses.\n- Les juges du fond divergent sur la loi applicable. L’Oberster Gerichtshof interroge la Cour de justice sur Rome I, Rome II, la directive sur les clauses abusives et la directive sur les données personnelles.',
+  moyens: 'Quelle loi régit l’action en cessation d’une association de consommateurs, et quelle loi régit l’appréciation des clauses ? La clause de choix de la loi du professionnel est-elle abusive ?',
+  probleme: 'Quelle loi s’applique à l’action collective en cessation contre des clauses abusives utilisées dans des contrats en ligne transfrontières ?',
+  solution: '- La loi applicable à **l’action en cessation** se détermine selon **Rome II**, article 6, paragraphe 1 (pratiques commerciales déloyales : loi du pays où les intérêts collectifs des consommateurs sont affectés).\n- La loi applicable à **l’appréciation d’une clause** se détermine toujours selon **Rome I**, que l’action soit individuelle ou collective.\n- Une clause non négociée désignant la loi du siège du professionnel est **abusive** si elle laisse croire au consommateur que seule cette loi s’applique, sans l’informer qu’il conserve la protection impérative de la loi de sa résidence (article 6, paragraphe 2, de Rome I).\n- Le traitement des données relève du droit de l’État vers lequel l’entreprise dirige ses activités si elle y traite les données dans le cadre des activités d’un établissement situé dans cet État.',
+  portee: '- L’action en cessation est extracontractuelle : elle vise à prévenir un dommage futur, ce que Rome II couvre aussi.\n- La clause de choix de loi n’est pas interdite, mais elle doit être loyale et transparente.',
+  notions: [['Action en cessation', 'action collective qui tend à faire interdire des clauses ou pratiques illicites'], ['Clause abusive', 'clause qui crée un déséquilibre significatif au détriment du consommateur']],
+});
+cj('62010CJ0523', {
+  ref: 'CJUE, 19 avr. 2012, Wintersteiger, C-523/10',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '19 avril 2012', numero: 'Affaire C-523/10', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberster Gerichtshof (Autriche)',
+  faits: 'Wintersteiger, entreprise autrichienne, est titulaire depuis 1993 de la marque autrichienne « Wintersteiger » pour des machines d’entretien de skis. Depuis décembre 2008, son concurrent allemand Products 4U a réservé le mot clé « Wintersteiger » sur google.de : une recherche fait apparaître une annonce renvoyant vers des accessoires non autorisés, sans indiquer l’absence de lien entre les deux sociétés.',
+  procedure: '- Wintersteiger agit en Autriche pour faire cesser l’usage de sa marque. L’Oberster Gerichtshof interroge la Cour de justice sur l’article 5, point 3, du règlement Bruxelles I.',
+  moyens: 'Le juge de l’État où la marque est enregistrée est-il compétent alors que l’annonce est diffusée sur un site visant un autre État ?',
+  probleme: 'Où localiser l’atteinte à une marque nationale commise par l’usage d’un mot clé sur un moteur de recherche d’un autre État ?',
+  solution: 'Le litige peut être porté **soit devant les juridictions de l’État où la marque est enregistrée**, **soit devant celles de l’État du lieu d’établissement de l’annonceur**.',
+  portee: '- Le dommage est lié au **titre national** : seul l’État d’enregistrement compte, et non chaque État où le site est accessible (différence avec eDate).\n- Le fait générateur est le lieu où l’annonceur a décidé de déclencher l’affichage, c’est-à-dire son établissement.',
+  notions: [['Principe de territorialité', 'une marque nationale n’est protégée que dans l’État qui l’a enregistrée'], ['Mot clé (AdWord)', 'terme réservé par un annonceur pour afficher une publicité sur un moteur de recherche']],
+});
+cj('61978CJ0033', {
+  ref: 'CJCE, 22 nov. 1978, Somafer, 33/78',
+  juridiction: 'Cour de justice des Communautés européennes', date: '22 novembre 1978', numero: 'Affaire 33/78 (Somafer c. Saar-Ferngas)', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberlandesgericht de Sarrebruck (Allemagne)',
+  faits: 'Une entreprise allemande réclame à une entreprise française de démolition le remboursement de frais engagés pour protéger ses conduites de gaz pendant des travaux que celle-ci menait pour le Land de Sarre. L’entreprise française a en Allemagne un bureau présenté sur son papier à lettres comme sa « représentation pour l’Allemagne ».',
+  procedure: '- L’Oberlandesgericht de Sarrebruck interroge la Cour de justice sur l’article 5, point 5, de la Convention de Bruxelles.',
+  moyens: 'Comment définir la succursale, l’agence ou l’établissement, et les litiges relatifs à leur exploitation ?',
+  probleme: 'À quelles conditions un bureau dans un autre État est-il un « établissement » permettant d’y assigner la société ?',
+  solution: '- Les notions de l’article 5, point 5, s’interprètent **de façon autonome**.\n- L’établissement est un **centre d’opérations** qui se manifeste **durablement** vers l’extérieur comme le **prolongement d’une maison mère**, pourvu d’une **direction** et **matériellement équipé** pour négocier avec des tiers, qui n’ont pas à s’adresser directement à la maison mère.\n- L’« exploitation » couvre les litiges sur la **gestion** de l’établissement (location, personnel), sur les **engagements pris en son nom** pour la maison mère et à exécuter dans son État, et sur les **obligations non contractuelles** nées de ses activités sur place.\n- Le juge saisi relève les indices de l’existence d’un centre effectif d’opérations.',
+  portee: '- Définition toujours utile pour l’article 7, point 5, du règlement Bruxelles I bis.\n- L’apparence créée à l’égard des tiers compte (Schotte, 1987).',
+  notions: [['Établissement', 'centre d’opérations durable, avec direction et moyens matériels'], ['Maison mère', 'société dont l’établissement est le prolongement']],
+});
+cj('62008CJ0204', {
+  ref: 'CJCE, 9 juill. 2009, Rehder, C-204/08',
+  juridiction: 'Cour de justice des Communautés européennes, quatrième chambre', date: '9 juillet 2009', numero: 'Affaire C-204/08', publication: 'Arrêt rendu sur renvoi préjudiciel du Bundesgerichtshof (Allemagne)',
+  faits: 'Un passager résidant à Munich réserve auprès d’Air Baltic, compagnie établie à Riga, un vol Munich-Vilnius. Le vol est annulé 30 minutes avant le départ ; il arrive à Vilnius, via Copenhague, avec plus de 6 heures de retard.',
+  procedure: '- Il demande 250 euros d’indemnisation, sur le fondement du règlement n° 261/2004, à l’Amtsgericht Erding, dont dépend l’aéroport de Munich, qui se déclare compétent. L’Oberlandesgericht München retient au contraire le lieu du siège de la compagnie.\n- Le Bundesgerichtshof interroge la Cour de justice sur l’article 5, point 1, sous b), second tiret, du règlement Bruxelles I.',
+  moyens: 'Où le service de transport aérien est-il fourni : au départ, à l’arrivée, ou au siège de la compagnie ?',
+  probleme: 'Quel juge est compétent pour la demande d’indemnisation d’un passager aérien en matière contractuelle ?',
+  solution: 'Pour un vol entre deux États membres, sur la base d’un contrat avec une seule compagnie qui est le transporteur effectif, le juge compétent est, **au choix du demandeur**, celui du **lieu de départ** ou du **lieu d’arrivée** de l’avion, tels que convenus dans le contrat.',
+  portee: '- Deux lieux de fourniture du service, équivalents : la règle du lieu unique est assouplie quand le service est fourni en plusieurs endroits.\n- Le siège de la compagnie n’est pas retenu.',
+  notions: [['Lieu de fourniture du service', 'lieu où le prestataire exécute sa prestation principale'], ['Règlement n° 261/2004', 'droits des passagers aériens en cas d’annulation ou de retard']],
+});
+}
+
+/* ---------- DIP : immeubles, sociétés, clauses, litispendance, Internet ---------- */
+{
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('61988CJ0115', {
+  ref: 'CJCE, 10 janv. 1990, Reichert et Kockler, C-115/88',
+  juridiction: 'Cour de justice des Communautés européennes, cinquième chambre', date: '10 janvier 1990', numero: 'Affaire C-115/88', publication: 'Arrêt rendu sur renvoi préjudiciel de la cour d’appel d’Aix-en-Provence (France)',
+  faits: 'Un couple résidant en Allemagne, propriétaire d’immeubles à Antibes, donne la nue-propriété de ces biens à son fils par acte notarié. La Dresdner Bank, créancière du couple, attaque cette donation.',
+  procedure: '- La banque agit devant le tribunal de grande instance de Grasse, lieu des biens, sur le fondement de l’article 1167 du code civil (action paulienne).\n- La cour d’appel d’Aix-en-Provence interroge la Cour de justice sur l’article 16, point 1, de la Convention de Bruxelles.',
+  moyens: 'L’action paulienne visant un acte de disposition sur un immeuble relève-t-elle de la compétence exclusive du juge de l’immeuble ?',
+  probleme: 'L’action paulienne portant sur la donation d’un immeuble est-elle une action « en matière de droits réels immobiliers » ?',
+  solution: 'Non. **Ne relève pas** de l’article 16, point 1, l’action par laquelle un créancier demande que lui soit **déclaré inopposable** un acte de disposition sur un droit réel immobilier, passé par son débiteur **en fraude de ses droits**.',
+  portee: '- La présence d’un immeuble dans les faits ne suffit pas : l’action paulienne protège un droit de créance, elle ne porte pas sur l’étendue ou la propriété d’un droit réel.\n- Sa qualification en matière contractuelle a ensuite été retenue par Feniks (2018).',
+  notions: [['Nue-propriété', 'propriété sans l’usage ni les revenus du bien, réservés à l’usufruitier'], ['Action paulienne', 'action du créancier contre l’acte de son débiteur fait en fraude de ses droits']],
+});
+cj('62024CJ0791', {
+  ref: 'CJUE, 4 juin 2026, Terve Production, C-791/24',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '4 juin 2026', numero: 'Affaire C-791/24', publication: 'Arrêt rendu sur renvoi préjudiciel de la Cour suprême de la République slovaque',
+  faits: 'TERVE, société slovaque, et Intesa, société luxembourgeoise qui la contrôle, sont actionnaires de la banque slovaque VÚB. Le 18 décembre 2020, l’assemblée générale décide la fin de la cotation des actions. Intesa lance à la place de VÚB une offre publique d’achat, soumise au droit slovaque avec compétence des juges slovaques, puis exerce son droit de retrait obligatoire ; le 19 avril 2021, l’assemblée approuve le transfert des actions restantes à Intesa.',
+  procedure: '- TERVE demande au tribunal de district de Bratislava une décision suppléant le refus d’Intesa d’accepter son projet de contrat de rachat. Le tribunal se déclare incompétent, faute de contrat et de clause attributive.\n- Sur appel puis recours, la Cour suprême slovaque interroge la Cour de justice sur les articles 7 et 24, point 2, du règlement Bruxelles I bis.',
+  moyens: 'La demande du minoritaire relève-t-elle de la matière contractuelle ? La contestation de la résolution de l’assemblée relève-t-elle de la compétence exclusive du juge du siège ?',
+  probleme: 'Quel juge est compétent pour les demandes d’un actionnaire minoritaire après un retrait de cotation et une offre publique d’achat ?',
+  solution: '- La demande du minoritaire tendant à **suppléer par une décision de justice** le défaut d’acceptation de son projet de contrat de rachat par l’actionnaire majoritaire relève de la **matière contractuelle**.\n- La demande qui conteste la **validité de la résolution de l’assemblée générale** approuvant le transfert des actions relève de la **compétence exclusive** de l’article 24, point 2, lorsqu’elle est **préliminaire** à la demande précédente.',
+  portee: '- Précision du domaine de l’article 24, point 2, dans la lignée d’E.ON Czech Holding (2018).\n- L’offre publique d’achat est un engagement librement assumé par l’actionnaire majoritaire.',
+  notions: [['Offre publique d’achat (OPA)', 'offre adressée à tous les actionnaires d’acheter leurs titres à un prix donné'], ['Retrait de la cote', 'fin de l’admission des actions sur un marché boursier']],
+});
+cj('62023CJ0537', {
+  ref: 'CJUE, 27 févr. 2025, Lastre c. Agora, C-537/23',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '27 février 2025', numero: 'Affaire C-537/23 (Società Italiana Lastre)', publication: 'Arrêt rendu sur renvoi préjudiciel de la Cour de cassation (France)',
+  faits: 'Pour un ouvrage commandé par deux particuliers, la société française Agora achète des panneaux de bardage à la société italienne SIL. Le contrat donne compétence au tribunal de Brescia, mais réserve à SIL la faculté d’agir contre l’acheteur devant tout autre tribunal compétent, en Italie ou à l’étranger.',
+  procedure: '- Les maîtres d’ouvrage assignent Agora et SIL devant le tribunal de Rennes ; Agora appelle SIL en garantie. SIL invoque la clause. Le tribunal rejette l’exception ; la cour d’appel de Rennes confirme en jugeant la clause illicite car déséquilibrée et imprécise.\n- Saisie du pourvoi de SIL, la Cour de cassation interroge la Cour de justice sur l’article 25 du règlement Bruxelles I bis.',
+  moyens: 'Le caractère imprécis ou déséquilibré de la clause s’apprécie-t-il selon la loi de l’État désigné ou selon des critères européens ? Une clause asymétrique est-elle valable ?',
+  probleme: 'Une clause attributive de juridiction asymétrique, qui laisse à une seule partie le choix de plusieurs tribunaux, est-elle valable ?',
+  solution: '- Les griefs tirés du caractère **imprécis ou déséquilibré** de la clause s’apprécient selon des **critères autonomes** tirés de l’article 25, et non selon la loi nationale applicable à la « nullité quant au fond ».\n- Une clause **asymétrique** est **valable** si elle désigne des juridictions d’**États membres ou parties à la Convention de Lugano**, si elle identifie des **éléments objectifs suffisamment précis** pour que le juge vérifie sa compétence, et si elle ne contrevient pas aux règles protectrices (articles 15, 19, 23) ni aux compétences exclusives (article 24).',
+  portee: '- La Cour admet les clauses asymétriques, fréquentes dans les contrats bancaires et commerciaux, sous conditions européennes.\n- Elle écarte l’approche française qui les annulait pour leur seul déséquilibre.',
+  notions: [['Clause asymétrique', 'clause qui oblige une partie à saisir un tribunal précis et laisse à l’autre un choix plus large'], ['Convention de Lugano', 'convention de 2007 qui étend le système de Bruxelles à la Suisse, à la Norvège et à l’Islande']],
+});
+cj('62014CJ0322', {
+  ref: 'CJUE, 21 mai 2015, El Majdoub, C-322/14',
+  juridiction: 'Cour de justice de l’Union européenne, troisième chambre', date: '21 mai 2015', numero: 'Affaire C-322/14 (Jaouad El Majdoub c. CarsOnTheWeb.Deutschland)', publication: 'Arrêt rendu sur renvoi préjudiciel du Landgericht Krefeld (Allemagne)',
+  faits: 'Un concessionnaire automobile de Cologne achète en ligne une voiture électrique à prix très favorable. Le vendeur annule la vente en invoquant des dommages constatés avant la livraison. Ses conditions générales, acceptées par un « clic », contiennent une clause attributive de juridiction en faveur d’un tribunal de Louvain (Belgique).',
+  procedure: '- L’acheteur agit devant le Landgericht Krefeld pour obtenir le transfert de propriété. Le vendeur invoque la clause.\n- Le Landgericht interroge la Cour de justice sur l’article 23, paragraphe 2, du règlement Bruxelles I.',
+  moyens: 'L’acceptation des conditions générales par un clic constitue-t-elle une transmission électronique permettant de consigner durablement la clause ?',
+  probleme: 'La clause attributive de juridiction acceptée par « clic » respecte-t-elle l’exigence d’écrit ?',
+  solution: 'Oui. L’acceptation par « clic » des conditions générales contenant la clause constitue une **transmission par voie électronique permettant de consigner durablement** la convention, **lorsqu’elle rend possible l’impression et la sauvegarde** du texte **avant la conclusion du contrat**.',
+  portee: '- Adaptation de l’exigence de forme au contrat électronique.\n- Il n’est pas exigé que l’acheteur ait réellement sauvegardé ou imprimé le texte : il suffit qu’il ait pu le faire.',
+  notions: [['Click-wrapping', 'acceptation des conditions générales en cochant une case ou en cliquant'], ['Support durable', 'moyen permettant de conserver et de reproduire une information']],
+});
+cj('61992CJ0406', {
+  ref: 'CJCE, 6 déc. 1994, Tatry, C-406/92',
+  juridiction: 'Cour de justice des Communautés européennes', date: '6 décembre 1994', numero: 'Affaire C-406/92', publication: 'Arrêt rendu sur renvoi préjudiciel de la Court of Appeal (Royaume-Uni)',
+  faits: 'En 1988, une cargaison d’huile de soja appartenant à plusieurs propriétaires est transportée en vrac du Brésil vers Rotterdam et Hambourg à bord du navire Tatry, d’une compagnie polonaise. Les propriétaires des marchandises se plaignent d’une contamination par des hydrocarbures.',
+  procedure: '- Le 18 novembre 1988, le propriétaire du navire saisit le tribunal de Rotterdam pour faire juger qu’il n’est pas responsable. Les propriétaires des marchandises agissent ensuite en Angleterre, notamment par une action in rem après la saisie d’un navire de la même compagnie.\n- La Court of Appeal interroge la Cour de justice sur les articles 21, 22 et 57 de la Convention de Bruxelles.',
+  moyens: 'Les actions anglaises ont-elles la même cause, le même objet et les mêmes parties que l’action néerlandaise ? Sinon, sont-elles connexes ? Une convention spéciale sur la saisie des navires écarte-t-elle la Convention ?',
+  probleme: 'Quand y a-t-il litispendance ou connexité entre des procédures engagées dans deux États sur le même transport ?',
+  solution: '- Une convention spéciale n’écarte la Convention de Bruxelles **que pour les cas qu’elle règle**.\n- En cas de coïncidence **partielle** des parties, le juge saisi en second ne se dessaisit qu’à l’égard des parties qui sont aussi parties à la première procédure.\n- La demande en responsabilité et dommages-intérêts a **la même cause et le même objet** que la demande antérieure du défendeur en **déclaration de non-responsabilité**.\n- L’action in rem du droit anglais, poursuivie ensuite in personam, ne change pas cette identité.\n- La **connexité** suppose seulement un **risque de contrariété de décisions**, sans qu’il faille des conséquences juridiques qui s’excluent mutuellement.',
+  portee: '- La « cause » comprend les faits et la règle juridique invoqués ; l’« objet » est le but de la demande.\n- L’action en déclaration de non-responsabilité, engagée en premier, bloque l’action en responsabilité ultérieure : c’est la course au juge (« torpille »).',
+  notions: [['Litispendance', 'même demande portée devant deux juges : le second se dessaisit'], ['Connexité', 'demandes liées par un risque de décisions inconciliables']],
+});
+cj('62020CJ0595', {
+  ref: 'CJUE, 10 févr. 2022, ShareWood, C-595/20',
+  juridiction: 'Cour de justice de l’Union européenne, huitième chambre', date: '10 février 2022', numero: 'Affaire C-595/20', publication: 'Arrêt rendu sur renvoi préjudiciel de l’Oberster Gerichtshof (Autriche)',
+  faits: 'Entre 2012 et 2014, un consommateur résidant en Autriche conclut avec la société suisse ShareWood un contrat-cadre et quatre contrats de vente de tecks et de balsas plantés au Brésil, pour plus de 300 000 euros. Le contrat comprend un bail lui donnant seulement le droit de faire pousser les arbres, et un contrat de services par lequel ShareWood les gère, les récolte, les vend et lui reverse le bénéfice net.',
+  procedure: '- Le consommateur agit devant le tribunal de commerce de Vienne, notamment pour faire constater que ShareWood ne lui a pas transféré la propriété des arbres. Il est débouté en première instance et en appel.\n- L’Oberster Gerichtshof interroge la Cour de justice sur l’article 6, paragraphe 4, sous c), du règlement Rome I.',
+  moyens: 'Ce contrat a-t-il pour objet un droit réel immobilier ou un bail d’immeuble, ce qui l’exclurait de la protection des consommateurs prévue par Rome I ?',
+  probleme: 'La vente d’arbres plantés sur un terrain loué, dans un but de récolte lucrative, est-elle un contrat portant sur un droit réel immobilier ou un bail d’immeuble ?',
+  solution: 'Non. Un contrat de vente, comprenant un bail et une prestation de services, portant sur des **arbres plantés sur un terrain loué dans le seul but de leur récolte à des fins lucratives**, **n’est pas** un contrat ayant pour objet un droit réel immobilier ou un bail d’immeuble.',
+  portee: '- Le consommateur conserve donc la protection de l’article 6 de Rome I.\n- L’arrêt précise les frontières de la matière immobilière : l’objet réel du contrat est l’investissement dans les arbres, non l’usage du terrain.',
+  notions: [['Contrat de consommation (Rome I, art. 6)', 'règle protectrice qui maintient les dispositions impératives de la loi de résidence du consommateur'], ['Droit réel immobilier', 'droit portant directement sur un immeuble, comme la propriété ou l’usufruit']],
+});
+cj('62016CJ0194', {
+  ref: 'CJUE, gr. ch., 17 oct. 2017, Bolagsupplysningen, C-194/16',
+  juridiction: 'Cour de justice de l’Union européenne, grande chambre', date: '17 octobre 2017', numero: 'Affaire C-194/16 (Bolagsupplysningen et Ilsjan)', publication: 'Arrêt rendu sur renvoi préjudiciel de la Riigikohus (Cour suprême, Estonie)',
+  faits: 'Svensk Handel, fédération suédoise d’employeurs, inscrit sur son site Internet la société estonienne Bolagsupplysningen sur une « liste noire », en l’accusant de fraude. Environ 1 000 commentaires suivent, dont des appels à la violence contre la société et ses employés. Svensk Handel refuse de les retirer ; la société, active surtout en Suède, dit subir un préjudice quotidien.',
+  procedure: '- Le 29 septembre 2015, la société et une employée saisissent le juge estonien pour obtenir la rectification des données, la suppression des commentaires et des dommages-intérêts.\n- Saisie de l’affaire, la Cour suprême estonienne interroge la Cour de justice sur l’article 7, point 2, du règlement Bruxelles I bis.',
+  moyens: 'Une personne morale peut-elle agir au lieu du centre de ses intérêts ? Les demandes de rectification et de suppression peuvent-elles être portées devant le juge de chaque État où le site est accessible ?',
+  probleme: 'Où une personne morale peut-elle agir contre une publication en ligne qui porte atteinte à ses droits de la personnalité ?',
+  solution: '- Une **personne morale** peut agir en **rectification, suppression et réparation de l’intégralité du préjudice** devant les juges de l’État où se trouve **le centre de ses intérêts**, c’est-à-dire où elle exerce **la majeure partie de ses activités**, même si ce n’est pas l’État de son siège.\n- Les demandes de **rectification et de suppression**, **indivisibles**, ne peuvent pas être portées devant les juges de **chaque État où le contenu est accessible**.',
+  portee: '- Extension d’eDate Advertising (2011) aux personnes morales.\n- La demande de rectification est indivisible : elle ne peut être présentée qu’à un juge compétent pour l’intégralité du dommage.\n- D’après la requête, la société exerçait l’essentiel de son activité en Suède : c’est au juge national de localiser le centre de ses intérêts.',
+  notions: [['Centre des intérêts d’une personne morale', 'lieu où elle exerce l’essentiel de son activité économique'], ['Demande indivisible', 'demande qui ne peut pas être fractionnée par État']],
+});
+cj('62020CJ0251', {
+  ref: 'CJUE, gr. ch., 21 déc. 2021, Gtflix Tv, C-251/20',
+  juridiction: 'Cour de justice de l’Union européenne, grande chambre', date: '21 décembre 2021', numero: 'Affaire C-251/20 (Gtflix Tv c. DR)', publication: 'Arrêt rendu sur renvoi préjudiciel de la Cour de cassation (France)',
+  faits: 'Gtflix Tv, société tchèque du divertissement pour adultes, reproche à un professionnel du même secteur domicilié en Hongrie d’avoir publié sur plusieurs sites et forums des propos dénigrants à son égard.',
+  procedure: '- Gtflix Tv saisit le juge français pour obtenir la rectification et la suppression des contenus, ainsi que la réparation du préjudice subi en France.\n- La Cour de cassation interroge la Cour de justice sur l’article 7, point 2, du règlement Bruxelles I bis.',
+  moyens: 'Le juge d’un État où les contenus sont accessibles, incompétent pour la rectification et la suppression, peut-il statuer sur la réparation du dommage subi dans cet État ?',
+  probleme: 'La victime peut-elle demander au juge de chaque État d’accessibilité la réparation du dommage local, alors qu’il ne peut pas ordonner la suppression ?',
+  solution: 'Oui. La personne qui agit à la fois en **rectification et suppression** et en **réparation** peut demander, devant les juges de **chaque État membre où les propos sont ou étaient accessibles**, la **réparation du préjudice causé dans cet État**, **bien que ces juges ne soient pas compétents** pour la rectification et la suppression.',
+  portee: '- La grande chambre maintient la compétence fractionnée (« mosaïque ») de Shevill pour les dommages-intérêts.\n- Le demandeur peut dissocier ses demandes : suppression devant le juge compétent pour l’ensemble, réparation locale ailleurs.',
+  notions: [['Compétence mosaïque', 'chaque juge d’un État d’accessibilité ne statue que sur le dommage subi dans cet État'], ['Dénigrement', 'propos qui jettent le discrédit sur une personne ou ses produits']],
+});
+}
+
+/* ---------- DIP : arrêts de la Cour de cassation ---------- */
+{
+const cc = (id, x) => CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT0000' + id, verifie: '6 décembre 2026', sources: [], ...x });
+cc('28005553', {
+  ref: 'Cass. 1re civ., 25 sept. 2013, n° 10-25.069',
+  juridiction: 'Cour de cassation, première chambre civile', date: '25 septembre 2013', numero: 'Pourvoi n° 10-25.069', ecli: 'ECLI:FR:CCASS:2013:C100980', publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Le 4 décembre 1992, le gérant d’une société française, qui détient 40 % de son capital, conclut avec une société italienne exerçant la même activité un pacte d’actionnaires : la société italienne s’engage à racheter ses actions à un certain prix s’il est démis de ses fonctions. Après la fin de ses fonctions, il réclame ce prix.',
+  procedure: '- Le 29 mars 1994, il assigne la société italienne devant le tribunal de commerce de Nice, qui est saisi d’une exception d’incompétence au profit des juges italiens.\n- Par arrêt du 19 mai 2005, la cour d’appel de Nîmes rejette l’exception : faute de choix de loi, elle soumet l’obligation litigieuse à la loi française au vu d’un ensemble d’éléments (nationalités, siège, lieu de signature, objet), puis situe le lieu d’exécution en France. Un second arrêt statue au fond en 2010.\n- La société italienne se pourvoit en cassation.',
+  moyens: 'Le pourvoi reproche à la cour d’appel d’avoir déterminé la loi applicable à l’obligation sans appliquer la règle de conflit de la Convention de Rome.',
+  probleme: 'Pour localiser le lieu d’exécution de l’obligation litigieuse, le juge peut-il déterminer la loi applicable par un simple faisceau d’indices ?',
+  solution: '- **Cassation** de l’arrêt sur la compétence, pour **défaut de base légale**, au visa de l’article 5-1 de la Convention de Bruxelles et de l’article 4-2 de la Convention de Rome : la cour d’appel devait rechercher **quelle loi était applicable à l’obligation litigieuse en vertu de la règle de conflit** de l’article 4-2.\n- L’arrêt au fond est annulé **par voie de conséquence** (article 625 du code de procédure civile).',
+  portee: '- Application de la méthode Tessili-De Bloos : obligation litigieuse, puis loi applicable selon la règle de conflit, puis lieu d’exécution selon cette loi.\n- Une accumulation d’indices ne remplace pas la règle de conflit (présomption de la prestation caractéristique).\n- Raisonnement encore utile pour l’article 7, point 1, sous a), du règlement Bruxelles I bis.',
+  notions: [['Défaut de base légale', 'motifs insuffisants pour permettre à la Cour de cassation de contrôler l’application de la loi'], ['Prestation caractéristique', 'critère de la Convention de Rome pour désigner la loi applicable à défaut de choix']],
+});
+cc('28209445', {
+  ref: 'Cass. com., 13 nov. 2013, n° 13-13.586',
+  juridiction: 'Cour de cassation, chambre commerciale', date: '13 novembre 2013', numero: 'Pourvoi n° 13-13.586', ecli: 'ECLI:FR:CCASS:2013:CO01080', publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Le 31 août 2004, Groupe Canal + concède à son ancienne filiale néerlandaise une licence sur la marque Benelux « Canal Digitaal » jusqu’au 30 juin 2005. Le contrat, soumis à la loi française, désigne les juges parisiens. La société luxembourgeoise M7 Group, qui a repris l’activité de télévision payante du licencié aux Pays-Bas, continue d’exploiter la marque après le terme.',
+  procedure: '- Groupe Canal + assigne l’ancien licencié et M7 Group devant le tribunal de commerce de Paris, en application de la clause. Le tribunal se déclare compétent ; par arrêt du 12 février 2013, la cour d’appel de Paris rejette le contredit.\n- M7 Group se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, la clause ne peut être opposée à un tiers au contrat que s’il y a donné son consentement effectif dans les conditions de l’article 23 du règlement Bruxelles I (Refcomp).',
+  probleme: 'La clause attributive de juridiction d’un contrat de licence est-elle opposable au repreneur qui invoque ce contrat ?',
+  solution: '**Rejet.** M7 Group s’était prévalue auprès de Groupe Canal + de ce qu’elle utilisait la marque **conformément au contrat**, tacitement prolongé aux conditions initiales. Se prévalant ainsi **des droits et obligations du précédent licencié**, la clause lui était opposable, sans autre recherche.',
+  portee: '- La Cour de cassation distingue cette situation de celle de Refcomp : celui qui invoque le contrat à son profit doit en accepter la clause.\n- La fiche du cours attribuait l’arrêt à la première chambre civile : il émane de la chambre commerciale.',
+  notions: [['Opposabilité de la clause', 'possibilité de l’invoquer contre une personne qui ne l’a pas signée'], ['Tacite reconduction', 'prolongation d’un contrat par le comportement des parties']],
+});
+cc('46990182', {
+  ref: 'Cass. 1re civ., 11 janv. 2023, n° 21-17.092',
+  juridiction: 'Cour de cassation, première chambre civile', date: '11 janvier 2023', numero: 'Pourvoi n° 21-17.092 (arrêt n° 20 F-B)', ecli: 'ECLI:FR:CCASS:2023:C100020', publication: 'Publié au Bulletin',
+  faits: 'Une société anglaise, créancière d’un homme, pratique en France une saisie conservatoire des parts d’une société civile immobilière. Elle s’appuie sur une ordonnance de la High Court du 22 juin 2018 qui désigne son débiteur comme le propriétaire réel de ces parts, détenues fictivement par son épouse.',
+  procedure: '- Les époux contestent la saisie devant le juge de l’exécution. Par arrêt du 25 mars 2021, la cour d’appel de Versailles rejette leurs demandes.\n- Le débiteur se pourvoit en cassation.',
+  moyens: 'Le pourvoi soutient que la décision anglaise ne pouvait être reconnue, car elle méconnaîtrait la compétence exclusive des juges français pour la validité des inscriptions sur les registres publics (article 24, point 3, et article 45 du règlement Bruxelles I bis).',
+  probleme: 'Une décision étrangère sur la propriété réelle de parts sociales inscrites au registre français méconnaît-elle la compétence exclusive en matière d’inscriptions sur les registres publics ?',
+  solution: '**Rejet.** La compétence exclusive en matière de validité des inscriptions sur les registres publics **ne concerne que le contentieux de la validité formelle des inscriptions**, lié au droit de l’État qui tient le registre. La décision anglaise, portant sur la **propriété réelle** des parts, ne concernait pas la validité des inscriptions au registre du commerce et des sociétés.',
+  portee: '- La Cour de cassation applique la lecture stricte des compétences exclusives retenue par la Cour de justice.\n- La décision étrangère peut donc être reconnue et servir de fondement à la saisie en France.',
+  notions: [['Saisie conservatoire', 'mesure qui rend un bien indisponible pour garantir une créance'], ['Refus de reconnaissance', 'une décision rendue en violation d’une compétence exclusive n’est pas reconnue']],
+});
+cc('47635603', {
+  ref: 'Cass. 1re civ., 17 mai 2023, n° 22-16.489',
+  juridiction: 'Cour de cassation, première chambre civile', date: '17 mai 2023', numero: 'Pourvoi n° 22-16.489 (arrêt n° 338 F-D)', ecli: 'ECLI:FR:CCASS:2023:C100338', publication: 'Inédit (non publié au Bulletin)',
+  faits: 'La société française Finamur consent un crédit-bail sur un ensemble immobilier industriel situé à Nantes. Le contrat est repris par une société allemande, radiée du registre du commerce de Hambourg en 2017. Les loyers ne sont plus payés. Finamur demande des dommages-intérêts au gérant de la société allemande, qui réside en France, en lui reprochant notamment une dissolution fautive.',
+  procedure: '- Le gérant soulève l’incompétence de la juridiction nantaise. Par arrêt du 8 mars 2022, la cour d’appel de Rennes la déclare compétente, en relevant notamment que le litige ne présentait aucun élément d’extranéité.\n- Le gérant se pourvoit en cassation.',
+  moyens: 'Le pourvoi invoque la compétence exclusive des juges du siège en matière de dissolution des sociétés (article 24, point 2) et reproche à la cour d’appel d’avoir relevé d’office un moyen sans inviter les parties à s’expliquer.',
+  probleme: 'L’action en responsabilité contre le gérant d’une société étrangère dissoute relève-t-elle de la compétence exclusive des juges du siège ?',
+  solution: '- Sur la compétence exclusive : **non**. L’action n’a pas pour **objet principal** la dissolution de la société allemande, mais la **responsabilité personnelle** du gérant domicilié en France ; la dissolution n’est qu’un élément pour caractériser sa faute.\n- **Cassation** pourtant, au visa de l’article 16 du code de procédure civile : la cour d’appel a relevé d’office l’inapplicabilité du règlement, faute d’extranéité, **sans inviter les parties à présenter leurs observations**.',
+  portee: '- Reprise du critère de l’objet principal (BVG, 2011).\n- Un raisonnement juste sur l’exclusivité ne sauve pas une procédure irrégulière : le principe de la contradiction s’impose au juge.',
+  notions: [['Principe de la contradiction', 'le juge ne peut fonder sa décision sur un moyen relevé d’office sans débat'], ['Crédit-bail immobilier', 'location d’un immeuble avec option d’achat en fin de contrat']],
+});
+}
+{
+const cc = (id, x) => CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT0000' + id, verifie: '6 décembre 2026', sources: [], ...x });
+cc('45939993', {
+  ref: 'Civ. 1re, 15 juin 2022, n° 21-10.742',
+  juridiction: 'Cour de cassation, première chambre civile', date: '15 juin 2022', numero: 'Pourvoi n° 21-10.742', ecli: 'ECLI:FR:CCASS:2022:C100482', publication: 'Publié au Bulletin',
+  faits: 'La société française Immobilière 3F ordonne plusieurs virements, depuis son compte ouvert à Paris à la Société générale, vers un compte ouvert au Portugal dans une banque portugaise. Les coordonnées lui avaient été transmises par un escroc qui se faisait passer pour le chef comptable d’un partenaire français (fraude au changement de RIB).',
+  procedure: '- Elle assigne les deux banques en France pour manquement à leurs obligations professionnelles. La banque portugaise conteste la compétence française.\n- Par arrêt du 4 novembre 2020, la cour d’appel de Paris retient l’incompétence : le dommage serait survenu au Portugal, lieu de l’appropriation des fonds par le débit du compte destinataire.\n- Immobilière 3F se pourvoit en cassation.',
+  moyens: 'Le pourvoi soutient que le dommage s’est réalisé en France, dès le débit de son compte parisien, et invoque la jurisprudence Kolassa et Löber.',
+  probleme: 'Où se matérialise le préjudice purement financier d’une victime de fraude au virement, au sens de l’article 7, point 2, du règlement Bruxelles I bis ?',
+  solution: '**Cassation** pour défaut de base légale. Le préjudice purement financier s’était réalisé **directement sur un compte bancaire de la victime ouvert en France**, à la suite d’un virement destiné à un cocontractant français dont la qualité avait été usurpée. Pour écarter la compétence française, la cour d’appel devait **rechercher si les autres circonstances particulières** de l’affaire n’attribuaient pas compétence à une autre juridiction.',
+  portee: '- La Cour de cassation applique Kolassa, Universal Music et Löber : le compte débité est un point de départ, mais il faut examiner les autres indices.\n- Le lieu du compte receveur ne suffit pas à lui seul à localiser le dommage.',
+  notions: [['Fraude au changement de RIB', 'escroquerie consistant à faire payer sur un compte frauduleux'], ['Préjudice purement financier', 'perte d’argent sans atteinte à une personne ou à un bien matériel']],
+});
+cc('52970347', {
+  ref: 'Civ. 1re, 26 nov. 2025, n° 24-18.375',
+  juridiction: 'Cour de cassation, première chambre civile', date: '26 novembre 2025', numero: 'Pourvoi n° 24-18.375', ecli: 'ECLI:FR:CCASS:2025:C100761', publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Un particulier est démarché par une société française se présentant comme filiale d’une banque allemande. En 2020, il ordonne plusieurs virements, depuis un compte en France, vers des comptes ouverts en Pologne. Les fonds sont détournés.',
+  procedure: '- Il assigne en France notamment la banque polonaise et la banque allemande. Celles-ci contestent la compétence française.\n- Par arrêt du 3 avril 2024, la cour d’appel de Paris retient l’incompétence : le dommage serait survenu en Pologne, lieu du compte receveur, et le fait causal en Allemagne.\n- Le demandeur se pourvoit en cassation.',
+  moyens: 'Le pourvoi invoque la jurisprudence Kolassa, Universal Music et Löber : le compte débité en France et les autres circonstances devaient être examinés.',
+  probleme: 'Le juge peut-il écarter la compétence française en ne retenant que le lieu du compte qui a reçu les fonds détournés ?',
+  solution: '**Cassation partielle** pour défaut de base légale, à l’égard de la banque allemande. Tous les versements avaient été faits depuis un **compte ouvert en France**, de sorte que le préjudice financier s’y était réalisé, après un **démarchage par une société française** se présentant comme filiale de la banque allemande. La cour d’appel devait rechercher si ces circonstances ne concouraient pas à la compétence française **tout en permettant au défendeur de prévoir raisonnablement** le juge saisi.',
+  portee: '- Compte débité et démarchage en France peuvent former un faisceau d’indices.\n- La Cour de cassation intègre l’exigence de prévisibilité de l’arrêt BP (2021).\n- Le lieu du compte receveur ne décide pas seul.',
+  notions: [['Démarchage', 'sollicitation d’un client à son domicile ou à distance pour lui proposer un placement'], ['Prévisibilité', 'le défendeur doit pouvoir prévoir raisonnablement le juge devant lequel il sera attrait']],
+});
+cc('52267609', {
+  ref: 'Civ. 1re, 17 sept. 2025, n° 22-12.965',
+  juridiction: 'Cour de cassation, première chambre civile', date: '17 septembre 2025', numero: 'Pourvoi n° 22-12.965', ecli: 'ECLI:FR:CCASS:2025:C100581', publication: 'Publié au Bulletin',
+  faits: 'La société française Agora achète des panneaux de bardage à la société italienne SIL. Les conditions générales donnent compétence au tribunal de Brescia, mais SIL « se réserve la faculté » d’agir contre l’acheteur devant un autre tribunal compétent en Italie ou à l’étranger. Les maîtres d’ouvrage assignent les constructeurs et le fournisseur ; Agora appelle SIL en garantie.',
+  procedure: '- Par arrêt du 4 novembre 2021, la cour d’appel de Rennes rejette l’exception d’incompétence de SIL, en jugeant la clause illicite car déséquilibrée et imprécise.\n- Le 13 avril 2023, la Cour de cassation interroge la Cour de justice, qui répond le 27 février 2025 (Società Italiana Lastre, C-537/23).',
+  moyens: 'SIL soutient que la validité de la clause devait être appréciée selon le droit italien et qu’elle n’était pas illicite.',
+  probleme: 'La clause asymétrique désignant un tribunal italien, avec faculté pour le vendeur de saisir « tout autre tribunal compétent », est-elle valable ?',
+  solution: '- La cour d’appel a **à bon droit** apprécié la précision et l’équilibre de la clause selon des **critères autonomes** de l’article 25.\n- Mais, sur un moyen relevé d’office : dans une relation sans lien objectif avec un État ni membre de l’Union ni partie à la Convention de Lugano II, la faculté de saisir « tout autre tribunal compétent » **renvoie aux règles générales de compétence** du règlement et de cette convention ; la clause est donc **suffisamment précise et valide**.\n- **Cassation sans renvoi** : les juridictions françaises sont **incompétentes** pour la demande en garantie d’Agora contre SIL.',
+  portee: '- Suite française de l’affaire Lastre : la Cour de cassation interprète la clause pour lui donner un effet utile, au nom de l’autonomie de la volonté.\n- Lecture favorable aux clauses asymétriques, discutée en doctrine.',
+  notions: [['Cassation sans renvoi', 'la Cour de cassation met fin au litige sans renvoyer l’affaire à une autre cour d’appel'], ['Effet utile', 'interprétation qui permet à une clause de produire un effet plutôt que d’être annulée']],
+});
+cc('07015807', {
+  ref: 'Civ. 1re, 17 déc. 1985, Compagnie des signaux, n° 84-16.338',
+  juridiction: 'Cour de cassation, première chambre civile', date: '17 décembre 1985', numero: 'Pourvoi n° 84-16.338', publication: 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.',
+  faits: 'En 1979, la société parisienne Sorelec conclut avec une autorité libyenne un marché de construction d’écoles et de logements, soumis à la loi libyenne avec compétence des tribunaux libyens. Elle s’associe à la Compagnie de signaux et d’entreprises électriques (CSEE), également parisienne, par une convention de groupement liée au sort du marché principal, puis lui sous-traite la moitié des travaux, avec la même clause. Le juge libyen désigne un expert à la demande de Sorelec.',
+  procedure: '- La CSEE, qui reproche à Sorelec d’avoir conservé des fonds du client libyen, demande une expertise au juge des référés du tribunal de commerce de Paris, qui refuse.\n- Par arrêt du 12 juillet 1984, la cour d’appel de Paris déclare la juridiction française incompétente.\n- La CSEE se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le juge des référés français reste compétent pour une mesure d’instruction malgré la clause, et une clause attributive de juridiction serait nulle lorsqu’elle déroge aux règles de compétence internationale tirées des articles 42 et suivants du code de procédure civile.',
+  probleme: 'Une clause attribuant compétence à un juge étranger, dans un contrat international entre sociétés françaises, est-elle licite ?',
+  solution: '**Rejet.**\n- Les clauses prorogeant la compétence internationale sont **en principe licites** lorsqu’il s’agit d’un **litige international** et que la clause **ne fait pas échec à la compétence territoriale impérative** d’une juridiction française.\n- L’article 48 du code de procédure civile n’interdit pas les clauses qui ne modifient la compétence territoriale interne qu’en conséquence d’une modification de la compétence internationale.\n- Par la convention de groupement, la CSEE avait adhéré aux clauses du contrat de base ; les parties pouvaient soumettre aux juges libyens même les demandes relevant du juge des référés.',
+  portee: '- Arrêt de principe de la conception libérale française, hors règlement européen.\n- Le caractère international du litige suffit, même entre deux sociétés françaises.\n- La Cour réserve la compétence du juge des référés français en cas d’urgence ou de péril.',
+  notions: [['Prorogation de compétence', 'attribution par les parties de compétence à un juge normalement incompétent'], ['Article 48 du code de procédure civile', 'interdiction de principe des clauses de compétence territoriale en droit interne']],
+});
+}
+{
+const cc = (id, x) => CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT0000' + id, verifie: '6 décembre 2026', sources: [], ...x });
+const sansEcli = 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.';
+cc('06961701', {
+  ref: 'Civ. 1re, 30 oct. 1962, Scheffel',
+  juridiction: 'Cour de cassation, première chambre civile', date: '30 octobre 1962', numero: 'Pourvoi n° 61-11.306', publication: sansEcli,
+  faits: 'Un Allemand domicilié en France demande le divorce, devant le tribunal de son domicile, contre son épouse de même nationalité, qui réside en Allemagne. Le juge conciliateur se déclare compétent.',
+  procedure: '- L’épouse soulève ensuite l’incompétence absolue des juridictions françaises pour un divorce entre époux allemands dont le dernier domicile commun était en Allemagne. Par arrêt confirmatif du 1er décembre 1960, la cour d’appel de Nancy rejette l’exception.\n- L’épouse se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, les juridictions françaises seraient incompétentes pour connaître d’un divorce entre étrangers.',
+  probleme: 'La nationalité étrangère des parties rend-elle les juridictions françaises incompétentes ? Comment se détermine leur compétence internationale ?',
+  solution: '**Rejet.** « L’extranéité des parties n’est pas une cause d’incompétence des juridictions françaises », dont la **compétence internationale se détermine par extension des règles de compétence territoriale interne**. Il en est ainsi pour un divorce entre étrangers lorsque le mari demandeur a en France son domicile, qui est alors le domicile légal de la femme (ancien article 108 du code civil).',
+  portee: '- Arrêt de principe : fin de l’ancienne incompétence des tribunaux français dans les litiges entre étrangers.\n- Avec Pelassa (1959), il fonde l’extension à l’ordre international des règles de compétence territoriale interne.\n- La règle sur le domicile légal de la femme est aujourd’hui abandonnée.',
+  notions: [['Extension des règles internes', 'les critères de compétence territoriale du code de procédure civile servent aussi à fixer la compétence internationale'], ['Extranéité', 'présence d’un élément étranger dans le litige']],
+});
+cc('07052608', {
+  ref: 'Civ. 1re, 23 mai 2006, Prieur, n° 04-12.777',
+  juridiction: 'Cour de cassation, première chambre civile', date: '23 mai 2006', numero: 'Pourvoi n° 04-12.777', publication: sansEcli,
+  faits: 'Deux époux, nés en Suisse, s’y sont mariés le 15 octobre 1993 sous un contrat de mariage régi par le droit suisse et y ont résidé. Par jugement du 16 avril 1996, le tribunal de Genève annule le mariage pour vice du consentement, à la demande de l’épouse.',
+  procedure: '- L’épouse demande l’exequatur du jugement en France. Par arrêt du 10 décembre 2002, la cour d’appel de Poitiers le déclare exécutoire.\n- Le mari, français, se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le défendeur français n’ayant pas renoncé à son privilège de juridiction, les tribunaux français étaient exclusivement compétents en vertu de l’article 15 du code civil.',
+  probleme: 'L’article 15 du code civil empêche-t-il la reconnaissance en France d’une décision étrangère rendue contre un Français ?',
+  solution: '**Rejet.** L’article 15 du code civil **ne consacre qu’une compétence facultative** de la juridiction française, **impropre à exclure la compétence indirecte** d’un tribunal étranger, dès lors que le litige se rattache **de manière caractérisée** à l’État du juge saisi et que le choix de ce juge **n’est pas frauduleux**. Tel était le cas ici.',
+  portee: '- Revirement : fin du caractère exclusif indirect des privilèges de juridiction (articles 14 et 15 du code civil).\n- Il complète Simitch (1985) : lien caractérisé et absence de fraude suffisent pour la compétence indirecte.',
+  notions: [['Privilège de juridiction', 'droit pour un Français de plaider devant le juge français (articles 14 et 15 du code civil)'], ['Compétence indirecte', 'compétence du juge étranger vérifiée par le juge français au stade de la reconnaissance']],
+});
+cc('07051881', {
+  ref: 'Soc., 10 mai 2006, Moukarim, n° 03-46.593',
+  juridiction: 'Cour de cassation, chambre sociale', date: '10 mai 2006', numero: 'Pourvoi n° 03-46.593', publication: sansEcli,
+  faits: 'Une Nigériane de 22 ans est engagée le 13 octobre 1994 à Lagos comme employée de maison par un Britannique, placée par sa famille avec l’obligation de le suivre à l’étranger, une rémunération dérisoire et l’interdiction de rentrer dans son pays avant un certain temps ; l’épouse de l’employeur retient son passeport. Elle s’enfuit alors qu’elle se trouve à Nice, où l’employeur réside.',
+  procedure: '- Elle saisit le conseil de prud’hommes en paiement de salaires et d’une indemnité pour travail dissimulé. Par arrêt du 24 juin 2003, la cour d’appel d’Aix-en-Provence retient la compétence française et applique la loi française.\n- L’employeur se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le contrat, conclu et habituellement exécuté au Nigéria, relevait de la loi et des juridictions nigérianes.',
+  probleme: 'L’employeur peut-il invoquer les règles de conflit pour écarter le juge et la loi français lorsque la salariée a été employée dans des conditions portant atteinte à sa liberté ?',
+  solution: '**Rejet**, par substitution de motifs. **L’ordre public international s’oppose** à ce qu’un employeur se prévale des règles de conflit de juridictions et de lois pour **décliner la compétence des juridictions françaises** et **évincer la loi française**, dans un différend **rattaché à la France**, élevé par un salarié placé à son service sans manifestation personnelle de sa volonté et **employé dans des conditions ayant méconnu sa liberté individuelle**.',
+  portee: '- L’ordre public international intervient ici dès le stade de la compétence, pour garantir l’accès au juge.\n- Cas évoqué avec le déni de justice (NIOC, 2005) : un lien avec la France reste exigé.',
+  notions: [['Ordre public international', 'principes essentiels du droit français qui écartent la loi ou la compétence normalement désignée'], ['Substitution de motifs', 'la Cour de cassation remplace un motif erroné par un motif de pur droit']],
+});
+cc('07052101', {
+  ref: 'Civ. 1re, 1er févr. 2005, NIOC, n° 01-13.742 et 02-15.237',
+  juridiction: 'Cour de cassation, première chambre civile', date: '1er février 2005', numero: 'Pourvois n° 01-13.742 et 02-15.237 (joints)', publication: sansEcli,
+  faits: 'En 1968, l’État d’Israël et la société iranienne NIOC concluent un accord pétrolier avec une clause d’arbitrage : à défaut d’accord des deux arbitres, le président de la Chambre de commerce internationale de Paris nommera le troisième. Un litige survient en 1994 ; Israël refuse de désigner son arbitre.',
+  procedure: '- La NIOC demande au président du tribunal de grande instance de Paris de désigner le deuxième arbitre ; il se déclare incompétent le 9 février 2000.\n- Par arrêt du 29 mars 2001, la cour d’appel de Paris annule cette décision et impartit un délai à Israël ; faute de désignation, elle nomme l’arbitre par arrêt du 8 novembre 2001.\n- L’État d’Israël se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le juge français était incompétent, l’arbitrage ne devant pas se dérouler en France ni être soumis à la loi de procédure française, et la NIOC pouvait saisir d’autres juridictions.',
+  probleme: 'Le juge français peut-il se déclarer compétent pour aider à constituer un tribunal arbitral lorsqu’une partie est privée de tout accès à un juge ?',
+  solution: '**Rejet.** L’impossibilité pour une partie d’accéder au juge, **fût-il arbitral**, et d’exercer ainsi un droit relevant de l’**ordre public international** (principes de l’arbitrage international et article 6, § 1, de la Convention européenne des droits de l’homme), constitue un **déni de justice** qui fonde la compétence internationale du président du tribunal de grande instance de Paris, **dès lors qu’il existe un rattachement avec la France**. Ici, l’impossibilité de saisir les juges israéliens ou iraniens était générale et durable, et le lien avec la France, même ténu, résultait du choix du président de la CCI de Paris.',
+  portee: '- Le déni de justice devient un chef autonome de compétence internationale.\n- Protection concrète du droit au juge, à condition d’un lien avec la France.',
+  notions: [['Déni de justice', 'impossibilité pour un plaideur d’accéder à un juge'], ['Juge d’appui', 'juge étatique qui aide à constituer le tribunal arbitral']],
+});
+}
+{
+const cc = (id, x) => CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT0000' + id, verifie: '6 décembre 2026', sources: [], ...x });
+const sansEcli = 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.';
+cc('06963473', {
+  ref: 'Civ. 1re, 7 janv. 1964, Münzer',
+  juridiction: 'Cour de cassation, première chambre civile', date: '7 janvier 1964', numero: 'Pourvoi n° 62-12.438', publication: sansEcli,
+  faits: 'Un jugement de l’État de New York du 29 juin 1926 prononce la séparation de corps de deux époux et alloue à la femme une pension de 35 dollars par semaine. Un jugement du 10 avril 1958 condamne le mari à payer près de 77 000 dollars d’arriérés. Le mari s’installe à Nice ; l’épouse demande l’exequatur des deux décisions.',
+  procedure: '- Par arrêt partiellement infirmatif du 8 mai 1962, la cour d’appel d’Aix-en-Provence accorde l’exequatur.\n- Le mari se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, la décision américaine heurtait l’ordre public (« les dettes alimentaires ne s’arréragent pas », prescription quinquennale), et le juge devait pouvoir réviser le montant de la pension.',
+  probleme: 'Le juge français de l’exequatur peut-il réviser au fond la décision étrangère ? Que doit-il vérifier ?',
+  solution: '**Rejet.**\n- Pour accorder l’exequatur, le juge français doit s’assurer que **cinq conditions** sont remplies : **compétence** du tribunal étranger, **régularité de la procédure** suivie, **application de la loi compétente** selon les règles françaises de conflit, conformité à **l’ordre public international**, **absence de fraude à la loi**.\n- Cette vérification constitue **en toute matière** l’expression et la limite du contrôle du juge, **sans révision au fond**.\n- L’ordre public, qui n’intervient que par son **effet atténué** pour des droits acquis à l’étranger, n’était pas méconnu.',
+  portee: '- Abandon de la révision au fond : point de départ du système moderne de l’exequatur.\n- Les conditions ont ensuite été réduites : régularité de la procédure absorbée par l’ordre public (Bachir, 1967), contrôle de la loi appliquée supprimé (Cornelissen, 2007).',
+  notions: [['Exequatur', 'décision qui rend exécutoire en France un jugement étranger'], ['Effet atténué de l’ordre public', 'l’ordre public est moins exigeant pour des droits acquis à l’étranger']],
+});
+cc('06976566', {
+  ref: 'Civ. 1re, 4 oct. 1967, Bachir',
+  juridiction: 'Cour de cassation, première chambre civile', date: '4 octobre 1967', numero: 'Pourvoi n° 66-10.294', publication: sansEcli,
+  faits: 'La cour d’appel de Dakar prononce le divorce de deux époux à la demande de la femme, lui confie la garde de l’enfant et lui alloue une pension. Elle demande l’exequatur de cet arrêt en France.',
+  procedure: '- Par arrêt du 30 novembre 1965, la cour d’appel d’Aix-en-Provence accorde l’exequatur.\n- Le mari, français, se pourvoit en cassation.',
+  moyens: 'Le mari soutient n’avoir pas renoncé à son privilège de juridiction (article 15 du code civil) et invoque plusieurs irrégularités de la procédure sénégalaise (commission rogatoire, tentative de conciliation, indication inexacte de son domicile).',
+  probleme: 'Comment le juge de l’exequatur contrôle-t-il la régularité de la procédure suivie devant le juge étranger ?',
+  solution: '**Rejet.**\n- Le Français peut **renoncer, même tacitement**, au privilège de l’article 15 ; les juges du fond ont souverainement constaté cette renonciation.\n- Si le juge de l’exequatur doit vérifier la régularité du procès étranger, cette condition **s’apprécie uniquement par rapport à l’ordre public international français et au respect des droits de la défense**. Le mari, présent ou représenté à toutes les étapes, ne démontrait aucune atteinte à ses intérêts.',
+  portee: '- La régularité de la procédure n’est plus contrôlée au regard de la loi de procédure étrangère : elle se fond dans l’ordre public procédural.\n- Passage, en pratique, de cinq à quatre conditions de l’exequatur.',
+  notions: [['Ordre public procédural', 'exigences essentielles d’un procès équitable, dont les droits de la défense'], ['Renonciation tacite', 'renonciation déduite du comportement, par exemple défendre au fond sans contester la compétence']],
+});
+cc('07015413', {
+  ref: 'Civ. 1re, 6 févr. 1985, Simitch, n° 83-11.241',
+  juridiction: 'Cour de cassation, première chambre civile', date: '6 février 1985', numero: 'Pourvoi n° 83-11.241', publication: sansEcli,
+  faits: 'Une Britannique demande le divorce devant les juridictions anglaises contre son mari, citoyen américain qui réside en France. Une décision anglaise du 2 mai 1980 lui accorde une pension alimentaire à titre provisoire.',
+  procedure: '- Par arrêt du 5 novembre 1982, la cour d’appel de Paris refuse l’exequatur : par extension de l’article 1070 du code de procédure civile, le juge anglais serait incompétent, le défendeur résidant en France.\n- L’épouse se pourvoit ; la Cour de cassation relève un moyen d’office.',
+  moyens: 'Le juge étranger est-il incompétent dès lors que les règles françaises de compétence, transposées, ne lui donneraient pas compétence ?',
+  probleme: 'Comment apprécier la compétence indirecte du juge étranger, au stade de la reconnaissance en France ?',
+  solution: '**Cassation**, au visa des principes de la compétence juridictionnelle internationale et de l’article 1070 du code de procédure civile. Toutes les fois que la règle française de conflit de juridictions **n’attribue pas compétence exclusive** aux tribunaux français, **le tribunal étranger doit être reconnu compétent si le litige se rattache d’une manière caractérisée au pays dont le juge a été saisi et si le choix de la juridiction n’a pas été frauduleux**. Ici, l’épouse était britannique, domiciliée en Angleterre, où les époux s’étaient mariés et avaient fixé le domicile conjugal.',
+  portee: '- Fin du calque des règles françaises de compétence directe pour juger la compétence indirecte.\n- Formule toujours appliquée, complétée par Prieur (2006) pour les privilèges de juridiction.\n- La fiche du cours écrivait « 6 janvier » : la date exacte est le 6 février 1985.',
+  notions: [['Compétence indirecte', 'compétence du juge étranger, vérifiée par le juge français de l’exequatur'], ['Lien caractérisé', 'rattachement sérieux du litige au pays du juge saisi']],
+});
+cc('17636147', {
+  ref: 'Civ. 1re, 20 févr. 2007, Cornelissen, n° 05-14.082',
+  juridiction: 'Cour de cassation, première chambre civile', date: '20 février 2007', numero: 'Pourvoi n° 05-14.082', publication: sansEcli,
+  faits: 'Par jugement du 27 août 1993, un tribunal du district de Columbia (États-Unis) condamne un Colombien à payer près de 4 millions de dollars à plusieurs sociétés américaines et colombiennes. Le débiteur s’installe en France ; les sociétés demandent l’exequatur.',
+  procedure: '- Le tribunal de grande instance refuse l’exequatur (absence de lien avec les États-Unis, loi applicable colombienne). Par arrêt du 11 janvier 2005, la cour d’appel d’Aix-en-Provence l’accorde.\n- Le débiteur se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le litige ne se rattachait pas aux États-Unis, et le juge américain n’avait pas appliqué la loi désignée par la règle de conflit française ni une loi équivalente.',
+  probleme: 'Quelles conditions le juge français de l’exequatur doit-il vérifier ? Doit-il contrôler la loi appliquée par le juge étranger ?',
+  solution: '**Rejet.**\n- Le litige se rattachait de manière caractérisée aux États-Unis (codéfendeur principal domicilié à Washington, faits liés à ces relations d’affaires, deux sociétés demanderesses américaines).\n- Hors convention internationale, le juge de l’exequatur doit s’assurer de **trois conditions** : la **compétence indirecte** du juge étranger, fondée sur le rattachement du litige au juge saisi ; la **conformité à l’ordre public international de fond et de procédure** ; l’**absence de fraude à la loi**. Il **n’a pas à vérifier** que la loi appliquée est celle désignée par la règle de conflit française.',
+  portee: '- Suppression du contrôle de la loi appliquée, quatrième condition de Münzer.\n- Formule de référence du droit commun de l’exequatur.',
+  notions: [['Fraude à la loi', 'manipulation d’un élément de rattachement pour échapper à la loi normalement applicable'], ['Contrôle de la loi appliquée', 'ancienne vérification que le juge étranger avait appliqué la loi désignée par la règle de conflit française']],
+});
+}
+{
+const cc = (id, x) => CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT0000' + id, verifie: '6 décembre 2026', sources: [], ...x });
+const sansEcli = 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.';
+cc('06987522', {
+  ref: 'Civ. 1re, 4 juill. 1972, Hecht',
+  juridiction: 'Cour de cassation, première chambre civile', date: '4 juillet 1972', numero: 'Pourvoi n° 70-14.163', publication: sansEcli,
+  faits: 'Le 7 décembre 1967, la société néerlandaise Buisman’s donne à un Français domicilié en France le mandat exclusif de vendre en France, en son nom et pour son compte, un produit qu’elle fabrique. Le contrat contient une clause compromissoire en faveur de la Chambre de commerce internationale de Paris.',
+  procedure: '- Le mandataire assigne la société devant le tribunal de commerce de la Seine en résiliation et paiement de commissions et de dommages-intérêts. Par arrêt du 19 juin 1970, la cour d’appel de Paris accueille l’exception d’incompétence tirée de la clause.\n- Le mandataire se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le contrat était soumis à la loi française, et le caractère international du contrat ne soustrayait pas la clause compromissoire à cette loi (qui interdisait alors la clause compromissoire dans un contrat civil pour une partie).',
+  probleme: 'La clause compromissoire stipulée dans un contrat international est-elle soumise aux restrictions du droit interne français ?',
+  solution: '**Rejet.** Ayant relevé le **caractère international** du contrat et rappelé qu’**en matière d’arbitrage international l’accord compromissoire présente une complète autonomie**, la cour d’appel en a justement déduit que la clause devait recevoir application.',
+  portee: '- Étape entre Gosset (1963), qui pose l’autonomie de la clause par rapport au contrat, et Dalico (1993), qui l’affranchit de toute loi étatique.\n- L’autonomie protège ici la clause contre les restrictions du droit interne.',
+  notions: [['Clause compromissoire', 'clause par laquelle les parties s’engagent à soumettre leurs litiges futurs à l’arbitrage'], ['Autonomie de la clause', 'indépendance de la clause d’arbitrage par rapport au contrat principal et à sa loi']],
+});
+cc('06972368', {
+  ref: 'Civ. 1re, 2 mai 1966, Galakis',
+  juridiction: 'Cour de cassation, première chambre civile', date: '2 mai 1966', publication: sansEcli,
+  faits: 'Le 20 avril 1940, la Mission des transports maritimes, rattachée au ministère de la Marine marchande, affrète un navire grec. La charte-partie prévoit un arbitrage à Londres. L’affréteur dénonce le contrat en cours de voyage ; l’État français refuse de participer à l’arbitrage et est condamné par une sentence du 12 octobre 1953.',
+  procedure: '- L’exequatur est accordé en 1954 ; sur opposition de l’agent judiciaire du Trésor, le tribunal de la Seine annule la clause et la sentence en 1959. Par arrêt du 21 février 1961, la cour d’appel de Paris infirme ce jugement.\n- L’agent judiciaire du Trésor se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, l’interdiction pour l’État de compromettre (anciens articles 83 et 1004 du code de procédure civile) est une incapacité régie par la loi française, d’ordre public international.',
+  probleme: 'L’interdiction faite à l’État de compromettre s’applique-t-elle à un contrat international ?',
+  solution: '**Rejet.** La prohibition des articles 83 et 1004 du code de procédure civile **ne soulève pas une question de capacité**. **Édictée pour les contrats internes**, elle **n’est pas applicable à un contrat international** passé pour les besoins et dans des conditions conformes aux usages du commerce maritime. La clause compromissoire souscrite par une personne morale de droit public est donc valable.',
+  portee: '- L’arbitrage international est possible avec une personne publique.\n- Première affirmation d’une règle propre à l’ordre international, distincte du droit interne.',
+  notions: [['Charte-partie', 'contrat d’affrètement d’un navire'], ['Interdiction de compromettre', 'règle interne interdisant à l’État de recourir à l’arbitrage']],
+});
+cc('07030314', {
+  ref: 'Civ. 1re, 20 déc. 1993, Dalico, n° 91-16.828',
+  juridiction: 'Cour de cassation, première chambre civile', date: '20 décembre 1993', numero: 'Pourvoi n° 91-16.828', publication: sansEcli,
+  faits: 'Le 15 juin 1981, une municipalité libyenne confie à la société danoise Dalico des travaux d’évacuation des eaux. Les conditions types signées prévoient la loi et les juges libyens ; une annexe non signée, à laquelle renvoie le contrat, y substitue une clause d’arbitrage. Dalico engage l’arbitrage ; la partie libyenne conteste l’existence de la clause au regard de la loi libyenne.',
+  procedure: '- Les arbitres admettent l’existence et la validité de la clause. Par arrêt du 26 mars 1991, la cour d’appel de Paris rejette le recours en annulation de la sentence.\n- La partie libyenne se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, la cour d’appel a écarté la loi libyenne sans rechercher quelle loi régissait l’existence et la validité formelle de la clause, et a admis une clause figurant dans un document non signé.',
+  probleme: 'L’existence et l’efficacité d’une clause compromissoire internationale dépendent-elles d’une loi étatique ?',
+  solution: '**Rejet.** En vertu d’une **règle matérielle du droit international de l’arbitrage**, la clause compromissoire est **indépendante juridiquement du contrat principal** qui la contient directement ou par référence, et son **existence et son efficacité s’apprécient**, sous réserve des règles impératives du droit français et de l’ordre public international, **d’après la commune volonté des parties, sans qu’il soit nécessaire de se référer à une loi étatique**.',
+  portee: '- Méthode des règles matérielles : la clause échappe à la règle de conflit de lois.\n- Une clause stipulée par référence, même dans un document non signé, vaut si la commune intention des parties est établie.',
+  notions: [['Règle matérielle', 'règle qui donne directement la solution, sans désigner une loi'], ['Clause par référence', 'clause contenue dans un document auquel le contrat renvoie']],
+});
+cc('07039992', {
+  ref: 'Civ. 1re, 5 janv. 1999, Zanzi, n° 96-21.430',
+  juridiction: 'Cour de cassation, première chambre civile', date: '5 janvier 1999', numero: 'Pourvoi n° 96-21.430', publication: sansEcli,
+  faits: 'Par convention du 19 mai 1993, contenant une clause d’arbitrage sous l’égide de la Chambre de commerce internationale, une société italienne s’engage à vendre à un commerçant de Cognac la majorité des actions d’une société d’assurance, avec une option sur une autre. Reprochant à l’acquéreur l’inexécution de ses obligations, elle engage l’arbitrage en 1994.',
+  procedure: '- L’acquéreur et les organes de son redressement judiciaire demandent au tribunal de commerce de Cognac la nullité de la clause. Par arrêt du 23 octobre 1996, la cour d’appel de Bordeaux l’annule, le contrat étant civil (ancien article 2061 du code civil).\n- Le pourvoi est formé contre cet arrêt ; la Cour de cassation relève un moyen d’office.',
+  moyens: 'La clause d’arbitrage d’un contrat international est-elle nulle lorsque le contrat n’est pas commercial ? Le juge étatique peut-il statuer à titre principal sur sa validité ?',
+  probleme: 'La validité de la clause d’arbitrage international dépend-elle de la commercialité du contrat, et qui doit en juger d’abord ?',
+  solution: '**Cassation sans renvoi**, au visa du **principe de validité de la clause d’arbitrage international, sans condition de commercialité**, et du principe selon lequel **il appartient à l’arbitre de statuer sur sa propre compétence**. La juridiction étatique est **incompétente pour statuer à titre principal** sur la validité de la clause, et **l’article 2061 du code civil est sans application dans l’ordre international**.',
+  portee: '- Principe large de validité de la clause d’arbitrage international.\n- Effet négatif du principe « compétence-compétence » : priorité à l’arbitre pour juger de sa compétence.',
+  notions: [['Compétence-compétence', 'principe selon lequel l’arbitre statue en premier sur sa propre compétence'], ['Commercialité', 'caractère commercial d’un acte ou d’une personne']],
+});
+}
+{
+const cc = (id, x) => CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT0000' + id, verifie: '6 décembre 2026', sources: [], ...x });
+cc('17827265', {
+  ref: 'Civ. 1re, 27 mars 2007, Alcatel c. Amkor, n° 04-20.842',
+  juridiction: 'Cour de cassation, première chambre civile', date: '27 mars 2007', numero: 'Pourvoi n° 04-20.842', publication: 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.',
+  faits: 'Une puce électronique est fabriquée par la société coréenne Anam, vendue à la société américaine Amkor, revendue à la société belge Alcatel Micro Electronics (AME), qui l’« encapsule » et la livre à la société française Alcatel Business Systems (ABS), laquelle l’intègre à ses téléphones. Le contrat Amkor-AME contient une clause d’arbitrage (American Arbitration Association, Philadelphie). Des désordres surviennent.',
+  procedure: '- ABS et son assureur assignent Amkor, ses filiales françaises et Anam devant un tribunal de commerce. Les défendeurs invoquent la clause. Par arrêt du 3 novembre 2004, la cour d’appel de Paris rejette le contredit et renvoie les parties à mieux se pourvoir.\n- ABS et son assureur se pourvoient en cassation.',
+  moyens: 'Selon le pourvoi, les contrats étaient des contrats d’entreprise et non des ventes, la chaîne n’était pas homogène, et l’action du sous-acquéreur contre le fournisseur de son sous-traitant était délictuelle.',
+  probleme: 'La clause compromissoire stipulée dans un contrat d’une chaîne de ventes est-elle opposable au sous-acquéreur ?',
+  solution: '**Rejet.** Dans une **chaîne de contrats translatifs de propriété**, la clause compromissoire est **transmise de façon automatique en tant qu’accessoire du droit d’action**, lui-même accessoire du droit substantiel transmis, **sans incidence du caractère homogène ou hétérogène** de la chaîne. Le composant, resté dissociable, avait circulé par ventes successives : la clause liait ABS.',
+  portee: '- Transmission automatique de la clause d’arbitrage, conforme à la faveur pour l’arbitrage.\n- Contraste avec Refcomp (2013) pour la clause attributive de juridiction soumise au règlement européen, qui exige un consentement effectif.',
+  notions: [['Chaîne de contrats translatifs de propriété', 'ventes successives d’un même bien'], ['Accessoire du droit d’action', 'la clause suit l’action contractuelle transmise avec le bien']],
+});
+cc('20837816', {
+  ref: 'Civ. 1re, 8 juill. 2009, n° 08-16.025',
+  juridiction: 'Cour de cassation, première chambre civile', date: '8 juillet 2009', numero: 'Pourvoi n° 08-16.025', publication: 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.',
+  faits: 'La société française Soerni confie à la société suisse ASB le transport d’une vedette de Libreville à Pointe-Noire. Un salarié de Soerni signe une lettre de décharge de responsabilité renvoyant, pour tout litige, aux règles d’arbitrage d’un connaissement. La vedette coule ; une sentence rendue à Londres le 27 février 2006 condamne Soerni à indemniser ASB.',
+  procedure: '- Soerni porte plainte pour faux et fait appel de l’ordonnance d’exequatur de la sentence. Par arrêt du 15 mai 2008, la cour d’appel de Paris refuse de surseoir à statuer et confirme l’exequatur.\n- Soerni se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le pouvoir du signataire devait s’apprécier selon la loi française, loi de la société, et ce salarié subalterne n’avait pas le pouvoir d’engager la société.',
+  probleme: 'Selon quelle règle apprécier l’engagement d’une société dans une convention d’arbitrage signée par un salarié dont le pouvoir est contesté ?',
+  solution: '**Rejet.** L’engagement d’une société à l’arbitrage **ne s’apprécie pas par référence à une loi nationale**, mais par une **règle matérielle** déduite du principe de validité de la convention d’arbitrage fondée sur la **volonté commune des parties**, de l’exigence de **bonne foi** et de la **croyance légitime** dans les pouvoirs du signataire pour un acte de gestion courante. Le salarié était le seul interlocuteur d’ASB, aucune mise en garde n’avait été faite, et les dirigeants avaient tacitement ratifié l’opération.',
+  portee: '- Prolongement de Dalico : même la question du pouvoir de représentation échappe à la loi de la société.\n- Protection de la confiance du cocontractant.',
+  notions: [['Mandat apparent', 'croyance légitime d’un tiers dans les pouvoirs de celui qui agit au nom d’autrui'], ['Acte de gestion courante', 'acte habituel de l’activité de la société']],
+});
+cc('46388986', {
+  ref: 'Civ. 1re, 28 sept. 2022, Kout Food, n° 20-20.260',
+  juridiction: 'Cour de cassation, première chambre civile', date: '28 septembre 2022', numero: 'Pourvoi n° 20-20.260', ecli: 'ECLI:FR:CCASS:2022:C100679', publication: 'Publié au Bulletin',
+  faits: 'En 2001, la société libanaise Kabab-Ji conclut avec une société koweïtienne un contrat de franchise soumis au droit anglais, avec une clause d’arbitrage CCI à Paris. Le groupe du franchisé est restructuré sous une holding, Kout Food Group (KFG). En 2015, Kabab-Ji engage l’arbitrage contre KFG ; une sentence rendue à Paris le 11 septembre 2017 étend les contrats à KFG et la condamne.',
+  procedure: '- Par arrêt du 23 juin 2020, la cour d’appel de Paris rejette le recours en annulation de KFG.\n- KFG se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, l’existence et l’efficacité de la convention d’arbitrage devaient être appréciées selon le droit anglais, choisi par les parties pour l’ensemble du contrat.',
+  probleme: 'Le choix de la loi applicable au contrat principal vaut-il choix de la loi applicable à la clause compromissoire ?',
+  solution: '**Rejet.** La clause compromissoire est indépendante du contrat principal ; son existence et son efficacité s’apprécient d’après la commune volonté des parties, sans référence à une loi étatique, **à moins que les parties aient expressément soumis la validité et les effets de la convention d’arbitrage elle-même à une telle loi**. Le choix du droit anglais pour les contrats ne suffisait pas.',
+  portee: '- Confirmation de Dalico, avec une réserve nouvelle : un choix exprès de loi pour la clause elle-même.\n- Divergence avec la Cour suprême du Royaume-Uni, qui a appliqué le droit anglais dans la même affaire (2021).',
+  notions: [['Loi de la clause compromissoire', 'loi qui régit l’existence et la validité de la convention d’arbitrage'], ['Recours en annulation', 'recours contre une sentence rendue en France']],
+});
+cc('19686034', {
+  ref: 'Civ. 1re, 22 oct. 2008, Monster Cable, n° 07-15.823',
+  juridiction: 'Cour de cassation, première chambre civile', date: '22 octobre 2008', numero: 'Pourvoi n° 07-15.823', publication: 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance ni sur le site de la Cour de cassation.',
+  faits: 'La société américaine Monster Cable conclut en 1986, puis le 18 septembre 1995, avec la société française AMS un contrat de distribution exclusive en France. Le contrat désigne les juridictions de San Francisco. Monster Cable le résilie le 2 août 2002.',
+  procedure: '- AMS assigne Monster Cable devant le tribunal de commerce de Bobigny pour abus de dépendance économique (article L. 442-6 du code de commerce). Par arrêt du 28 septembre 2006, la cour d’appel de Paris écarte la clause : il s’agirait d’appliquer des lois de police et de sanctionner des délits civils commis en France.\n- Monster Cable se pourvoit en cassation.',
+  moyens: 'Une clause attributive de juridiction en faveur d’un juge étranger peut-elle être écartée parce qu’une loi de police française serait applicable au fond ?',
+  probleme: 'L’application d’une loi de police française au fond du litige fait-elle échec à une clause attribuant compétence à un juge étranger ?',
+  solution: '**Cassation**, au visa de l’article 3 du code civil et des principes généraux du droit international privé. La clause visait **tout litige né du contrat** et devait donc être mise en œuvre, **des dispositions impératives constitutives de lois de police fussent-elles applicables au fond du litige**.',
+  portee: '- Il faut séparer la question du juge compétent et celle de la loi applicable.\n- La solution est discutée : le juge étranger risque de ne pas appliquer la loi de police française.',
+  notions: [['Loi de police', 'loi impérative dont l’application s’impose quelle que soit la loi du contrat'], ['Dépendance économique', 'situation d’une entreprise qui ne peut se passer de son partenaire']],
+});
+}
+
+/* ECLI des arrêts de la Cour de justice, relevés sur EUR-Lex le 6 décembre 2026 (clé : numéro CELEX) */
+{
+const E = { '62022CJ0098': 'ECLI:EU:C:2022:1032', '61987CJ0189': 'ECLI:EU:C:1988:459', '61991CJ0026': 'ECLI:EU:C:1992:268', '62012CJ0548': 'ECLI:EU:C:2014:148', '62019CJ0059': 'ECLI:EU:C:2020:950', '61976CJ0021': 'ECLI:EU:C:1976:166', '61993CJ0068': 'ECLI:EU:C:1995:61', '62009CJ0509': 'ECLI:EU:C:2011:685', '61993CJ0364': 'ECLI:EU:C:1995:289', '62002CJ0168': 'ECLI:EU:C:2004:364', '62013CJ0375': 'ECLI:EU:C:2015:37', '62017CJ0304': 'ECLI:EU:C:2018:701', '62019CJ0709': 'ECLI:EU:C:2021:377', '61976CJ0014': 'ECLI:EU:C:1976:134', '61985CJ0266': 'ECLI:EU:C:1987:11', '62008CJ0381': 'ECLI:EU:C:2010:90', '62012CJ0009': 'ECLI:EU:C:2013:860', '62013CJ0366': 'ECLI:EU:C:2016:282', '62010CJ0543': 'ECLI:EU:C:2013:62', '62013CJ0352': 'ECLI:EU:C:2015:335', '61987CJ0158': 'ECLI:EU:C:1988:370', '62015CJ0417': 'ECLI:EU:C:2016:881', '62017CJ0630': 'ECLI:EU:C:2019:123', '62017CJ0722': 'ECLI:EU:C:2019:577', '62007CJ0372': 'ECLI:EU:C:2008:534', '62010CJ0144': 'ECLI:EU:C:2011:300', '62016CJ0560': 'ECLI:EU:C:2018:167', '62002CJ0281': 'ECLI:EU:C:2005:120', '62019CJ0073': 'ECLI:EU:C:2020:568', '61976CJ0029': 'ECLI:EU:C:1976:137', '61982CJ0034': 'ECLI:EU:C:1983:87', '62002CJ0027': 'ECLI:EU:C:2005:33', '62015CJ0196': 'ECLI:EU:C:2016:559', '62017CJ0337': 'ECLI:EU:C:2018:805', '62016CJ0641': 'ECLI:EU:C:2017:847', '62009CJ0396': 'ECLI:EU:C:2011:671', '62004CJ0341': 'ECLI:EU:C:2006:281', '61976CJ0012': 'ECLI:EU:C:1976:133', '62007CJ0533': 'ECLI:EU:C:2009:257', '62015CJ0191': 'ECLI:EU:C:2016:612', '62010CJ0523': 'ECLI:EU:C:2012:220', '61978CJ0033': 'ECLI:EU:C:1978:205', '62008CJ0204': 'ECLI:EU:C:2009:439', '61988CJ0115': 'ECLI:EU:C:1990:3', '62024CJ0791': 'ECLI:EU:C:2026:444', '62023CJ0537': 'ECLI:EU:C:2025:120', '62014CJ0322': 'ECLI:EU:C:2015:334', '61992CJ0406': 'ECLI:EU:C:1994:400', '62020CJ0595': 'ECLI:EU:C:2022:86', '62016CJ0194': 'ECLI:EU:C:2017:766', '62020CJ0251': 'ECLI:EU:C:2021:1036' };
+CD.fichesArrets.forEach(x => { const c = (String(x.officiel).match(/CELEX:(\w+)/) || [])[1]; if (c && E[c] && !x.ecli) x.ecli = E[c]; });
+}
