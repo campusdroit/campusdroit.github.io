@@ -17,7 +17,7 @@ const FAQ = [
   ['Puis-je citer une fiche dans une copie ?', 'Cite l’article ou l’arrêt, jamais la fiche. Ouvre le texte officiel pour vérifier la référence.'],
 ];
 Vues.aide = () => titre('Aide et avis', 'Pose une question, signale une erreur ou donne ton avis.') + `<div class="deux"><section class="carte"><form class="form" data-f="avis"><h2>Écrire un message</h2>
-  <label class="champ">Sujet<select name="sujet"><option>Question</option><option>Avis</option><option>Erreur dans une fiche</option><option>Problème technique</option><option>Idée</option><option>Mes données personnelles</option></select></label>
+  <label class="champ">Sujet<select name="sujet"><option>Question</option><option>Avis</option><option>Erreur dans une fiche</option><option>Problème technique</option><option>Idée</option><option>Mes données personnelles</option><option>Signaler un contenu (droits d’auteur)</option></select></label>
   <label class="champ">Note du site<select name="note"><option value="">Sans note</option>${[5, 4, 3, 2, 1].map(n => `<option value="${n} sur 5">${n} sur 5</option>`).join('')}</select></label>
   <label class="champ">Message<textarea name="message" rows="7" required minlength="5" maxlength="1500"></textarea></label>
   <label class="champ">Ton adresse e-mail, pour recevoir une réponse (facultatif)<input name="email" type="email" autocomplete="email"></label><div class="piege" aria-hidden="true"><input name="_honey" tabindex="-1" autocomplete="off"></div><p class="nb" style="text-align:left">Ton message est envoyé par e-mail à la personne qui gère le site, grâce au service FormSubmit. Les autres étudiants ne le voient pas.</p><div><button class="btn">Envoyer</button></div></form></section>

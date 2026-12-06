@@ -140,9 +140,9 @@ const App = (() => {
     async 'cours-ia'(b) {
       const f = b.closest('form'), t = f.texte.value.trim(); if (t.length < 80) return toast('Ajoute d’abord le texte de ton cours.'); if (t.length > 60000) return toast('Ce texte est trop long pour l’IA. Découpe-le par chapitre.');
       b.disabled = true; b.textContent = 'Rédaction en cours…';
-      const r = await fetch(CD.reglages.ia, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'fiche', titre: f.titre.value, texte: t }) }).then(x => x.ok ? x.json() : null).catch(() => null);
+      const r = await fetch(CD.reglages.ia, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'fiche', titre: f.titre.value, texte: t, nature: f.src_nature?.value || '' }) }).then(x => x.ok ? x.json() : null).catch(() => null);
       b.disabled = false; b.textContent = 'Clarifier avec l’IA'; if (!r?.texte) return toast('L’IA n’a pas répondu. Réessaie dans un instant.');
-      f.texte.value = r.texte; toast('Texte clarifié. Compare-le avec ton cours avant de créer la fiche.');
+      f.texte.value = r.texte; toast('Synthèse rédigée par l’IA. Compare-la avec ton cours : vérifie chaque article et chaque décision avant de créer la fiche.');
     },
     async 'texte-arret'(b) {
       const z = b.closest('details,section'), d = z.querySelector('.integral'); if (d) { d.hidden = !d.hidden; b.textContent = d.hidden ? 'Lire l’arrêt ici' : 'Masquer l’arrêt'; return; }
@@ -167,7 +167,7 @@ const App = (() => {
     cours(v, f) {
       const texte = v.texte.trim(); if (texte.length < 80) throw Error('Le texte est trop court pour créer une fiche.');
       const q = FicheAuto.qualite(texte); if (q.grave && f.dataset.force !== texte.length + '') { f.dataset.force = texte.length; throw Error('Le texte semble mal lu : ' + q.alertes.join(' ') + ' Corrige-le si possible. Pour créer la fiche quand même, clique à nouveau sur le bouton.'); }
-      const id = f.dataset.id || 'perso-' + Date.now().toString(36), l = { id, titre: v.titre.trim(), matiere: v.matiere, texte, maj: Date.now() };
+      const id = f.dataset.id || 'perso-' + Date.now().toString(36), src = Object.fromEntries(['ens', 'etab', 'annee', 'nature', 'refs'].map(k => [k, String(v['src_' + k] || '').replace(/\s+/g, ' ').trim().slice(0, 200)]).filter(([k, x]) => x && (k !== 'nature' || x in MesCours.NATURES))), l = { id, titre: v.titre.trim(), matiere: v.matiere, texte, maj: Date.now(), ...(Object.keys(src).length && { src }) };
       if (texte.length + JSON.stringify(Donnees.data().cours || []).length > 3e6) throw Error('La mémoire de ton navigateur est presque pleine. Retire une ancienne fiche ou découpe ce cours.');
       Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== id).concat(l); }); location.hash = '#/fiche/' + id; toast(f.dataset.id ? 'Fiche mise à jour' : 'Fiche créée');
     },

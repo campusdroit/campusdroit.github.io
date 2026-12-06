@@ -1,9 +1,9 @@
 /* PAGES LÉGALES : confidentialité, mentions légales, conditions d’utilisation.
-   Ce texte décrit le fonctionnement réel du site (audit du 5 décembre 2026). Si une fonctionnalité change
+   Ce texte décrit le fonctionnement réel du site (audits du 5 et du 6 décembre 2026). Si une fonctionnalité change
    (envoi de données, statistiques, IA en ligne, synchronisation…), ce texte doit être mis à jour en même temps.
    Les champs vides de « editeur » s’affichent « À compléter » sur le site. Ce fichier est public. */
 CD.legal = {
-  maj: '5 décembre 2026',
+  maj: '6 décembre 2026',
   editeur: {
     nom: 'VALY Eve',          // Nom et prénom de l’éditrice du site (voir LISEZ-MOI : cas du site non professionnel)
     statut: 'Étudiante, particulier, site gratuit et non commercial',       // Par exemple : « Particulier, site gratuit et non commercial »
@@ -48,6 +48,9 @@ CD.legal = {
         ]]]],
         ['si', 'notifications', [['liste', [
           '**Notifications — Cloudflare** (Cloudflare, Inc., serveurs aux États-Unis et en Europe) **et le service de notification de ton appareil** (Apple, Google, Mozilla ou Microsoft). Uniquement si tu actives les notifications. Le service d’envoi de CampusDroit, hébergé chez Cloudflare, reçoit **seulement** : un identifiant tiré au hasard, l’adresse d’abonnement créée par ton navigateur et la liste des heures auxquelles te prévenir. Il ne reçoit **ni ton nom, ni ton adresse e-mail, ni le titre de tes événements, ni tes fiches, tes cours ou tes notes**. Il envoie un simple signal sans texte : le message est écrit par ton appareil lui-même. Comme pour toute connexion, ton adresse IP est vue au moment de l’envoi. Quand tu désactives les notifications, ces informations sont supprimées ; un abonnement qui n’est plus utilisé est effacé au bout de 45 jours.',
+        ]]]],
+        ['si', 'ia', [['liste', [
+          '**Fonctions d’intelligence artificielle — Anthropic** (Anthropic, PBC, États-Unis), par l’intermédiaire du service de CampusDroit hébergé chez Vercel (Vercel Inc., États-Unis). Uniquement quand tu cliques toi-même sur un bouton d’IA (par exemple « Clarifier avec l’IA ») : le texte concerné (ton cours, ta question ou un extrait de fiche) est envoyé pour produire la réponse, sans ton nom ni ton adresse e-mail. N’y mets pas de données personnelles. Le texte n’est pas enregistré par CampusDroit ; Anthropic applique sa propre politique de conservation.',
         ]]]],
         ['p', 'Ces prestataires peuvent traiter des données hors de l’Union européenne, notamment aux États-Unis. Leurs propres politiques de confidentialité s’appliquent.'],
         ['p', 'Les messages reçus par e-mail sont conservés par l’éditrice pendant {{conservation}}, puis supprimés.'],
@@ -100,6 +103,15 @@ CD.legal = {
         ['h', 'Propriété intellectuelle'],
         ['p', 'Les fiches, exercices, corrigés, textes et illustrations publiés sur CampusDroit sont protégés. Tu peux les utiliser pour tes révisions personnelles ; leur reproduction ou diffusion, même partielle, à d’autres fins demande l’accord de l’éditrice. Les textes officiels cités (lois, décisions de justice) restent libres de réutilisation dans les conditions prévues par la loi.'],
         ['p', 'Police d’écriture : Geist, publiée sous licence SIL Open Font License 1.1.'],
+        ['h', 'Signaler un contenu (droits d’auteur)'],
+        ['p', 'Si tu es titulaire de droits sur un contenu publié sur CampusDroit (par exemple l’auteur d’un cours) et que tu estimes qu’il y est utilisé sans autorisation, écris depuis la page [Aide et avis](#/aide), sujet « Signaler un contenu (droits d’auteur) », en indiquant :'],
+        ['liste', [
+          'le contenu concerné : titre de la fiche ou de l’exercice, et adresse de la page ;',
+          'le droit invoqué et la raison du signalement ;',
+          'ton adresse e-mail, pour que l’éditrice puisse te répondre et te demander les justificatifs utiles (preuve que tu es l’auteur ou que tu représentes le titulaire des droits).',
+        ]],
+        ['p', 'L’éditrice examine chaque signalement. Le contenu peut être retiré temporairement pendant cet examen, puis retiré définitivement ou modifié si le signalement est fondé. Une réponse t’est adressée dans les meilleurs délais.'],
+        ['p', 'Les fiches créées par les étudiants à partir de leurs propres cours restent sur leur appareil : elles ne sont pas publiées sur le site et l’éditrice n’y a pas accès.'],
         ['h', 'Données personnelles'],
         ['p', 'Voir la page [Confidentialité et protection des données](#/confidentialite).'],
       ],
@@ -114,8 +126,19 @@ CD.legal = {
         ['p', 'Le compte est créé et enregistré **sur ton appareil uniquement**. Tu es responsable de ton mot de passe, de l’accès à ton appareil et de tes sauvegardes. Un compte n’est pas synchronisé entre plusieurs appareils.'],
         ['h', 'Contenus pédagogiques'],
         ['p', 'Les contenus sont rédigés avec soin mais peuvent contenir des erreurs ou ne pas être à jour. Ils ne remplacent ni les cours de ton université, ni les textes officiels, ni un conseil juridique. Vérifie les références importantes dans une source officielle (par exemple Légifrance). Les fiches créées automatiquement à partir d’un cours importé sont produites par un programme et doivent être relues.'],
+        ['p', 'Les fiches du site sont rédigées pour CampusDroit. Elles ne sont ni rédigées, ni relues, ni validées par des enseignants ou des universités, même lorsqu’un cours a servi de base de travail, et ne doivent pas être présentées comme telles.'],
         ['h', 'Tes propres contenus'],
-        ['p', 'Les cours que tu importes et les fiches que tu rédiges restent à toi et restent sur ton appareil. N’importe que des documents que tu as le droit d’utiliser, pour ton usage personnel.'],
+        ['p', 'Les cours que tu importes et les fiches que tu rédiges restent sur ton appareil. CampusDroit ne les publie pas, ne les partage avec personne et ne revendique aucun droit sur eux.'],
+        ['liste', [
+          'N’importe que des documents que tu as le droit d’utiliser : tes propres notes, ou des documents obtenus de façon licite, pour ton usage personnel.',
+          'Un support de cours, un diaporama ou un polycopié reste l’œuvre de son auteur. La fiche créée à partir de lui est réservée à ton usage personnel : ne la diffuse pas, ne la publie pas et ne la partage pas sans son autorisation. Citer le nom de l’enseignant ne remplace pas cette autorisation, et la gratuité ou le but pédagogique ne suffisent pas à l’autoriser.',
+          'Les fiches créées avec ton cours sont des aides personnelles à la révision. Elles ne sont ni rédigées ni validées par tes enseignants ou ton université : ne les présente pas comme telles.',
+          'Indique honnêtement les sources de tes fiches (rubrique « Sources du cours », facultative) et n’y attribue pas à quelqu’un un texte qu’il n’a pas écrit.',
+        ]],
+        ['si', 'ia', [
+          ['h', 'Intelligence artificielle'],
+          ['p', 'Un texte produit par l’IA peut contenir des erreurs, des oublis ou des références inexactes. Vérifie chaque article et chaque décision dans une source officielle avant de t’en servir. L’IA est utilisée seulement quand tu cliques sur un bouton qui l’indique.'],
+        ]],
         ['h', 'Formulaire de contact'],
         ['p', 'Le formulaire « Aide et avis » sert à poser une question ou à signaler un problème. N’y écris pas d’informations sensibles (santé, mots de passe…). Les messages abusifs ne reçoivent pas de réponse.'],
         ['si', 'soutien', [

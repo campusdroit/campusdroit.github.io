@@ -132,18 +132,38 @@ const MesCours = {
   /* Construit une fiche complète à partir du texte structuré. Tout vient du cours : rien n’est inventé. */
   fiche(c) { return FicheAuto.construire(c); },
   exercices: f => Entrainement(f),
+  /* Nature du document importé. Les supports de l’enseignant restent son œuvre (art. L. 111-1 et L. 122-4 CPI). */
+  NATURES: { notes: 'Notes personnelles', support: 'Support de cours de l’enseignant', diaporama: 'Diaporama de l’enseignant', polycopie: 'Polycopié', autre: 'Autre document' },
+  enseignant: n => ['support', 'diaporama', 'polycopie'].includes(n),
+  /* Section « Sources et références » d’une fiche personnelle : seulement ce que l’étudiant a indiqué, rien d’inventé. */
+  sources(c, f) {
+    const s = c.src || {}, m = matiere(c.matiere).titre, ens = MesCours.enseignant(s.nature);
+    const travail = [`cours de ${m}`, s.ens && `enseignement de ${s.ens}`, s.etab, s.annee && `année universitaire ${s.annee}`].filter(Boolean).map(esc).join(', ');
+    const na = f.articles?.length || 0, nd = f.arrets?.length || 0;
+    return `<section class="sources-fiche"><h2 id="sources">Sources et références</h2>
+      <p><strong>Source de travail :</strong> ${travail}.${s.nature ? ` Document : ${esc(MesCours.NATURES[s.nature] || '').toLowerCase()}.` : ''}</p>
+      ${s.refs ? `<p><strong>Autres références indiquées :</strong> ${esc(s.refs)}</p>` : ''}
+      ${na + nd ? `<p><strong>Références juridiques officielles :</strong> ${[na && pluriel(na, 'article'), nd && pluriel(nd, 'décision')].filter(Boolean).join(' et ')} cité${na + nd > 1 ? 's' : ''} dans le cours. Ce sont des textes officiels, distincts du cours lui-même : vérifie-les dans une source officielle (Légifrance, EUR-Lex).</p>` : ''}
+      <p>Fiche de travail mise en forme automatiquement à partir du document que tu as fourni, pour ton usage personnel. Elle n’a été ni rédigée ni validée par ton enseignant ou ton établissement.</p>
+      ${ens ? '<div class="gd-enc gd-attention"><strong>Document de ton enseignant</strong><p>Il reste son œuvre, et cette fiche reprend son contenu : garde-la pour toi. Ne la partage pas et ne la publie pas sans son autorisation ; citer son nom ne remplace pas cette autorisation.</p></div>' : ''}</section>`;
+  },
   liste: () => (Donnees.compte() && Donnees.data().cours || []).filter(c => c && /^perso-[\w-]+$/.test(c.id) && typeof c.texte === 'string'),
   charger() { // les fiches personnelles rejoignent les autres fiches le temps de la session
     const l = this.liste(), k = JSON.stringify(l.map(c => [c.id, c.maj])) + (Donnees.compte()?.email || ''); if (k === this.k) return; this.k = k;
-    CD.fiches = CD.fiches.filter(f => !f.perso); CD.exercices = CD.exercices.filter(e => !e.perso); l.forEach(c => { try { const f = this.fiche({ ...c, titre: String(c.titre), matiere: CD.matieres.some(m => m.id === c.matiere) ? c.matiere : CD.matieres[0].id }); CD.fiches.push(f); CD.exercices.push(...this.exercices(f)); } catch (e) { console.error(e); } });
+    CD.fiches = CD.fiches.filter(f => !f.perso); CD.exercices = CD.exercices.filter(e => !e.perso); l.forEach(c => { try { const mat = CD.matieres.some(m => m.id === c.matiere) ? c.matiere : CD.matieres[0].id, f = this.fiche({ ...c, titre: String(c.titre), matiere: mat }); f.sources = this.sources({ ...c, matiere: mat }, f); CD.fiches.push(f); CD.exercices.push(...this.exercices(f)); } catch (e) { console.error(e); } });
   },
 };
 Vues.importer = (id) => {
-  const c = MesCours.liste().find(x => x.id === id) || { titre: '', matiere: '', texte: '' }, l = MesCours.liste();
-  return titre('Importer un cours', 'Ton cours devient une fiche de révision : son plan, ses définitions, ses articles et ses décisions, mis en forme comme les fiches du site. Rien n’est ajouté au cours.', '<a class="btn gris" href="#/mes-cours">← Mes fiches</a>') + `<div class="atelier mc"><section class="carte"><h2>${c.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2><form class="form" data-f="cours" data-id="${c.id || ''}">
+  const c = MesCours.liste().find(x => x.id === id) || { titre: '', matiere: '', texte: '' }, l = MesCours.liste(), s = c.src || {};
+  return titre('Importer un cours', 'Ton cours devient une fiche de révision : son plan, ses définitions, ses articles et ses décisions, mis en forme comme les fiches du site. Rien n’est ajouté au cours, et la fiche reste sur ton appareil, pour ton usage personnel.', '<a class="btn gris" href="#/mes-cours">← Mes fiches</a>') + `<div class="atelier mc"><section class="carte"><h2>${c.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2><form class="form" data-f="cours" data-id="${c.id || ''}">
     <label class="depot">${ic('livre')}<strong>Choisir un document</strong><span>Word (.docx), PDF, .txt ou .md, ou l’enregistrement audio d’un cours</span><input type="file" data-cours accept=".docx,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav"></label><p class="note" role="status" data-cours-etat hidden></p>
     <div class="duo"><label class="champ">Titre de la fiche<input name="titre" required maxlength="120" value="${esc(c.titre)}"></label><label class="champ">Matière<select name="matiere" required>${optsMatieres(c.matiere, 'Choisir', 2)}</select></label></div>
     <label class="champ">Texte du cours<textarea name="texte" rows="16" required minlength="80" placeholder="Colle ton cours ici, ou choisis un document.">${esc(c.texte)}</textarea><small>Mets # devant un titre de partie, ## devant un sous-titre, - devant une puce.</small></label>
+    <details class="mc-sources"${s.ens || s.etab || s.annee || s.nature || s.refs ? ' open' : ''}><summary>Sources du cours (facultatif)</summary><p class="nb" style="text-align:left">Elles s’affichent en bas de la fiche, dans « Sources et références ». N’indique que ce que tu sais : rien n’est complété à ta place.</p>
+      <label class="champ">Nature du document<select name="src_nature"><option value="">Non précisée</option>${Object.entries(MesCours.NATURES).map(([k, t]) => `<option value="${k}" ${k === s.nature ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <p class="note" data-src-alerte ${MesCours.enseignant(s.nature) ? '' : 'hidden'}>Ce document est l’œuvre de ton enseignant. La fiche créée à partir de lui est réservée à ton usage personnel : ne la partage pas et ne la publie pas sans son autorisation.</p>
+      <div class="duo"><label class="champ">Enseignant<input name="src_ens" maxlength="100" value="${esc(s.ens || '')}" placeholder="Nom"></label><label class="champ">Université ou établissement<input name="src_etab" maxlength="120" value="${esc(s.etab || '')}"></label></div>
+      <div class="duo"><label class="champ">Année universitaire<input name="src_annee" maxlength="20" value="${esc(s.annee || '')}" placeholder="2025-2026"></label><label class="champ">Autres références<input name="src_refs" maxlength="200" value="${esc(s.refs || '')}" placeholder="Ouvrage, manuel, séance…"></label></div></details>
     <div class="actions"><button class="btn">${c.id ? 'Enregistrer' : 'Créer la fiche'}</button>${CD.reglages.ia ? '<button type="button" class="btn gris" data-a="cours-ia" title="Ton texte est envoyé à une IA (Anthropic). N’y mets pas de données personnelles.">Clarifier avec l’IA</button>' : ''}${c.id ? `<button type="button" class="btn danger" data-a="cours-suppr" data-id="${c.id}">Supprimer</button>` : ''}</div></form></section>
     <section class="carte form" style="align-content:start"><h2>Mes cours importés</h2>${l.length ? l.map(x => `<div class="lc"><a href="#/fiche/${x.id}"><strong>${esc(x.titre)}</strong><span>${matiere(x.matiere).titre}</span></a><a class="btn gris" href="#/mes-cours/${x.id}">Modifier</a></div>`).join('') : '<p>Aucune fiche pour le moment. Elles apparaîtront ici et dans leur matière.</p>'}<p class="note">Ton document reste sur ton appareil. Vérifie les titres avant de créer la fiche : ils forment le sommaire.</p></section></div>`;
 };
@@ -158,6 +178,6 @@ async function audioCours(f, n) {
   } catch (x) { dit(x.message); } b.disabled = false;
 }
 document.addEventListener('change', async e => {
-  const t = e.target; if (!('cours' in t.dataset) || !t.files[0]) return; const f = t.closest('form'), n = t.files[0]; if (n.type.startsWith('audio/') || /\.(m4a|mp3|wav|aac|ogg|opus|webm)$/i.test(n.name)) { t.value = ''; return audioCours(f, n); }
+  const t = e.target; if (t.name === 'src_nature') { const a = t.form?.querySelector('[data-src-alerte]'); if (a) a.hidden = !MesCours.enseignant(t.value); return; } if (!('cours' in t.dataset) || !t.files[0]) return; const f = t.closest('form'), n = t.files[0]; if (n.type.startsWith('audio/') || /\.(m4a|mp3|wav|aac|ogg|opus|webm)$/i.test(n.name)) { t.value = ''; return audioCours(f, n); }
   const z = $('[data-cours-etat]', f); try { toast('Lecture du document…'); f.texte.value = await Lecture.fichier(n); delete f.dataset.force; if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); const q = FicheAuto.qualite(f.texte.value); z.hidden = false; z.innerHTML = `Texte lu : ${q.mots.toLocaleString('fr-FR')} mots, ${pluriel(q.titres, 'titre')} repéré${q.titres > 1 ? 's' : ''}.` + (q.alertes.length ? `<br><strong>${q.grave ? 'Lecture douteuse' : 'À vérifier'} :</strong> ${q.alertes.map(esc).join(' ')}` : ' Vérifie les titres (#), puis crée la fiche.'); toast(q.grave ? 'Le document semble mal lu : vérifie le texte.' : 'Texte importé. Vérifie les titres, puis crée la fiche.'); } catch (x) { toast(x.message.length < 160 ? x.message : 'Document illisible. Copie son texte, puis colle-le.'); } t.value = '';
 });

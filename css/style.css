@@ -447,3 +447,5 @@ fieldset.groupe-cases{border:0;padding:0;margin:0;min-width:0}fieldset.groupe-ca
 .mp-ajout .actions{margin:0}
 .redac-infos .mp-ajout{flex-basis:100%}
 .mp-ligne{padding-top:12px;margin-top:12px;border-top:1px solid var(--ligne)}
+.mc-sources{border:1px solid var(--ligne);border-radius:12px;padding:10px 14px}.mc-sources summary{cursor:pointer;font-weight:600}.mc-sources[open]{display:grid;gap:12px}
+.sources-fiche{margin-top:30px;border-top:1px solid var(--ligne);padding-top:6px;font-size:14px}
