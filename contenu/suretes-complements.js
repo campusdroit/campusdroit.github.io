@@ -83,7 +83,7 @@ F('suretes-cession-garantie', 'Céder une créance ou une somme en garantie', 13
  ['Comparer avec Dailly', `La cession Dailly (art. L. 313-23 et s. CMF) est réservée à certains cessionnaires et à des créances professionnelles. Elle utilise un bordereau avec mentions obligatoires.
 - Avantage civil : moins de formules.
 - Avantage Dailly : acceptation par le débiteur cédé, garantie du cédant, régime favorable en procédure.
-Un bordereau irrégulier peut parfois valoir cession civile (Com., 16 oct. 2007, n° 06-14.675).`],
+Si le bordereau est irrégulier, l’engagement de payer du débiteur cédé ne vaut pas acceptation Dailly : il peut alors opposer au cessionnaire les exceptions tirées de ses rapports avec le cédant (Com., 16 oct. 2007, n° 06-14.675).`],
  ['Le gage-espèces', `Art. 2374 à 2374-6. Une somme est remise et sa **propriété** transférée.
 - Écrit et remise effective.
 - Libre disposition par le créancier, sauf clause contraire.
@@ -258,7 +258,7 @@ R.arrets([
 ['Com., 19 déc. 2006, n° 05-16.395', 'Cession en garantie', 'Une créance est cédée pour garantir une dette sans utiliser Dailly.', 'Ancien droit : elle vaut nantissement.', 'Solution dépassée par l’art. 2373 C. civ.', 'suretes-cession-garantie'],
 ['Com., 26 mai 2010, n° 09-13.388', 'Cession en garantie', 'Une cession civile de créance est encore utilisée comme sûreté.', 'La chambre commerciale confirme la requalification en nantissement.', 'Même dépassement par la réforme de 2021.', 'suretes-cession-garantie'],
 ['Com., 6 févr. 2007, n° 05-16.649', 'Gage-espèces', 'Une somme est remise à un créancier à titre de garantie.', 'Le mécanisme est admis avant sa consécration légale, selon le cours.', 'Aujourd’hui : art. 2374 et s. C. civ.', 'suretes-cession-garantie'],
-['Com., 16 oct. 2007, n° 06-14.675', 'Dailly irrégulier', 'Un bordereau Dailly ne contient pas toutes les mentions nécessaires.', 'Il peut valoir cession civile si ses conditions sont réunies.', 'Conversion de l’acte, utile en cas pratique.', 'suretes-cession-garantie'],
+['Com., 16 oct. 2007, n° 06-14.675', 'Dailly irrégulier', 'Un bordereau Dailly ne contient pas toutes les mentions obligatoires ; le débiteur cédé a pourtant déclaré accepter la cession.', 'Avec un bordereau irrégulier, l’engagement de payer du débiteur cédé ne vaut pas acceptation Dailly : il peut opposer au cessionnaire ses exceptions contre le cédant.', 'Le formalisme du bordereau conditionne les avantages de la cession Dailly.', 'suretes-cession-garantie'],
 ['Com., 22 janv. 2020, n° 18-21.647', 'Nantissement de compte', 'Une banque isole le solde d’un compte nanti après l’ouverture d’une procédure.', 'Elle ne peut pas bloquer ainsi la trésorerie pendant la période d’observation.', 'Limite du nantissement de compte.', 'suretes-effets-nantissement', 'Référence ajoutée d’après la solution évoquée en cours. À relire.'],
 ]);
 })();
