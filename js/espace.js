@@ -19,7 +19,7 @@ const Espace = (() => {
   const court = (t, n = 34) => t.length > n ? t.slice(0, n - 1) + '…' : t;
   const sansAccent = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’]/g, "'").toLowerCase();
   const fen = id => E.fen.find(f => f.id === id);
-  const TYPES = [[/^#\/redaction\//, 'Ma fiche', 'redac'], [/^#\/fiche\/perso-/, 'Mon cours', 'cours'], [/^#\/fiche\//, 'Fiche', 'fiche'], [/^#\/exercice\//, 'Exercice', 'ex'], [/^#\/methode/, 'Méthode', 'meth'], [/^#\/jurisprudence/, 'Décisions', 'juris'], [/^#\/matiere\//, 'Matière', 'mat'], [/^#\/mes-cours/, 'Mes fiches', 'redac']];
+  const TYPES = [[/^#\/document\//, 'Mon cours', 'cours'], [/^#\/redaction\//, 'Ma fiche', 'redac'], [/^#\/fiche\/perso-/, 'Mon cours', 'cours'], [/^#\/fiche\//, 'Fiche', 'fiche'], [/^#\/exercice\//, 'Exercice', 'ex'], [/^#\/methode/, 'Méthode', 'meth'], [/^#\/jurisprudence/, 'Décisions', 'juris'], [/^#\/matiere\//, 'Matière', 'mat'], [/^#\/mes-cours/, 'Mes fiches', 'redac']];
   const type = h => TYPES.find(t => t[0].test(h)) || [null, 'Page', 'page'];
 
   /* ---------- État mémorisé ---------- */

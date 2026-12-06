@@ -13,14 +13,14 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.6',
+  version: '1.7',
   maj: '6 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
     ['debuter', 'Bien démarrer', 'Présentation, compte, navigation'],
     ['reviser', 'Réviser avec les fiches', 'Fiches, carnet, matières, parcours'],
-    ['creer', 'Créer tes fiches', 'Import de cours, rédaction'],
+    ['creer', 'Créer tes fiches', 'Import de cours, cours importés, rédaction'],
     ['espace', 'Espace de travail', 'Plusieurs documents côte à côte'],
     ['progresser', 'S’entraîner et progresser', 'Exercices, résultats'],
     ['ressources', 'Ressources juridiques', 'Jurisprudence, lexique, méthodes'],
@@ -285,6 +285,38 @@ CD.guide = {
         ['p', 'N’importe que des documents que tu as le droit d’utiliser : tes propres notes, ou des documents obtenus de façon licite. Un **support de cours, un diaporama ou un polycopié** reste l’œuvre de ton enseignant : la fiche créée à partir de lui est réservée à **ton usage personnel**. Quand tu choisis l’une de ces natures de document, un rappel s’affiche.'],
         ['attention', 'Ne partage pas et ne publie pas une fiche tirée du support d’un enseignant sans son autorisation. Citer son nom ne remplace pas cette autorisation. Voir aussi les **Conditions d’utilisation**, en bas de chaque page.'],
         ['conseil', 'Ton document reste sur ton appareil : il n’est envoyé nulle part. Pour corriger le texte plus tard, ouvre **Mes fiches** et touche **Modifier le cours** sous la fiche : elle est recalculée automatiquement.'],
+      ],
+    },
+    {
+      id: 'cours-importes', cat: 'creer', titre: 'Mes cours importés : lire et annoter',
+      resume: 'Garder tes cours originaux, les lire en PDF, les surligner et écrire dessus.',
+      blocs: [
+        ['ou', 'Menu **Mes fiches**, onglet **Mes cours importés**.'],
+        ['p', '**Mes fiches** contient les fiches de révision, créées par toi ou tirées de tes cours. **Mes cours importés** contient tes documents d’origine, tels que tu les as importés. Les deux sont reliés : une fiche tirée d’un cours affiche une carte **Cours original**, et le cours affiche **Voir la fiche**.'],
+        ['h', 'Ajouter un cours'],
+        ['etapes', [
+          'Touche **Ajouter un cours** et choisis un fichier : **PDF, Word (.docx ou .doc), .md ou .txt**.',
+          'Un document Word, .md ou .txt est converti en PDF pour la lecture. Le fichier d’origine est gardé : **Fichier original** le télécharge.',
+          'Quand tu crées une fiche à partir d’un cours, la case **Conserver aussi le document original** (cochée par défaut) le range ici en même temps.',
+        ]],
+        ['p', 'Les cours sont classés par matière. Tu peux les **trier**, les **chercher**, les **renommer** ou les **supprimer** (une confirmation est demandée). Ils apparaissent aussi dans la recherche du site.'],
+        ['h', 'Lire un cours'],
+        ['liste', [
+          'Toutes les pages défilent dans CampusDroit, sans ouvrir d’autre fenêtre.',
+          '**‹ ›** ou le numéro de page pour aller directement à une page ; **− +** pour zoomer, **100 %** pour revenir à la largeur de l’écran.',
+          'Tu reprends ta lecture à la page où tu t’étais arrêté.',
+        ]],
+        ['h', 'Annoter'],
+        ['etapes', [
+          'Choisis un outil : **Surligner**, **Écrire** (à main levée, au doigt ou au stylet), **Souligner**, **Entourer**, **Texte** ou **Commentaire**.',
+          'Choisis une **couleur** et une **épaisseur**, puis trace sur la page.',
+          '**Gomme** efface une annotation ; **Annuler** revient en arrière. Avec **Lire**, touche une annotation pour changer sa couleur, la modifier ou la supprimer.',
+          '**+ Page de notes** ajoute une page vierge lignée après la page affichée : écris ou dessine dessus.',
+          '**Commentaires** liste tes commentaires et tes textes, page par page.',
+        ]],
+        ['p', 'Tout s’enregistre automatiquement. Ton document d’origine n’est jamais modifié : tes annotations sont gardées à part, dans ton compte.'],
+        ['conseil', 'Sur iPad ou téléphone, quand un outil d’écriture est choisi, le doigt dessine. Choisis **Lire** pour faire défiler les pages.'],
+        ['attention', 'Tes cours restent dans ce navigateur. Pour les retrouver sur un autre appareil, coche **Inclure aussi les fichiers de mes cours importés** quand tu télécharges ta [[sauvegarde|sauvegarde]]. Tes annotations y sont toujours incluses.'],
       ],
     },
     {
@@ -592,7 +624,7 @@ CD.guide = {
         ['etapes', [
           'Sur le nouvel appareil (ou le nouveau navigateur), ouvre CampusDroit et **crée un compte**.',
           'Ouvre **Paramètres → Mes données**, touche **Importer une sauvegarde** et choisis ton fichier .json.',
-          'Tu retrouves tes fiches, tes notes, tes résultats et ton planning, mais aussi tes surlignages, tes positions de lecture, ton glossaire et tes cartes, tes erreurs, ton programme, tes synthèses, l’historique de tes fiches et les fiches supprimées récemment.',
+          'Tu retrouves tes fiches, tes notes, tes résultats et ton planning, mais aussi tes surlignages, tes positions de lecture, ton glossaire et tes cartes, tes erreurs, ton programme, tes synthèses, l’historique de tes fiches et les fiches supprimées récemment. Tes annotations sur tes cours importés sont toujours incluses ; leurs fichiers aussi si tu coches la case proposée.',
         ]],
         ['conseil', 'Le fichier de sauvegarde contient tes données personnelles : ne le partage pas.'],
       ],

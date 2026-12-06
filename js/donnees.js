@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '', corbeille: [] });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '', corbeille: [], docs: [] });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -106,7 +106,7 @@ const Donnees = (() => {
   }
   function supprimerCompte() {
     const s = session(), c = lire('comptes', {}); delete c[s];
-    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:', 'espace:'].forEach(k => localStorage.removeItem(CLE + k + s)); deconnecter();
+    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:', 'espace:'].forEach(k => localStorage.removeItem(CLE + k + s)); if (typeof Docs === 'object') Docs.purger(s); deconnecter();
   }
   /* Vérifie une sauvegarde avant de toucher aux données. Renvoie les données nettoyées. */
   function verifierSauvegarde(obj) {
@@ -133,6 +133,8 @@ const Donnees = (() => {
     d.redigees = d.redigees.filter(redacOk).map(redac);
     d.corbeille = d.corbeille.filter(f => redacOk(f) && +f.sup > Date.now() - 30 * 864e5).map(redac).slice(0, 20);
     if (!('corbeille' in s)) d.corbeille = data().corbeille || [];
+    /* Cours importés : seulement leurs informations ici ; fichiers et annotations sont dans IndexedDB (js/docs.js) */
+    d.docs = 'docs' in s ? d.docs.filter(x => objet(x) && /^doc-[a-z0-9]+$/.test(x.id)).slice(0, 500).map(x => ({ id: x.id, titre: String(x.titre || 'Cours sans titre').slice(0, 120), nom: String(x.nom || '').slice(0, 160), type: ['pdf', 'docx', 'doc', 'md', 'txt'].includes(x.type) ? x.type : 'pdf', taille: Math.max(0, +x.taille || 0), date: +x.date || Date.now(), cours: /^perso-[\w-]+$/.test(x.cours) ? x.cours : '', matiere: connue(x.matiere) ? x.matiere : '', ...(x.pages && { pages: Math.max(0, +x.pages | 0) }), ...(x.conv && { conv: 1 }) })) : data().docs || [];
     if (!('redigees' in s)) d.redigees = data().redigees || []; // une ancienne sauvegarde ne fait pas disparaître les fiches rédigées
     const txt = (x, n) => String(x ?? '').slice(0, n), liste = x => Array.isArray(x) ? x.map(y => txt(y, 600)).slice(0, 20) : [];
     d.fautes = d.fautes.filter(objet).map(f => ({ id: id(f.id), ex: id(f.ex), cle: txt(f.cle, 100), fiche: id(f.fiche), matiere: id(f.matiere), type: ['qcm', 'examen', 'redac'].includes(f.type) ? f.type : 'qcm', qt: txt(f.qt, 600), ch: liste(f.ch), bon: liste(f.bon), expl: txt(f.expl, 900), date: +f.date || Date.now(), n: Math.max(1, +f.n || 1), fait: +f.fait || 0, ...(f.note && { note: txt(f.note, 1000) }) })).filter(f => f.id);
@@ -147,7 +149,7 @@ const Donnees = (() => {
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }
-  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, redigees: (d.redigees || []).length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
+  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, redigees: (d.redigees || []).length, docs: (d.docs || []).length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
   function importer(d) { if (!ecrire('donnees:' + session(), d)) throw Error('La mémoire du navigateur est pleine. Rien n’a été remplacé.'); cache = null; }
   /* Demande au navigateur de ne pas effacer ces données quand il manque de place. */
   const proteger = () => navigator.storage?.persist?.().catch(() => false);

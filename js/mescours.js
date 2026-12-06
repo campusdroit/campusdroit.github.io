@@ -23,6 +23,26 @@ const Lecture = {
     const styles = items.some(i => i.niv), gras = items.filter(i => i.gras).length < items.length * .25;
     return items.map(i => i.tr || (i.niv ? '#'.repeat(i.niv) + ' ' + i.nu : i.gras && gras && !i.li ? (styles ? '###### ' : '# ') + i.nu : i.li ? '- ' + i.t : i.t)).join('\n');
   },
+  /* Ancien format Word (.doc, Word 97 à 2003) : fichier composé, texte rangé dans la table des morceaux (« piece table »). */
+  doc(buf) {
+    const b = new Uint8Array(buf), v = new DataView(buf), non = () => Error('Ce document Word (.doc) est illisible. Enregistre-le au format .docx ou PDF depuis Word.');
+    if (v.getUint32(0, true) !== 0xe011cfd0) throw non();
+    const sec = 1 << v.getUint16(30, true), mini = 1 << v.getUint16(32, true), off = s => 512 + s * sec, nfat = v.getUint32(44, true), dir0 = v.getUint32(48, true), mini0 = v.getUint32(60, true);
+    const fat = []; for (let i = 0; i < Math.min(nfat, 109); i++) { const s = v.getUint32(76 + i * 4, true); for (let j = 0; j < sec / 4; j++) fat.push(v.getUint32(off(s) + j * 4, true)); }
+    const chaine = (s, t) => { const l = []; while (s < 0xfffffffa && l.length < 1e6) { l.push(s); s = t[s]; } return l; };
+    const lire = (s, n) => { const o = new Uint8Array(n); let p = 0; for (const x of chaine(s, fat)) { if (p >= n) break; o.set(b.subarray(off(x), off(x) + Math.min(sec, n - p)), p); p += sec; } return o; };
+    const dir = chaine(dir0, fat).flatMap(s => Array.from({ length: sec / 128 }, (_, i) => off(s) + i * 128)).map(o => ({ nom: new TextDecoder('utf-16le').decode(b.subarray(o, o + Math.max(0, v.getUint16(o + 64, true) - 2))), deb: v.getUint32(o + 116, true), n: v.getUint32(o + 120, true) }));
+    const racine = dir[0], minif = [], ms = lire(racine.deb, racine.n);
+    for (const s of chaine(mini0, fat)) for (let j = 0; j < sec / 4; j++) minif.push(v.getUint32(off(s) + j * 4, true));
+    const flux = nom => { const e = dir.find(x => x.nom === nom); if (!e) throw non(); if (e.n >= 4096) return lire(e.deb, e.n); const o = new Uint8Array(e.n); let p = 0; for (const x of chaine(e.deb, minif)) { o.set(ms.subarray(x * mini, x * mini + Math.min(mini, e.n - p)), p); p += mini; if (p >= e.n) break; } return o; };
+    const wd = flux('WordDocument'), w = new DataView(wd.buffer), tbl = flux(w.getUint16(10, true) & 0x200 ? '1Table' : '0Table'), t = new DataView(tbl.buffer);
+    let p = w.getUint32(0x1a2, true); const fin = p + w.getUint32(0x1a6, true);
+    while (p < fin && tbl[p] === 1) p += 3 + t.getUint16(p + 1, true);
+    if (tbl[p] !== 2) throw non(); const lg = t.getUint32(p + 1, true), n = (lg - 4) / 12, cp = i => t.getUint32(p + 5 + i * 4, true); let txt = '';
+    for (let i = 0; i < n; i++) { const pcd = p + 5 + (n + 1) * 4 + i * 8, fc = t.getUint32(pcd + 2, true), nb = cp(i + 1) - cp(i);
+      txt += fc & 0x40000000 ? new TextDecoder('windows-1252').decode(wd.subarray((fc & 0x3fffffff) / 2, (fc & 0x3fffffff) / 2 + nb)) : new TextDecoder('utf-16le').decode(wd.subarray(fc, fc + nb * 2)); }
+    return txt.replace(/\r/g, '\n').replace(/[\x07]/g, ' | ').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').replace(/\u0013[^\u0014\u0015]*\u0014?|\u0015/g, '');
+  },
   /* Texte d’un PDF : on décompresse chaque page et on traduit ses polices. Un PDF scanné ne contient pas de texte. */
   async pdf(buf) {
     const lat = u => { let r = ''; for (let i = 0; i < u.length; i += 8192) r += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return r; }, b = new Uint8Array(buf), s = lat(b), O = {}, oct = x => Uint8Array.from(x, c => c.charCodeAt(0) & 255);
@@ -77,8 +97,8 @@ const Lecture = {
   },
   async fichier(f) {
     if (f.size > 25e6) throw Error('Ce fichier dépasse 25 Mo. Découpe-le par chapitre.');
-    const n = f.name.toLowerCase(), t = n.endsWith('.docx') ? await this.docx(await f.arrayBuffer()) : n.endsWith('.pdf') ? await this.pdf(await f.arrayBuffer()) : /\.(txt|md)$/.test(n) ? await f.text() : null;
-    if (t === null) throw Error('Format non lu. Utilise un fichier .docx, .pdf, .txt ou .md, ou colle ton texte.');
+    const n = f.name.toLowerCase(), t = n.endsWith('.docx') ? await this.docx(await f.arrayBuffer()) : n.endsWith('.doc') ? this.doc(await f.arrayBuffer()) : n.endsWith('.pdf') ? await this.pdf(await f.arrayBuffer()) : /\.(txt|md)$/.test(n) ? await f.text() : null;
+    if (t === null) throw Error('Format non lu. Utilise un fichier .docx, .doc, .pdf, .txt ou .md, ou colle ton texte.');
     if (t.replace(/\s/g, '').length < 80) throw Error('Aucun texte trouvé. Si c’est un document scanné, copie son texte à la main.');
     return this.structurer(t);
   },
@@ -156,7 +176,8 @@ const MesCours = {
 Vues.importer = (id) => {
   const c = MesCours.liste().find(x => x.id === id) || { titre: '', matiere: '', texte: '' }, l = MesCours.liste(), s = c.src || {};
   return titre('Importer un cours', 'Ton cours devient une fiche de révision : son plan, ses définitions, ses articles et ses décisions, mis en forme comme les fiches du site. Rien n’est ajouté au cours, et la fiche reste sur ton appareil, pour ton usage personnel.', '<a class="btn gris" href="#/mes-cours">← Mes fiches</a>') + `<div class="atelier mc"><section class="carte"><h2>${c.id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h2><form class="form" data-f="cours" data-id="${c.id || ''}">
-    <label class="depot">${ic('livre')}<strong>Choisir un document</strong><span>Word (.docx), PDF, .txt ou .md, ou l’enregistrement audio d’un cours</span><input type="file" data-cours accept=".docx,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav"></label><p class="note" role="status" data-cours-etat hidden></p>
+    <label class="depot">${ic('livre')}<strong>Choisir un document</strong><span>Word (.docx ou .doc), PDF, .txt ou .md, ou l’enregistrement audio d’un cours</span><input type="file" data-cours accept=".docx,.doc,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav"></label><p class="note" role="status" data-cours-etat hidden></p>
+    <label class="case" data-garder hidden><input type="checkbox" name="garder" checked> <span>Conserver aussi le document original dans <b>Mes cours importés</b>, pour le lire, le surligner et l’annoter</span></label>
     <div class="duo"><label class="champ">Titre de la fiche<input name="titre" required maxlength="120" value="${esc(c.titre)}"></label><label class="champ">Matière<select name="matiere" required>${optsMatieres(c.matiere, 'Choisir', 2)}</select></label></div>
     <label class="champ">Texte du cours<textarea name="texte" rows="16" required minlength="80" placeholder="Colle ton cours ici, ou choisis un document.">${esc(c.texte)}</textarea><small>Mets # devant un titre de partie, ## devant un sous-titre, - devant une puce.</small></label>
     <details class="mc-sources"${s.ens || s.etab || s.annee || s.nature || s.refs ? ' open' : ''}><summary>Sources du cours (facultatif)</summary><p class="nb" style="text-align:left">Elles s’affichent en bas de la fiche, dans « Sources et références ». N’indique que ce que tu sais : rien n’est complété à ta place.</p>
@@ -179,5 +200,5 @@ async function audioCours(f, n) {
 }
 document.addEventListener('change', async e => {
   const t = e.target; if (t.name === 'src_nature') { const a = t.form?.querySelector('[data-src-alerte]'); if (a) a.hidden = !MesCours.enseignant(t.value); return; } if (!('cours' in t.dataset) || !t.files[0]) return; const f = t.closest('form'), n = t.files[0]; if (n.type.startsWith('audio/') || /\.(m4a|mp3|wav|aac|ogg|opus|webm)$/i.test(n.name)) { t.value = ''; return audioCours(f, n); }
-  const z = $('[data-cours-etat]', f); try { toast('Lecture du document…'); f.texte.value = await Lecture.fichier(n); delete f.dataset.force; if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); const q = FicheAuto.qualite(f.texte.value); z.hidden = false; z.innerHTML = `Texte lu : ${q.mots.toLocaleString('fr-FR')} mots, ${pluriel(q.titres, 'titre')} repéré${q.titres > 1 ? 's' : ''}.` + (q.alertes.length ? `<br><strong>${q.grave ? 'Lecture douteuse' : 'À vérifier'} :</strong> ${q.alertes.map(esc).join(' ')}` : ' Vérifie les titres (#), puis crée la fiche.'); toast(q.grave ? 'Le document semble mal lu : vérifie le texte.' : 'Texte importé. Vérifie les titres, puis crée la fiche.'); } catch (x) { toast(x.message.length < 160 ? x.message : 'Document illisible. Copie son texte, puis colle-le.'); } t.value = '';
+  const z = $('[data-cours-etat]', f); try { toast('Lecture du document…'); f.texte.value = await Lecture.fichier(n); f._fichier = Donnees.compte() ? n : null; const g = $('[data-garder]', f); if (g) g.hidden = !f._fichier; delete f.dataset.force; if (!f.titre.value) f.titre.value = n.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' '); const q = FicheAuto.qualite(f.texte.value); z.hidden = false; z.innerHTML = `Texte lu : ${q.mots.toLocaleString('fr-FR')} mots, ${pluriel(q.titres, 'titre')} repéré${q.titres > 1 ? 's' : ''}.` + (q.alertes.length ? `<br><strong>${q.grave ? 'Lecture douteuse' : 'À vérifier'} :</strong> ${q.alertes.map(esc).join(' ')}` : ' Vérifie les titres (#), puis crée la fiche.'); toast(q.grave ? 'Le document semble mal lu : vérifie le texte.' : 'Texte importé. Vérifie les titres, puis crée la fiche.'); } catch (x) { toast(x.message.length < 160 ? x.message : 'Document illisible. Copie son texte, puis colle-le.'); } t.value = '';
 });

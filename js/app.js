@@ -12,7 +12,7 @@ const App = (() => {
     ['Organisation', [['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances']]],
   ];
   const NAV = [...GROUPES.flatMap(g => g[1]), ['parametres', 'parametres', 'Paramètres']], cleNav = h => h || 'accueil';
-  const PARENT = { arret: 'jurisprudence', redaction: 'mes-cours', methode: 'methodes', explication: 'mes-cours', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices' };
+  const PARENT = { document: 'mes-cours', arret: 'jurisprudence', redaction: 'mes-cours', methode: 'methodes', explication: 'mes-cours', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices' };
   const MENU = 'campusdroit:menu', groupesOuverts = () => { try { return JSON.parse(localStorage.getItem(MENU)) || { Réviser: 1 }; } catch { return { Réviser: 1 }; } };
   const lienNav = ([i, h, t], fermer) => `<a href="#/${h}" data-nav="${cleNav(h)}" ${fermer ? 'data-a="fermer"' : ''}>${ic(i)}${t}</a>`;
   function menuLateral() {
@@ -70,12 +70,12 @@ const App = (() => {
     if (p === 'guide') Guide.ouvrirFaq();
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
-    Progres.apresRendu(p, id);
+    Progres.apresRendu(p, id); if (p === 'document') Docs.monter(id);
     if (['fiche', 'exercice', 'examen'].includes(p)) Abrev.developper();
     Annot.appliquer();
     Nav.apres(neuf);
   }
-  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...(Donnees.compte() ? Carnet.recherche() : []), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
+  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...(Donnees.compte() ? Docs.recherche() : []), ...(Donnees.compte() ? Carnet.recherche() : []), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
   function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
   function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   function parent() { // rubrique de secours quand il n’y a pas d’écran précédent
@@ -91,8 +91,8 @@ const App = (() => {
       const B = ex().bareme, t = B.reduce((s, x) => s + x.points, 0), p = B.reduce((s, x, i) => s + x.points * (Etat.notes[i] || 0), 0);
       $('#total').textContent = note(p / t * 100); const s = $('[data-a=enregistrer]'); s.dataset.score = p / t * 100; s.disabled = Object.keys(Etat.notes).length < B.length;
   }
-  let aImporter = null;
-  const contenuDe = s => [['résultat', s.resultats], ['fiche suivie', s.fiches, 'fiches suivies'], ['copie', s.copies], ['cours importé', s.cours, 'cours importés'], ['fiche rédigée', s.redigees, 'fiches rédigées'], ['événement', s.agenda]].filter(x => x[1]).map(([m, n, p]) => pluriel(n, m, p)).concat(s.temps >= 60 ? duree(s.temps) + ' de révision' : []).join(', ') || 'aucune donnée';
+  let aImporter = null, aDocs = null;
+  const contenuDe = s => [['résultat', s.resultats], ['fiche suivie', s.fiches, 'fiches suivies'], ['copie', s.copies], ['cours importé', s.cours, 'cours importés'], ['fiche rédigée', s.redigees, 'fiches rédigées'], ['cours importé', s.docs, 'cours importés'], ['événement', s.agenda]].filter(x => x[1]).map(([m, n, p]) => pluriel(n, m, p)).concat(s.temps >= 60 ? duree(s.temps) + ' de révision' : []).join(', ') || 'aucune donnée';
   function confirmerImport(date) {
     const q = date && !isNaN(new Date(date)) ? ' du ' + dateFr(date, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     dialogue(`<h2>Importer cette sauvegarde ?</h2><p>Sauvegarde${q} : ${contenuDe(Donnees.resume(aImporter))}.</p><p style="margin-top:9px">Elle remplacera ce qui est dans ton compte ici : ${contenuDe(Donnees.resume(Donnees.data()))}.</p><div class="actions" style="margin-top:20px"><button class="btn" data-a="importer-oui">Remplacer mes données</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
@@ -133,7 +133,13 @@ const App = (() => {
     },
     'evt-suppr'(b) { Donnees.maj(d => { d.agenda = d.agenda.filter(e => e.id !== b.dataset.id); }); $('#dlg').close(); rendre(); toast('Événement supprimé'); },
     exporter() {
-      Minuteur.solder(); Fichier.enregistrer(new Blob([JSON.stringify({ application: 'CampusDroit', date: new Date().toISOString(), donnees: Donnees.data() })], { type: 'application/json' }), `campusdroit-${Donnees.jour(new Date())}.json`, 'Sauvegarde CampusDroit');
+      if (Docs.liste().length) return dialogue(`<h2>Télécharger une sauvegarde</h2><p>Tes annotations et tes pages de notes sur tes cours importés sont toujours incluses.</p><label class="case" style="margin-top:12px"><input type="checkbox" data-docs-orig> <span>Inclure aussi les fichiers de mes cours importés (${Docs.taille(Docs.tailleTotale())}). La sauvegarde sera plus lourde, mais tu retrouveras tes cours sur un autre appareil.</span></label><div class="actions" style="margin-top:18px"><button class="btn" data-a="exporter-go">Télécharger</button><button class="btn gris" data-a="fermer">Annuler</button></div>`);
+      A['exporter-go']();
+    },
+    async 'exporter-go'() {
+      const inclure = !!$('[data-docs-orig]')?.checked; if ($('#dlg')?.open) $('#dlg').close(); Minuteur.solder(); if (inclure) toast('Préparation de la sauvegarde…');
+      let documents = null; try { documents = await Docs.sauvegarde(inclure); } catch (e) { toast('Les documents n’ont pas pu être lus : ' + e.message); }
+      Fichier.enregistrer(new Blob([JSON.stringify({ application: 'CampusDroit', date: new Date().toISOString(), donnees: Donnees.data(), ...(documents && { documents }) })], { type: 'application/json' }), `campusdroit-${Donnees.jour(new Date())}.json`, 'Sauvegarde CampusDroit');
       Donnees.maj(d => { d.sauvegarde = Date.now(); }); rendre(); toast('Sauvegarde téléchargée. Garde ce fichier.');
     },
     'cours-suppr'(b) { dialogue(`<h2>Supprimer cette fiche ?</h2><p>Elle sera effacée de cet appareil. Ton document d’origine n’est pas touché.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="cours-suppr-oui" data-id="${esc(b.dataset.id)}">Supprimer la fiche</button><button class="btn gris" data-a="fermer">Annuler</button></div>`); },
@@ -150,7 +156,7 @@ const App = (() => {
       b.disabled = true; try { const x = await Textes.charger(b.dataset.id); b.closest('.actions').insertAdjacentHTML('afterend', htmlArret(x)); b.textContent = 'Masquer l’arrêt'; } catch (e) { toast(e.message); } b.disabled = false;
     },
     async 'texte-article'(b) { b.disabled = true; try { const x = await Textes.charger('a-' + b.dataset.id); b.closest('[data-loi]').innerHTML = x.html; } catch (e) { b.disabled = false; toast(e.message); } },
-    'importer-oui'() { $('#dlg').close(); if (!aImporter) return; try { Donnees.importer(aImporter); aImporter = null; rendre(); toast('Sauvegarde importée'); } catch (e) { toast(e.message); } },
+    'importer-oui'() { $('#dlg').close(); if (!aImporter) return; try { Donnees.importer(aImporter); aImporter = null; const docs = aDocs; aDocs = null; Docs.restaurer(docs).catch(e => toast('Annotations des cours importés non restaurées : ' + e.message)).finally(rendre); rendre(); toast('Sauvegarde importée'); } catch (e) { toast(e.message); } },
     installer: () => Installer.installer(),
     'choisir-import'() { $('[data-import]').click(); },
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
@@ -171,6 +177,8 @@ const App = (() => {
       const id = f.dataset.id || 'perso-' + Date.now().toString(36), src = Object.fromEntries(['ens', 'etab', 'annee', 'nature', 'refs'].map(k => [k, String(v['src_' + k] || '').replace(/\s+/g, ' ').trim().slice(0, 200)]).filter(([k, x]) => x && (k !== 'nature' || x in MesCours.NATURES))), l = { id, titre: v.titre.trim(), matiere: v.matiere, texte, maj: Date.now(), ...(Object.keys(src).length && { src }) };
       if (texte.length + JSON.stringify(Donnees.data().cours || []).length > 3e6) throw Error('La mémoire de ton navigateur est presque pleine. Retire une ancienne fiche ou découpe ce cours.');
       Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== id).concat(l); }); location.hash = '#/fiche/' + id; toast(f.dataset.id ? 'Fiche mise à jour' : 'Fiche créée');
+      const doc = f._fichier; f._fichier = null; // le document original rejoint Mes cours importés, sans changer la création de la fiche
+      if (doc && v.garder) Docs.ajouter(doc, { cours: id, titre: l.titre, matiere: l.matiere }).then(() => { toast('Document original conservé dans Mes cours importés'); if (location.hash === '#/fiche/' + id) rendre(); }).catch(e => toast('Document original non conservé : ' + e.message));
     },
     libre(v) { Minuteur.choisir('libre', Math.round(+v.min)); rendre(); },
     evt(v, f) { if (v.fin <= v.debut) throw Error('L’heure de fin doit être après l’heure de début.'); const id = f.dataset.id; Donnees.maj(d => { const old = d.agenda.find(e => e.id === id) || {}; d.agenda = d.agenda.filter(e => e.id !== id); d.agenda.push({ ...old, ...v, matiere: v.matiere ?? old.matiere, id: id || 'e' + Date.now() }); }); $('#dlg').close(); rendre(); toast('Événement enregistré'); },
@@ -198,7 +206,7 @@ const App = (() => {
     if (t.dataset.periode) { Etat.per[t.dataset.periode] = +t.value; Vues.remplirAccueil(); }
     if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); const { id } = route(); location.hash = `#/${p}${id ? '/' + id : ''}?${q}`; }
     if ('mnMat' in t.dataset) { Minuteur.solder(); Minuteur.poser({ ...Minuteur.etat(), matiere: t.value }); }
-    if ('import' in t.dataset && t.files[0]) t.files[0].text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); confirmerImport(o.date); }).catch(e => toast(e.message)).finally(() => { t.value = ''; });
+    if ('import' in t.dataset && t.files[0]) t.files[0].text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); aDocs = o.documents || null; confirmerImport(o.date); }).catch(e => toast(e.message)).finally(() => { t.value = ''; });
   });
   document.addEventListener('input', ev => {
     const t = ev.target;
