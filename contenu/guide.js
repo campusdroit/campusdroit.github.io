@@ -13,8 +13,8 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.4',
-  maj: '5 décembre 2026',
+  version: '1.5',
+  maj: '6 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
@@ -91,6 +91,7 @@ CD.guide = {
           '**Organisation** : Planning, Minuteur, Performances.',
         ]],
         ['p', '**Paramètres** se trouve tout en bas du menu. Le groupe de la page ouverte est toujours déplié.'],
+        ['astuce', 'Touche le **logo CampusDroit**, en haut à gauche, pour revenir au tableau de bord en repartant de zéro : le bouton Retour ne ramène plus aux pages ouvertes avant. Pour garder ton historique, utilise plutôt **Tableau de bord** dans le menu ou **Accueil** sur téléphone.'],
         ['p', 'Sur téléphone, une barre en bas de l’écran donne accès à **Accueil, Matières, Fiches, Exercices**, et le bouton **Plus** ouvre le reste du menu.'],
         ['img', 'mobile-accueil', 'Sur téléphone : la barre de navigation en bas de l’écran.', 'mobile'],
         ['h', 'La barre du haut'],
@@ -136,6 +137,14 @@ CD.guide = {
         ]],
         ['conseil', 'Le parcours change seulement l’ordre et les conseils. Il ne cache aucun contenu et ne touche pas à tes données : tes cours importés, tes fiches, tes notes, tes résultats et ton planning restent en place.'],
         ['p', 'Les matières marquées **Contenu à venir** n’ont pas encore de fiches.'],
+        ['h', 'Créer tes propres matières'],
+        ['p', 'Une matière manque ? Crée-la pour y ranger tes fiches, tes cours importés et ton glossaire.'],
+        ['etapes', [
+          'Dans n’importe quel menu **Matière** (import d’un cours, rédaction d’une fiche, glossaire…), choisis **+ Ajouter une matière**, écris son nom, puis touche **Ajouter**. Tu peux aussi aller en bas de la page Matières, section **Mes matières personnelles**.',
+          'La matière apparaît dans le groupe **Mes matières** de tous les menus, et sur la page Matières.',
+          'Pour la renommer ou la supprimer, touche **Gérer mes matières** en bas de la page Matières.',
+        ]],
+        ['conseil', 'Supprimer une matière n’efface rien : CampusDroit te demande où ranger ses fiches, ses cours et ses notions. Tes matières personnelles sont enregistrées dans ton compte et incluses dans ta sauvegarde. Elles ne modifient ni ton parcours ni les matières du site.'],
       ],
     },
     {
@@ -203,7 +212,8 @@ CD.guide = {
         ['etapes', [
           'Touche **Choisir un document** : Word (.docx), PDF, .txt ou .md, ou l’enregistrement audio d’un cours. Tu peux aussi coller directement ton texte dans **Texte du cours**.',
           'Un message indique combien de mots et de titres ont été lus, et signale un éventuel problème de lecture.',
-          'Donne un **titre** à la fiche et choisis sa **matière**.',
+          'Donne un **titre** à la fiche et choisis sa **matière** (ou crée-la avec **+ Ajouter une matière**).',
+          'Si tu le souhaites, ouvre **Sources du cours (facultatif)** : nature du document, enseignant, établissement, année universitaire, autres références.',
           'Vérifie le texte, surtout les **titres** : ils forment le plan de la fiche. Mets **#** devant un titre de partie, **##** devant un sous-titre, **-** devant une puce.',
           'Touche **Créer la fiche**.',
         ]],
@@ -216,6 +226,7 @@ CD.guide = {
           'Les rubriques **Articles à connaître**, **Jurisprudence**, **À retenir** et des **cartes mémo**.',
           '**Points à vérifier**, seulement en cas de doute : date impossible, numéro de décision contradictoire, ancienne numérotation du Code civil, arrêt cité sans date…',
           'Un QCM, des questions de cours et un oral créés à partir de ton texte.',
+          'En bas, la section **Sources et références** : les sources que tu as indiquées, le nombre d’articles et de décisions cités, et le rappel que la fiche n’a été ni rédigée ni validée par ton enseignant. Rien n’y est ajouté à ta place.',
         ]],
         ['img', 'fiche-importee', 'Une fiche tirée d’un cours importé (exemple tiré d’une fiche du site).'],
         ['p', 'Sur une fiche importée, deux boutons s’ajoutent : **Voir le cours importé** (le texte d’origine) et **Explique-moi ce cours**, qui reprend tout le texte partie par partie, avec des compléments tirés du lexique, des articles et des fiches du site, toujours signalés comme tels.'],
@@ -227,6 +238,9 @@ CD.guide = {
           'Si la lecture semble mauvaise (caractères brouillés, texte trop court), un avertissement s’affiche. Corrige le texte si possible ; tu peux créer la fiche quand même en touchant le bouton une seconde fois.',
           'L’enregistrement audio est transcrit sur ton appareil. La première fois, le site télécharge environ 80 Mo. Le texte obtenu doit être relu : les mots techniques peuvent être mal reconnus.',
         ]],
+        ['h', 'Droits d’auteur : ce qu’il faut savoir'],
+        ['p', 'N’importe que des documents que tu as le droit d’utiliser : tes propres notes, ou des documents obtenus de façon licite. Un **support de cours, un diaporama ou un polycopié** reste l’œuvre de ton enseignant : la fiche créée à partir de lui est réservée à **ton usage personnel**. Quand tu choisis l’une de ces natures de document, un rappel s’affiche.'],
+        ['attention', 'Ne partage pas et ne publie pas une fiche tirée du support d’un enseignant sans son autorisation. Citer son nom ne remplace pas cette autorisation. Voir aussi les **Conditions d’utilisation**, en bas de chaque page.'],
         ['conseil', 'Ton document reste sur ton appareil : il n’est envoyé nulle part. Pour corriger le texte plus tard, ouvre **Mes fiches** et touche **Modifier le cours** sous la fiche : elle est recalculée automatiquement.'],
       ],
     },
@@ -683,12 +697,13 @@ CD.guide = {
       blocs: [
         ['ou', '**Mon compte → Aide et avis**, Paramètres, carte **Aide et avis**, ou le lien **Contact** en bas de chaque page. La page s’ouvre aussi sans compte.'],
         ['etapes', [
-          'Choisis le **sujet** : Question, Avis, Erreur dans une fiche, Problème technique, Idée ou Mes données personnelles.',
+          'Choisis le **sujet** : Question, Avis, Erreur dans une fiche, Problème technique, Idée, Mes données personnelles ou Signaler un contenu (droits d’auteur).',
           'Donne une note au site si tu le souhaites, puis écris ton **message**.',
           'Ajoute ton adresse e-mail si tu veux une réponse (facultatif), puis touche **Envoyer**.',
         ]],
         ['img', 'aide', 'La page Aide et avis.'],
         ['p', 'Ton message est envoyé par e-mail à la personne qui gère le site, grâce au service FormSubmit. **Les autres étudiants ne le voient pas.**'],
+        ['p', 'Tu es l’auteur d’un contenu publié sur le site et tu estimes qu’il est utilisé sans autorisation ? Choisis le sujet **Signaler un contenu (droits d’auteur)** et suis la procédure décrite dans les Mentions légales.'],
       ],
     },
   ],
