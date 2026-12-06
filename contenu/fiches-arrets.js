@@ -1433,3 +1433,363 @@ cc('19686034', {
 const E = { '62022CJ0098': 'ECLI:EU:C:2022:1032', '61987CJ0189': 'ECLI:EU:C:1988:459', '61991CJ0026': 'ECLI:EU:C:1992:268', '62012CJ0548': 'ECLI:EU:C:2014:148', '62019CJ0059': 'ECLI:EU:C:2020:950', '61976CJ0021': 'ECLI:EU:C:1976:166', '61993CJ0068': 'ECLI:EU:C:1995:61', '62009CJ0509': 'ECLI:EU:C:2011:685', '61993CJ0364': 'ECLI:EU:C:1995:289', '62002CJ0168': 'ECLI:EU:C:2004:364', '62013CJ0375': 'ECLI:EU:C:2015:37', '62017CJ0304': 'ECLI:EU:C:2018:701', '62019CJ0709': 'ECLI:EU:C:2021:377', '61976CJ0014': 'ECLI:EU:C:1976:134', '61985CJ0266': 'ECLI:EU:C:1987:11', '62008CJ0381': 'ECLI:EU:C:2010:90', '62012CJ0009': 'ECLI:EU:C:2013:860', '62013CJ0366': 'ECLI:EU:C:2016:282', '62010CJ0543': 'ECLI:EU:C:2013:62', '62013CJ0352': 'ECLI:EU:C:2015:335', '61987CJ0158': 'ECLI:EU:C:1988:370', '62015CJ0417': 'ECLI:EU:C:2016:881', '62017CJ0630': 'ECLI:EU:C:2019:123', '62017CJ0722': 'ECLI:EU:C:2019:577', '62007CJ0372': 'ECLI:EU:C:2008:534', '62010CJ0144': 'ECLI:EU:C:2011:300', '62016CJ0560': 'ECLI:EU:C:2018:167', '62002CJ0281': 'ECLI:EU:C:2005:120', '62019CJ0073': 'ECLI:EU:C:2020:568', '61976CJ0029': 'ECLI:EU:C:1976:137', '61982CJ0034': 'ECLI:EU:C:1983:87', '62002CJ0027': 'ECLI:EU:C:2005:33', '62015CJ0196': 'ECLI:EU:C:2016:559', '62017CJ0337': 'ECLI:EU:C:2018:805', '62016CJ0641': 'ECLI:EU:C:2017:847', '62009CJ0396': 'ECLI:EU:C:2011:671', '62004CJ0341': 'ECLI:EU:C:2006:281', '61976CJ0012': 'ECLI:EU:C:1976:133', '62007CJ0533': 'ECLI:EU:C:2009:257', '62015CJ0191': 'ECLI:EU:C:2016:612', '62010CJ0523': 'ECLI:EU:C:2012:220', '61978CJ0033': 'ECLI:EU:C:1978:205', '62008CJ0204': 'ECLI:EU:C:2009:439', '61988CJ0115': 'ECLI:EU:C:1990:3', '62024CJ0791': 'ECLI:EU:C:2026:444', '62023CJ0537': 'ECLI:EU:C:2025:120', '62014CJ0322': 'ECLI:EU:C:2015:334', '61992CJ0406': 'ECLI:EU:C:1994:400', '62020CJ0595': 'ECLI:EU:C:2022:86', '62016CJ0194': 'ECLI:EU:C:2017:766', '62020CJ0251': 'ECLI:EU:C:2021:1036' };
 CD.fichesArrets.forEach(x => { const c = (String(x.officiel).match(/CELEX:(\w+)/) || [])[1]; if (c && E[c] && !x.ecli) x.ecli = E[c]; });
 }
+
+/* ---------- Droit des assurances ---------- */
+{
+/* ECLI et publication relevés sur Légifrance le 6 décembre 2026 */
+const MD = {"7036492": "|P", "29634322": "ECLI:FR:CCASS:2014:C201642|I", "44105886": "ECLI:FR:CCASS:2021:C200831|P", "27949318": "ECLI:FR:CCASS:2013:C201291|P", "41974954": "ECLI:FR:CCASS:2020:C200440|P", "7038104": "|P", "7043704": "|P", "32555754": "ECLI:FR:CCASS:2016:C200780|P", "7052498": "|P", "28826011": "ECLI:FR:CCASS:2014:CO00342|P", "7023312": "|P", "28574768": "ECLI:FR:CCASS:2014:CR90277|P", "7042305": "|P", "6953298": "|P", "38060666": "ECLI:FR:CCASS:2019:C200042|I", "43087385": "ECLI:FR:CCASS:2021:C200073|P", "43046039": "ECLI:FR:CCASS:2021:C300146|I", "7272938": "|I", "17918138": "|P", "7032045": "|P", "7049335": "|P", "7288921": "|I", "26572784": "|P", "25604618": "|I", "17963712": "|I", "36635621": "ECLI:FR:CCASS:2018:C200157|I", "24818716": "|P", "19570914": "|P"};
+const cc = (id, x) => { const [e, p] = (MD[id] || '|').split('|'); CD.fichesArrets.push({ officiel: 'https://www.legifrance.gouv.fr/juri/id/JURITEXT' + id.padStart(12, '0'), verifie: '6 décembre 2026', sources: [], ecli: e || undefined,
+  publication: p === 'I' ? 'Inédit (non publié au Bulletin)' : e ? 'Publié au Bulletin' : 'Publié au Bulletin. Aucun identifiant ECLI n’est indiqué sur Légifrance pour cette décision.', ...x }); };
+cc('7036492', {
+  ref: 'Civ. 1re, 13 nov. 1996, n° 94-10.031',
+  juridiction: 'Cour de cassation, première chambre civile', date: '13 novembre 1996', numero: 'Pourvoi n° 94-10.031',
+  faits: 'Des époux confient à un entrepreneur la démolition et la reconstruction d’un immeuble détruit par un incendie. Des désordres apparaissent avant la réception. Ils agissent contre l’assureur de l’entrepreneur, la MAAF, sur le fondement d’une clause « multigarantie » couvrant les dommages causés avant réception aux travaux de l’assuré par un effondrement total ou partiel des ouvrages.',
+  procedure: '- Par arrêt du 19 octobre 1993, la cour d’appel de Montpellier déclare recevable l’action directe des époux et condamne l’assureur à les indemniser, y compris de la perte de loyers.\n- L’assureur se pourvoit en cassation.',
+  moyens: 'Selon l’assureur, la garantie effondrement est une assurance de chose, qui n’ouvre pas d’action directe aux maîtres de l’ouvrage, et c’était à eux de prouver que la police couvrait les pertes de loyers.',
+  probleme: 'La garantie effondrement avant réception ouvre-t-elle l’action directe au maître de l’ouvrage ? Qui doit prouver que les conditions de la garantie, ou d’une exclusion, sont réunies ?',
+  solution: '**Cassation partielle.**\n- La garantie contre l’effondrement avant réception est une **assurance de chose** au bénéfice de l’entrepreneur, tenu de reprendre à ses frais les travaux défectueux. Elle n’est une assurance de responsabilité, ouvrant l’action directe (article L. 124-3 du code des assurances), que pour les dommages causés aux **parties préexistantes** appartenant au maître de l’ouvrage, et non aux **ouvrages nouveaux**.\n- Au visa de l’ancien article 1315 du code civil : **s’il incombe à l’assureur qui invoque une exclusion d’en prouver les conditions de fait, il appartient à celui qui réclame la garantie d’établir que sont réunies les conditions requises par la police**. La cour d’appel a inversé la charge de la preuve en reprochant à l’assureur de ne pas invoquer d’exclusion des dommages immatériels.',
+  portee: '- Répartition de référence de la preuve en droit des assurances : conditions de la garantie à la charge de l’assuré, faits de l’exclusion à la charge de l’assureur.\n- Distinction utile entre assurance de chose et assurance de responsabilité pour l’action directe.',
+  notions: [['Action directe', 'action de la victime contre l’assureur de responsabilité du responsable (article L. 124-3 du code des assurances)'], ['Assurance de chose', 'assurance qui couvre les biens de l’assuré lui-même']],
+});
+cc('29634322', {
+  ref: 'Civ. 2e, 23 oct. 2014, n° 13-17.592',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '23 octobre 2014', numero: 'Pourvoi n° 13-17.592',
+  faits: 'La société Appétit de France commande à une entreprise la fourniture et l’installation d’un matériel de pétrissage, en partie sous-traitée. Le matériel ne fonctionne pas correctement. Après une expertise, Appétit de France agit contre l’assureur de responsabilité civile professionnelle de l’entreprise, Axa, en indemnisation (remplacement du matériel, pertes de production, déchets).',
+  procedure: '- Par arrêt du 7 mars 2013, la cour d’appel de Grenoble rejette toutes ses demandes, en appliquant l’article 172 des conditions générales, qui exclut « le remboursement ou la diminution du prix, le coût […] de la réparation […] ou du remplacement des produits défectueux ».\n- Appétit de France se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, la clause n’excluait pas les préjudices causés aux tiers par le non-fonctionnement du matériel.',
+  probleme: 'Une clause excluant le coût de remplacement des produits défectueux de l’assuré exclut-elle aussi les pertes de production subies par le client ?',
+  solution: '- **Rejet** pour le remplacement du matériel : la clause, **claire et précise**, excluait les coûts afférents aux biens livrés eux-mêmes, tout en laissant dans la garantie les dommages causés aux tiers.\n- **Cassation partielle** au visa de l’ancien article 1134 du code civil : la clause **n’excluait pas** les préjudices subis par les tiers du fait de **pertes de production ou de déchets** ; la cour d’appel ne pouvait pas l’étendre.',
+  portee: '- Une exclusion précise s’applique, mais strictement : on ne l’étend pas au-delà de ses termes.\n- En assurance de responsabilité, le coût de remplacement de la chose livrée est souvent exclu, mais pas les dommages qu’elle cause aux tiers.\n- Le résumé du cours parlait d’un dommage « purement esthétique » : l’arrêt porte sur l’exclusion du remplacement des produits défectueux.',
+  notions: [['Exclusion conventionnelle', 'clause qui retire un risque de la garantie ; elle doit être formelle et limitée (article L. 113-1)'], ['Assurance de responsabilité civile professionnelle', 'assurance qui couvre les dommages causés aux tiers par l’activité de l’assuré']],
+});
+cc('44105886', {
+  ref: 'Civ. 2e, 16 sept. 2021, n° 19-25.529',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '16 septembre 2021', numero: 'Pourvoi n° 19-25.529',
+  faits: 'En 2011, un emprunteur adhère à une assurance de groupe couvrant le décès, la perte totale et irréversible d’autonomie et l’incapacité de travail. Le 4 juin 2014, il signe un nouveau bulletin d’adhésion demandant les mêmes garanties. L’assureur lui écrit le 26 septembre 2014 que l’adhésion est « acceptée aux conditions suivantes : DÉCÈS : garantie acceptée avec application d’une surprime de 150 % ». Victime d’un accident vasculaire cérébral en janvier 2015, il demande la garantie incapacité ; l’assureur répond que seul le décès était couvert.',
+  procedure: '- Par arrêt du 24 octobre 2019, la cour d’appel d’Aix-en-Provence juge que l’absence de garantie incapacité ressortait clairement de la comparaison des lettres de 2011 et 2014.\n- L’assuré se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, l’assureur n’avait pas informé précisément l’assuré du refus des garanties incapacité et invalidité.',
+  probleme: 'Une lettre d’acceptation qui ne mentionne que la garantie décès informe-t-elle suffisamment l’assuré du refus des autres garanties demandées ?',
+  solution: '**Cassation**, au visa de l’article L. 112-2 du code des assurances. La nouvelle police remplaçait l’ancienne sans reprendre les garanties d’invalidité et d’incapacité, alors que l’assuré les avait demandées. Ni la lettre de 2014, qui se bornait à accepter l’adhésion avec une surprime décès, ni sa comparaison avec celle de 2011 **n’informaient précisément l’assuré du refus** de l’assureur de garantir ces risques.',
+  portee: '- L’obligation d’information de l’article L. 112-2 impose de décrire précisément les garanties et leurs limites.\n- Un refus de garantie doit être clair : on ne peut pas le déduire du silence d’une lettre.',
+  notions: [['Assurance emprunteur', 'assurance de groupe qui garantit le remboursement d’un prêt en cas de décès, d’invalidité ou d’incapacité'], ['Surprime', 'supplément de prime demandé pour un risque aggravé']],
+});
+cc('27949318', {
+  ref: 'Civ. 2e, 12 sept. 2013, n° 12-24.650',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '12 septembre 2013', numero: 'Pourvoi n° 12-24.650',
+  faits: 'Le 8 novembre 2008, un automobiliste déclare à son assureur avoir dérapé sur une voie détrempée et fini dans une mare. En réalité, connaissant les lieux, il a engagé volontairement son véhicule, non conçu pour cet usage, dans le lit d’une rivière que le chemin traversait ; le moteur est noyé. L’assureur refuse sa garantie.',
+  procedure: '- L’assuré agit en exécution du contrat. Par arrêt du 4 juin 2012, la cour d’appel de Riom juge que l’assureur ne doit pas sa garantie.\n- L’assuré se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, la faute intentionnelle de l’article L. 113-1 suppose que l’assuré ait recherché les conséquences dommageables, ce que la cour d’appel avait elle-même écarté.',
+  probleme: 'L’assuré qui prend volontairement un risque, sans rechercher le dommage, perd-il la garantie ?',
+  solution: '**Rejet.** L’assuré a volontairement tenté de franchir une rivière avec un véhicule inadapté. Bien qu’il n’ait pas recherché les conséquences dommageables, il a commis une **faute qui faussait l’élément aléatoire** attaché à la couverture du risque : une **faute dolosive** excluant la garantie.',
+  portee: '- Distinction entre la faute intentionnelle (volonté de causer le dommage) et la faute dolosive (prise de risque volontaire qui supprime l’aléa).\n- La faute dolosive a ensuite été précisée (Civ. 2e, 20 mai 2020).',
+  notions: [['Faute dolosive', 'acte délibéré de l’assuré qui rend le dommage inéluctable et supprime l’aléa'], ['Aléa', 'incertitude sur la survenance du sinistre, essentielle au contrat d’assurance']],
+});
+cc('41974954', {
+  ref: 'Civ. 2e, 20 mai 2020, n° 19-11.538',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '20 mai 2020', numero: 'Pourvoi n° 19-11.538',
+  faits: 'Un homme met fin à ses jours en provoquant un incendie dans son appartement : il avait installé une cuisinière à gaz et deux bouteilles de gaz dans le séjour. L’incendie cause d’importants dommages à l’immeuble. Axa, assureur de la copropriété, indemnise puis se retourne contre la Macif, assureur du défunt, qui refuse sa garantie.',
+  procedure: '- Axa assigne la Macif en 2014. Par arrêt du 5 décembre 2018, la cour d’appel de Grenoble retient une faute dolosive excluant la garantie et déboute Axa.\n- Axa se pourvoit en cassation.',
+  moyens: 'Selon Axa, la faute intentionnelle ou dolosive suppose la volonté de créer le dommage tel qu’il est survenu ; or le but premier de l’assuré était le suicide, non la destruction des biens.',
+  probleme: 'La faute dolosive suppose-t-elle que l’assuré ait voulu le dommage, ou suffit-il qu’il ait eu conscience de son caractère inévitable ?',
+  solution: '**Rejet.** La faute intentionnelle et la faute dolosive, au sens de l’article L. 113-1 du code des assurances, sont **autonomes** : chacune justifie l’exclusion de garantie dès lors qu’elle **fait perdre à l’opération d’assurance son caractère aléatoire**. Les moyens employés dépassaient très largement ce qui était nécessaire pour se suicider ; si la destruction de l’immeuble n’était pas le but principal, elle était **inévitable et ne pouvait pas être ignorée** de l’assuré. La cour d’appel a donc pu retenir une faute dolosive.',
+  portee: '- Consécration de l’autonomie de la faute dolosive par rapport à la faute intentionnelle.\n- Le critère est la disparition de l’aléa : l’assuré savait que le dommage était inévitable, même sans le rechercher.',
+  notions: [['Faute intentionnelle', 'faute par laquelle l’assuré a voulu le dommage'], ['Faute dolosive', 'acte délibéré dont l’assuré ne pouvait ignorer qu’il rendait le dommage inévitable']],
+});
+cc('7038104', {
+  ref: 'Civ. 2e, 19 févr. 1997, Bertrand, n° 94-21.111',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '19 février 1997', numero: 'Pourvoi n° 94-21.111',
+  faits: 'Le 24 mai 1989, un enfant de 12 ans, à bicyclette, entre en collision avec un motocycliste, qui est blessé. La victime demande réparation au père de l’enfant, civilement responsable, et à son assureur.',
+  procedure: '- Par arrêt du 4 octobre 1994, la cour d’appel de Bordeaux retient la responsabilité du père.\n- Le père se pourvoit en cassation.',
+  moyens: 'Selon le père, la présomption de responsabilité des parents (ancien article 1384, alinéa 4, du code civil) peut aussi être écartée s’ils prouvent n’avoir commis aucune faute de surveillance ou d’éducation.',
+  probleme: 'Les parents peuvent-ils s’exonérer de leur responsabilité du fait de leur enfant mineur en prouvant qu’ils n’ont pas commis de faute de surveillance ?',
+  solution: '**Rejet.** Seule la **force majeure** ou la **faute de la victime** peut exonérer le père de la **responsabilité de plein droit** encourue du fait des dommages causés par son fils mineur habitant avec lui. La cour d’appel n’avait pas à rechercher l’existence d’un défaut de surveillance.',
+  portee: '- Les parents ne peuvent plus s’exonérer en prouvant leur absence de faute.\n- En droit des assurances, cette responsabilité de plein droit rend essentielle l’assurance de responsabilité civile familiale, et la garantie de l’article L. 121-2 du code des assurances pour les dommages causés par les personnes dont l’assuré répond (lien fait par le cours ; l’arrêt ne traite pas de l’assurance).',
+  notions: [['Responsabilité de plein droit', 'responsabilité engagée sans qu’il soit besoin de prouver une faute'], ['Force majeure', 'événement imprévisible et irrésistible qui exonère le responsable']],
+});
+cc('7043704', {
+  ref: 'Ass. plén., 25 févr. 2000, Costedoat, n° 97-17.378',
+  juridiction: 'Cour de cassation, Assemblée plénière', date: '25 février 2000', numero: 'Pourvois n° 97-17.378 et 97-20.152',
+  faits: 'Des exploitants agricoles font traiter leurs rizières à l’herbicide par hélicoptère, par la société Gyrafrance. Sous l’effet du vent, les produits atteignent le fonds voisin et endommagent ses végétaux. Le voisin assigne notamment le pilote de l’hélicoptère, salarié de Gyrafrance.',
+  procedure: '- Par arrêt du 26 mars 1997, la cour d’appel d’Aix-en-Provence retient la responsabilité du pilote, qui aurait dû s’abstenir d’épandre en raison des conditions météorologiques.\n- Le pilote se pourvoit en cassation (pourvoi n° 97-17.378).',
+  moyens: 'Selon le pilote, le préposé qui agit dans les limites de sa mission n’engage pas sa responsabilité personnelle envers les tiers.',
+  probleme: 'Le préposé qui agit sans excéder les limites de sa mission engage-t-il sa responsabilité personnelle envers les tiers ?',
+  solution: '**Cassation partielle**, au visa des anciens articles 1382 et 1384, alinéa 5, du code civil : **n’engage pas sa responsabilité à l’égard des tiers le préposé qui agit sans excéder les limites de la mission qui lui a été impartie par son commettant**. Il n’était pas prétendu que le pilote eût excédé ces limites. Renvoi devant la cour d’appel de Montpellier.',
+  portee: '- Immunité du préposé agissant dans les limites de sa mission : la victime agit contre le commettant et son assureur.\n- Le cours précise que l’agent général d’assurance ne profite pas de cette immunité : cette précision vient du cours, l’arrêt ne traite pas des intermédiaires d’assurance.',
+  notions: [['Préposé', 'personne qui agit sous l’autorité d’un commettant, par exemple un salarié'], ['Commettant', 'personne qui donne des ordres au préposé et répond de ses dommages']],
+});
+cc('32555754', {
+  ref: 'Civ. 2e, 19 mai 2016, n° 15-13.606',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '19 mai 2016', numero: 'Pourvoi n° 15-13.606',
+  faits: 'Un particulier souscrit auprès d’un assureur luxembourgeois un contrat d’assurance sur la vie à fonds dédié, dont la prime est versée par apport de titres : des parts d’un fonds des Îles Vierges britanniques, acquises par une banque luxembourgeoise. Les actifs du fonds sont investis auprès de la société de Bernard Madoff, dont la faillite lui cause une lourde perte. Il demande l’annulation du contrat et de l’ordre d’achat.',
+  procedure: '- Par arrêt du 18 décembre 2014, la cour d’appel de Versailles juge le contrat valable.\n- L’assuré se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, le droit français n’admet le versement des primes qu’en numéraire, et l’apport de titres rendait le contrat nul.',
+  probleme: 'Un contrat d’assurance vie régi par la loi française, mais distribué par un assureur luxembourgeois, peut-il prévoir le paiement de la prime par apport de titres ?',
+  solution: '**Rejet.** Si le droit français n’envisage le versement des primes qu’en numéraire, **aucune disposition légale d’intérêt général ne prohibe** la distribution en France, par un assureur luxembourgeois, de contrats d’assurance vie régis par la loi française dont les caractéristiques techniques et financières relèvent du droit luxembourgeois, conformément à l’article 10-2 de la directive 2002/83/CE, et qui permettent l’apport de titres sur des fonds dédiés. Le contrat est valable.',
+  portee: '- Effet concret du marché intérieur de l’assurance : la libre prestation de services permet des contrats que le droit français ne prévoit pas, faute de règle d’intérêt général contraire.\n- L’argument de la fiducie déguisée, nouveau, a été jugé irrecevable.',
+  notions: [['Intérêt général', 'motif qui permet à un État d’imposer ses règles à un assureur d’un autre État membre'], ['Apport de titres', 'paiement de la prime par remise de valeurs mobilières plutôt qu’en argent']],
+});
+cc('7052498', {
+  ref: 'Ch. mixte, 23 nov. 2004, n° 02-17.507',
+  juridiction: 'Cour de cassation, chambre mixte', date: '23 novembre 2004', numero: 'Pourvoi n° 02-17.507',
+  faits: 'Une grand-mère souscrit trois contrats d’assurance vie au profit de sa petite-fille. Après son décès, ses autres héritiers demandent la restitution de ces sommes à la succession, en soutenant que les libéralités dépassaient la quotité disponible et que les contrats n’étaient que des placements.',
+  procedure: '- Par arrêt du 25 mars 2002, la cour d’appel de Douai retient la qualification d’assurance vie.\n- Les héritiers se pourvoient en cassation.',
+  moyens: 'Selon les héritiers, ces contrats étaient des contrats de capitalisation sans aléa, donc des placements à réintégrer dans la succession.',
+  probleme: 'Un contrat d’épargne dont l’exécution dépend de la durée de la vie humaine comporte-t-il l’aléa propre à l’assurance vie ?',
+  solution: '**Rejet.** **Le contrat d’assurance dont les effets dépendent de la durée de la vie humaine comporte un aléa** au sens de l’ancien article 1964 du code civil et des articles L. 310-1, 1° et R. 321-1, 20° du code des assurances, et **constitue un contrat d’assurance sur la vie**. L’engagement de faire fructifier l’épargne dépendait de la durée de la vie humaine : l’aléa existait.',
+  portee: '- Arrêt de principe : l’assurance vie, même à forte dimension d’épargne, reste une assurance.\n- Conséquence : les capitaux échappent en principe aux règles du rapport et de la réduction (article L. 132-13 du code des assurances), sauf primes manifestement exagérées.',
+  notions: [['Aléa', 'incertitude sur le déroulement du contrat ; ici, la durée de la vie de l’assuré'], ['Quotité disponible', 'part de la succession dont on peut disposer librement malgré les héritiers réservataires']],
+});
+cc('28826011', {
+  ref: 'Com., 1er avr. 2014, n° 12-14.418 et 12-15.339',
+  juridiction: 'Cour de cassation, chambre commerciale', date: '1er avril 2014', numero: 'Pourvois n° 12-14.418 et 12-15.939',
+  faits: 'Le 28 décembre 1999, un camion transportant des marchandises de la société STM est volé sur une aire d’autoroute en Italie. Les assureurs de STM l’indemnisent, puis se retournent contre le transporteur Femar et ses sous-traitants. L’un des assureurs est un groupement d’intérêt économique qui ne figure pas parmi les entreprises autorisées à pratiquer l’assurance directe en France.',
+  procedure: '- Par arrêt du 9 septembre 2011, la cour d’appel de Lyon condamne le transporteur.\n- Celui-ci forme deux pourvois ; le premier est déclaré irrecevable (arrêt par défaut encore susceptible d’opposition).',
+  moyens: 'Selon le transporteur, le contrat conclu par un assureur non autorisé était nul, ce qui privait l’assureur subrogé de tout recours.',
+  probleme: 'La nullité d’un contrat conclu par un assureur non agréé peut-elle être opposée à l’assureur qui a indemnisé un assuré de bonne foi et agit comme subrogé ?',
+  solution: '- **Rejet** sur ce point : selon l’article L. 310-2, III, du code des assurances, **la nullité encourue ne peut être opposée à l’assuré de bonne foi**. L’assureur, qui avait payé ce qu’il devait à l’assuré de bonne foi, était subrogé dans ses droits : on ne pouvait pas lui opposer la nullité.\n- **Cassation partielle** sur un autre point, propre au droit des transports (définition de la faute lourde du transporteur, convention CMR). Renvoi devant la cour d’appel de Lyon autrement composée.',
+  portee: '- L’exigence d’agrément protège l’assuré : la sanction du défaut d’agrément ne doit pas se retourner contre lui.\n- Le second numéro de pourvoi est 12-15.939 (et non 12-15.339 comme l’indiquait le cours).',
+  notions: [['Agrément', 'autorisation administrative nécessaire pour pratiquer l’assurance en France'], ['Subrogation', 'l’assureur qui a payé exerce les droits de l’assuré contre le responsable']],
+});
+cc('7023312', {
+  ref: 'Civ. 1re, 12 juill. 1989, n° 88-11.443',
+  juridiction: 'Cour de cassation, première chambre civile', date: '12 juillet 1989', numero: 'Pourvoi n° 88-11.443',
+  faits: 'En 1981, un parapsychologue vend à une consœur, qu’il considère comme sa disciple, des ouvrages et du matériel d’occultisme pour 52 875 francs. La facture n’étant pas payée, il obtient une injonction de payer, contestée par l’acheteuse.',
+  procedure: '- Par arrêt du 24 novembre 1987, la cour d’appel de Paris rejette la demande de paiement, la vente ayant une cause illicite.\n- Le vendeur se pourvoit en cassation.',
+  moyens: 'Selon le vendeur, la cause du contrat est le transfert de propriété, non l’usage que l’acheteur compte faire de la chose ; et un mobile illicite devrait être commun aux deux parties.',
+  probleme: 'La vente de matériel destiné à une activité pénalement interdite est-elle nulle pour cause illicite ?',
+  solution: '**Rejet.** Si la cause de l’obligation de l’acheteur réside dans le transfert de propriété et la livraison, **la cause du contrat consiste dans le mobile déterminant**. Ici, il s’agissait de permettre l’exercice du métier de devin, alors puni comme contravention (ancien article R. 34 du code pénal) : la cause était illicite. Le vendeur, de la même profession, ne pouvait ignorer ce mobile.',
+  portee: '- Arrêt de droit commun des contrats (cause illicite, droit antérieur à la réforme de 2016).\n- Le cours le transpose à l’assurance : un contrat d’assurance qui garantirait une activité illicite serait nul. Cette application vient du cours, pas de l’arrêt.',
+  notions: [['Cause du contrat', 'mobile déterminant des parties (droit antérieur à 2016 ; aujourd’hui, le but du contrat, article 1162 du code civil)'], ['Nullité absolue', 'sanction d’un contrat contraire à l’ordre public']],
+});
+cc('28574768', {
+  ref: 'Ch. mixte, 7 févr. 2014, n° 12-85.107',
+  juridiction: 'Cour de cassation, chambre mixte', date: '7 février 2014', numero: 'Pourvoi n° 12-85.107',
+  faits: 'Un automobiliste cause un accident le 22 octobre 2007. Poursuivi pour blessures involontaires, il voit son assureur, Aviva, opposer la nullité du contrat : les conditions particulières, signées « lu et approuvé », affirmaient qu’il n’avait pas fait l’objet d’une annulation de permis, alors que son permis avait été annulé en 2003.',
+  procedure: '- Par arrêt du 21 juin 2012, la cour d’appel d’Aix-en-Provence (chambre correctionnelle) prononce la nullité du contrat pour fausse déclaration intentionnelle et met l’assureur hors de cause.\n- Un pourvoi est formé.',
+  moyens: 'Selon le pourvoi, l’assureur ne peut invoquer une fausse déclaration que si elle résulte d’une réponse à une question qu’il a posée.',
+  probleme: 'L’assureur peut-il obtenir la nullité du contrat pour une déclaration inexacte figurant dans une mention pré-imprimée des conditions particulières ?',
+  solution: '**Cassation partielle**, au visa des articles L. 113-2, 2°, L. 112-3, alinéa 4, et L. 113-8 du code des assurances. **L’assuré est obligé de répondre exactement aux questions précises posées par l’assureur**, notamment dans le formulaire de déclaration du risque ; **l’assureur ne peut se prévaloir de la réticence ou de la fausse déclaration intentionnelle que si celles-ci procèdent des réponses apportées à ces questions**. Une mention pré-imprimée signée ne suffit pas.',
+  portee: '- Le questionnaire devient central : sans question, pas de fausse déclaration sanctionnable.\n- Solution confirmée ensuite, la preuve pouvant résulter des réponses consignées dans les conditions particulières si elles reprennent des questions posées.',
+  notions: [['Déclaration du risque', 'réponses de l’assuré aux questions de l’assureur lors de la souscription (article L. 113-2, 2°)'], ['Fausse déclaration intentionnelle', 'mensonge de l’assuré qui entraîne la nullité du contrat (article L. 113-8)']],
+});
+cc('7042305', {
+  ref: 'Civ. 1re, 23 nov. 1999, n° 97-15.319',
+  juridiction: 'Cour de cassation, première chambre civile', date: '23 novembre 1999', numero: 'Pourvoi n° 97-15.319',
+  faits: 'Lors de la souscription d’une assurance automobile, la proposition indique un conducteur habituel inexact. L’agent général, qui a reçu et transmis la proposition à l’assureur Winterthur, savait que cette mention était fausse : la carte grise était au nom du véritable conducteur, qui avait payé la prime. Après un accident, l’assureur invoque la fausse déclaration.',
+  procedure: '- Par arrêt du 12 décembre 1996, la cour d’appel d’Aix-en-Provence, confirmant le tribunal, écarte la nullité et la réduction proportionnelle.\n- L’assureur se pourvoit en cassation.',
+  moyens: 'Selon l’assureur, la connaissance de l’agent général ne pouvait pas être établie par les éléments retenus.',
+  probleme: 'L’assureur peut-il invoquer la fausse déclaration de l’assuré lorsque son agent général connaissait la vérité lors de la souscription ?',
+  solution: '**Rejet.** **Un assureur ne peut se prévaloir de la nullité ou de la réduction proportionnelle (articles L. 113-8 et L. 113-9 du code des assurances) lorsqu’il est établi que son agent général ou son préposé avait connaissance, lors de la souscription, de la déclaration fausse ou inexacte de l’assuré.**',
+  portee: '- La connaissance de l’agent général, mandataire de l’assureur, est imputée à l’assureur.\n- Importance de la représentation : l’assuré n’a pas à supporter les conséquences de ce que l’intermédiaire de l’assureur savait.',
+  notions: [['Agent général', 'mandataire de l’assureur, qui le représente auprès des clients'], ['Réduction proportionnelle', 'réduction de l’indemnité quand la fausse déclaration n’est pas intentionnelle (article L. 113-9)']],
+});
+cc('6953298', {
+  ref: 'Cass. civ., 20 juill. 1942',
+  juridiction: 'Cour de cassation, chambre civile', date: '20 juillet 1942', numero: 'Pas de numéro de pourvoi indiqué sur Légifrance',
+  faits: 'Le 8 avril 1936, un automobiliste renverse une piétonne en marche arrière. Elle se relève sans trace apparente et rentre chez elle par ses propres moyens, sans signaler une fracture du poignet. Il n’apprend la fracture que le 16 mai 1936, lors de son audition sur la plainte de la victime, et déclare le sinistre le jour même à son assureur, qui oppose la déchéance pour déclaration tardive et refuse de prendre sa défense.',
+  procedure: '- Par arrêt du 10 mars 1938, la cour d’appel de Bordeaux écarte la déchéance et condamne l’assureur à 1 500 francs de dommages-intérêts pour refus injustifié de défendre l’assuré.\n- L’assureur se pourvoit en cassation.',
+  moyens: 'Selon l’assureur, le sinistre avait été déclaré plus de cinq jours après l’accident, et il n’était pas tenu de défendre un assuré dont il contestait la garantie.',
+  probleme: 'Le délai de déclaration du sinistre court-il du jour de l’accident ou du jour où l’assuré en connaît les conséquences dommageables ?',
+  solution: '- **Rejet** sur la déchéance : le délai maximal de cinq jours (article 15, 4°, de la loi du 13 juillet 1930) court à compter de **la connaissance du sinistre par l’assuré, c’est-à-dire la connaissance à la fois de l’événement et de ses conséquences éventuellement dommageables**. L’assuré doit enquêter dans la mesure de ses moyens, mais l’attitude de la victime l’autorisait ici à tenir l’accident pour sans conséquence.\n- **Cassation partielle** sur les dommages-intérêts : la cour d’appel n’a pas établi que l’assureur devait défendre l’assuré malgré une contestation sérieuse sur la déchéance.',
+  portee: '- Le point de départ du délai de déclaration n’est pas automatiquement la date de l’accident.\n- Règle aujourd’hui à l’article L. 113-2, 4°, du code des assurances (« dès qu’il en a eu connaissance »).',
+  notions: [['Déchéance', 'perte du droit à garantie pour un sinistre, sanction d’un manquement de l’assuré après le sinistre'], ['Déclaration de sinistre', 'avis donné à l’assureur dans le délai prévu (article L. 113-2, 4°)']],
+});
+cc('38060666', {
+  ref: 'Civ. 2e, 17 janv. 2019, n° 18-11.800',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '17 janvier 2019', numero: 'Pourvoi n° 18-11.800',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Un salarié est victime d’un accident du travail en 2003, puis placé en invalidité en 2009. Il demande alors le bénéfice du contrat de prévoyance de groupe souscrit par son ancien employeur. Le 1er juillet 2009, l’assureur lui oppose la prescription biennale, car l’employeur ne lui avait jamais déclaré l’accident. Le 9 décembre 2013, le salarié assigne l’employeur en réparation.',
+  procedure: '- Par arrêt du 15 décembre 2017, la cour d’appel d’Aix-en-Provence rejette la fin de non-recevoir tirée de la prescription et condamne l’employeur.\n- L’employeur se pourvoit en cassation.',
+  moyens: 'Selon l’employeur, la prescription avait couru dès 2007, quand le salarié avait cessé d’être payé sans que l’assureur intervienne.',
+  probleme: 'Quand commence à courir la prescription de l’action du salarié contre l’employeur qui n’a pas déclaré son sinistre à l’assureur de groupe ?',
+  solution: '**Rejet.** Selon l’article 2224 du code civil, la prescription de cinq ans court du jour où le titulaire du droit a connu ou aurait dû connaître les faits lui permettant de l’exercer. Le salarié n’a appris la faute de l’employeur que par la lettre de l’assureur du 1er juillet 2009 : son action, engagée avant le 1er juillet 2014, n’était pas prescrite.',
+  portee: '- Dans une assurance de groupe, le souscripteur (l’employeur) qui ne déclare pas le sinistre engage sa responsabilité envers l’adhérent.\n- Le résumé du cours présentait l’arrêt comme admettant la déclaration par une personne ayant reçu pouvoir : l’arrêt porte en réalité sur la prescription de l’action contre l’employeur.',
+  notions: [['Assurance de groupe', 'contrat souscrit par un employeur au profit de ses salariés (article L. 141-1 du code des assurances)'], ['Prescription quinquennale', 'délai de cinq ans de droit commun (article 2224 du code civil)']],
+});
+cc('43087385', {
+  ref: 'Civ. 2e, 21 janv. 2021, n° 19-13.347',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '21 janvier 2021', numero: 'Pourvoi n° 19-13.347',
+  faits: 'Une exploitation agricole souscrit une assurance « multi-périls sur récoltes ». Après le refus d’un client d’accepter sa récolte d’oignons, elle déclare le sinistre le 6 novembre 2013. L’assureur refuse sa garantie pour déclaration tardive.',
+  procedure: '- Par arrêt du 10 janvier 2019, la cour d’appel de Bourges juge la déclaration tardive (le sinistre était visible dès la mi-août) et préjudiciable à l’assureur, et rejette les demandes.\n- L’assurée se pourvoit en cassation.',
+  moyens: 'Selon le pourvoi, la déchéance n’est possible que si une clause conforme à la loi la prévoit ; or la clause fixait un délai plus court que le délai légal.',
+  probleme: 'L’assureur peut-il opposer une déchéance pour déclaration tardive prévue par une clause fixant un délai inférieur au minimum légal ?',
+  solution: '**Cassation totale**, au visa des articles L. 113-2, 4°, et L. 111-2 du code des assurances. Le délai de déclaration ne peut être **inférieur à cinq jours ouvrés** ; il peut seulement être prolongé. **L’assureur ne peut opposer une déchéance pour déclaration tardive lorsque le contrat ne comporte pas de clause l’édictant ou lorsque la clause n’est pas conforme à ces dispositions**, qui n’autorisent pas d’autre modification que la prorogation du délai. La clause, qui prévoyait un délai plus court, était inopposable.',
+  portee: '- Le délai légal de déclaration est d’ordre public : une clause qui le réduit est privée d’effet, et l’assureur perd toute déchéance.\n- La déchéance suppose en outre que l’assureur prouve un préjudice.',
+  notions: [['Ordre public', 'règle à laquelle le contrat ne peut pas déroger (article L. 111-2)'], ['Déchéance pour déclaration tardive', 'sanction prévue par clause, opposable seulement si l’assureur prouve un préjudice']],
+});
+cc('43046039', {
+  ref: 'Civ. 3e, 14 janv. 2021, n° 16-11.055',
+  juridiction: 'Cour de cassation, troisième chambre civile', date: '14 janvier 2021', numero: 'Pourvoi n° 16-11.055',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Un hôtel parisien fait rénover son établissement ; les travaux sont reçus en 1996. Des fuites révèlent ensuite une corrosion anormale du réseau d’eau glacée. Après expertise, l’hôtel assigne les constructeurs et leurs assureurs, dont la Mutuelle des architectes français (MAF), assureur de l’architecte. L’hôtel a dû fermer pour les travaux de reprise.',
+  procedure: '- Par arrêt du 16 octobre 2015, la cour d’appel de Paris condamne notamment la MAF à indemniser l’hôtel, y compris de ses préjudices immatériels.\n- La MAF se pourvoit en cassation.',
+  moyens: 'Selon la MAF, l’hôtel aurait pu placer ses salariés en chômage partiel pendant la fermeture, ce qui aurait réduit son préjudice.',
+  probleme: 'La victime doit-elle limiter son dommage, par exemple en recourant au chômage partiel, dans l’intérêt du responsable et de son assureur ?',
+  solution: '**Rejet.** **L’auteur d’un dommage doit en réparer toutes les conséquences et la victime n’est pas tenue de limiter son préjudice dans l’intérêt du responsable.** La Cour substitue ce motif de pur droit à ceux de la cour d’appel : la demande de la MAF, qui visait à réduire l’indemnité au titre des préjudices immatériels, ne pouvait prospérer.',
+  portee: '- Confirmation de l’absence de devoir général de minimiser le dommage en droit français.\n- L’assureur de responsabilité ne peut pas reprocher à la victime de ne pas avoir réduit son préjudice.\n- Le résumé du cours présentait l’arrêt comme un litige entre l’assureur et son propre assuré : il s’agit de l’assureur du responsable face à la victime.',
+  notions: [['Réparation intégrale', 'la victime est replacée dans la situation où elle se serait trouvée sans le dommage'], ['Minimisation du dommage', 'obligation, non reconnue en droit français, pour la victime de limiter son préjudice']],
+});
+cc('7272938', {
+  ref: 'Civ. 1re, 13 juin 1995, n° 92-13.942',
+  juridiction: 'Cour de cassation, première chambre civile', date: '13 juin 1995', numero: 'Pourvoi n° 92-13.942',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Des désordres affectent l’isolation thermique de tuyauteries d’un centre d’études ; ils viennent en partie d’un vice du matériau fourni par une société. Celle-ci est assignée en référé-expertise le 9 septembre 1985. Sa police définissait le sinistre comme tout événement « susceptible d’entraîner » la garantie et imposait, sous peine de déchéance, de le déclarer dans les cinq jours de sa connaissance. L’assureur oppose la déchéance pour déclaration tardive.',
+  procedure: '- Par arrêt du 24 février 1992, la cour d’appel de Toulouse retient la responsabilité du fournisseur et la déchéance de sa garantie.\n- Le fournisseur se pourvoit en cassation.',
+  moyens: 'Selon l’assuré, la déchéance ne pouvait pas jouer, notamment parce que l’assureur avait perçu les primes pour la période où le sinistre était survenu.',
+  probleme: 'L’assureur qui a perçu les primes peut-il opposer la déchéance pour déclaration tardive ?',
+  solution: '**Rejet.** La cour d’appel a appliqué sans les dénaturer les stipulations de la police : le délai a couru dès l’assignation en référé-expertise. L’assuré a encouru la déchéance pour ne pas avoir respecté ce délai, **peu important que l’assureur eût perçu les primes** correspondant à la couverture du risque pendant la période du sinistre.',
+  portee: '- La déchéance prive l’assuré de la garantie pour un sinistre déterminé, sans remettre en cause le contrat ni les primes payées.\n- Elle se distingue ainsi de la nullité, qui anéantit le contrat.',
+  notions: [['Déchéance', 'perte du droit à garantie pour un sinistre donné, à cause d’un manquement de l’assuré après le sinistre'], ['Nullité', 'anéantissement rétroactif du contrat']],
+});
+cc('17918138', {
+  ref: 'Civ. 3e, 17 oct. 2007, n° 06-17.608',
+  juridiction: 'Cour de cassation, troisième chambre civile', date: '17 octobre 2007', numero: 'Pourvoi n° 06-17.608',
+  faits: 'Pendant plusieurs années, un appartement subit des infiltrations venant de l’appartement du dessus. Les victimes assignent la propriétaire de cet appartement et son assureur. L’assureur invoque l’article 57 de la police, qui sanctionne l’assurée pour ne pas avoir fait réparer une installation qu’elle savait en mauvais état.',
+  procedure: '- Par arrêt du 14 septembre 2005, la cour d’appel de Paris qualifie cette clause de déchéance, la juge valable et rejette l’appel en garantie de l’assurée contre son assureur.\n- Un pourvoi est formé.',
+  moyens: 'Selon le pourvoi, la clause ne pouvait pas être appliquée comme une déchéance.',
+  probleme: 'La clause qui sanctionne un manquement de l’assuré antérieur au sinistre est-elle une déchéance ou une exclusion de garantie ?',
+  solution: '**Cassation partielle**, au visa de l’article L. 113-1 du code des assurances : les pertes et dommages causés par des cas fortuits ou par la faute de l’assuré sont à la charge de l’assureur, sauf exclusion formelle et limitée. La cour d’appel, qui n’avait constaté que des **manquements de l’assuré antérieurs au sinistre**, a **qualifié de déchéance ce qui constituait une exclusion de garantie**.',
+  portee: '- Critère de distinction : la déchéance sanctionne un manquement postérieur au sinistre ; la clause visant un comportement antérieur est une exclusion.\n- Conséquence : la clause doit alors respecter les exigences de l’article L. 113-1 (exclusion formelle et limitée).',
+  notions: [['Exclusion de garantie', 'clause qui retire un risque de la garantie ; elle doit être formelle et limitée'], ['Déchéance', 'sanction d’un manquement de l’assuré après la survenance du sinistre']],
+});
+cc('7032045', {
+  ref: 'Cass., 27 avr. 1994, n° 92-10.484',
+  juridiction: 'Cour de cassation, première chambre civile', date: '27 avril 1994', numero: 'Pourvoi n° 92-10.484',
+  faits: 'Un assuré déclare un vol dont il a eu connaissance le samedi 6 mars 1982. Sa déclaration, rédigée sur un imprimé de la Macif et datée du lundi 8 mars, est déposée au bureau local de Rouen, mais reçue au siège seulement le 8 avril. La police imposait de déclarer le vol dans les 24 heures, sous peine de déchéance. L’assureur oppose la déchéance pour déclaration tardive.',
+  procedure: '- Par arrêt du 16 octobre 1991, la cour d’appel de Rouen déboute les assurés : rien n’établissait la date du dépôt et il leur appartenait de se ménager une preuve (accusé de réception, lettre recommandée).\n- Les assurés se pourvoient en cassation.',
+  moyens: 'Selon les assurés, il appartenait à l’assureur, qui ne contestait pas avoir reçu la déclaration, de prouver qu’elle était tardive.',
+  probleme: 'Qui doit prouver la date de la déclaration de sinistre lorsque l’assureur ne conteste pas l’avoir reçue ?',
+  solution: '**Cassation**, au visa de l’article L. 113-2 du code des assurances (rédaction antérieure à la loi du 31 décembre 1989) et de l’ancien article 1315 du code civil. Il incombe à l’assuré de justifier qu’il a déclaré le sinistre ; mais **lorsque l’assureur ne conteste pas la remise matérielle de la déclaration écrite à un de ses agents, c’est à lui d’établir que la déclaration a été faite tardivement**. La cour d’appel a inversé la charge de la preuve. Renvoi devant la cour d’appel de Rouen autrement composée.',
+  portee: '- Répartition de la preuve en matière de déchéance : l’assuré prouve la déclaration, l’assureur prouve sa tardiveté s’il en reconnaît la réception.\n- Protection de l’assuré qui a remis sa déclaration à l’assureur.',
+  notions: [['Charge de la preuve', 'obligation pour une partie de prouver ce qu’elle allègue (article 1353 du code civil, ancien article 1315)'], ['Déchéance pour déclaration tardive', 'perte de la garantie quand le sinistre n’est pas déclaré à temps']],
+});
+cc('7049335', {
+  ref: 'Civ. 2e, 10 mars 2004, n° 03-10.154',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '10 mars 2004', numero: 'Pourvoi n° 03-10.154',
+  faits: 'Le 27 décembre 1995, des assurés déclarent le vol de leur voiture. L’assureur paie, puis, doutant du vol faute de traces d’effraction, réclame le remboursement. La police exigeait, pour garantir le vol, la preuve de détériorations précises : effraction de l’habitacle, forcement de la direction ou de l’antivol, modification des branchements électriques.',
+  procedure: '- Le tribunal admet le vol et applique une garantie réduite à 70 %.\n- Par arrêt du 23 septembre 2002, la cour d’appel de Grenoble infirme et condamne les assurés à rembourser : la garantie n’était due que si les indices exigés par la police étaient réunis.\n- Les assurés se pourvoient en cassation.',
+  moyens: 'Selon les assurés, la preuve du sinistre est libre et le contrat ne pouvait pas la restreindre.',
+  probleme: 'Une police d’assurance peut-elle limiter les moyens par lesquels l’assuré prouve le sinistre ?',
+  solution: '**Cassation**, au visa de l’ancien article 1315 du code civil et de l’article 6 § 1 de la Convention européenne des droits de l’homme : **la preuve du sinistre, qui est libre, ne pouvait être limitée par le contrat**. Renvoi devant la cour d’appel de Lyon.',
+  portee: '- Le visa de l’article 6 § 1 rattache la liberté de la preuve au droit à un procès équitable.\n- Une clause peut définir le risque garanti, mais pas restreindre les modes de preuve du sinistre.',
+  notions: [['Liberté de la preuve', 'un fait juridique se prouve par tout moyen'], ['Procès équitable', 'garantie de l’article 6 § 1 de la Convention européenne des droits de l’homme']],
+});
+cc('7288921', {
+  ref: 'Civ. 1re, 13 mars 1996, n° 93-21.733',
+  juridiction: 'Cour de cassation, première chambre civile', date: '13 mars 1996', numero: 'Pourvoi n° 93-21.733',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Une assurée, indemnisée en 1978 pour le vol d’une montre en or et d’une bague, déclare en 1987 avoir de nouveau été victime du vol de ces mêmes bijoux lors d’un cambriolage. Elle soutient les avoir « rachetés » après la première indemnisation. Le contrat l’obligeait, en cas de récupération des objets, à prévenir l’assureur et à choisir entre leur délaissement et le remboursement de l’indemnité. L’assureur refuse sa garantie.',
+  procedure: '- Par arrêt du 19 octobre 1993, la cour d’appel de Montpellier rejette la demande de l’assurée.\n- L’assurée se pourvoit en cassation.',
+  moyens: 'Selon l’assurée, la cour d’appel aurait inversé la charge de la preuve.',
+  probleme: 'L’assurée qui déclare le vol de bijoux déjà indemnisés, sans prouver les avoir rachetés, peut-elle obtenir une nouvelle indemnité ?',
+  solution: '**Rejet.** Le rachat allégué n’étant pas établi, la cour d’appel a pu déduire, **sans inverser la charge de la preuve**, que l’assurée avait **frauduleusement tenté d’obtenir une double indemnisation**. Le pourvoi, jugé abusif, vaut à l’assurée une amende civile de 20 000 francs.',
+  portee: '- Fraude à l’assurance : la déclaration d’un dommage déjà indemnisé prive l’assuré de toute indemnité.\n- C’est à l’assuré de prouver le sinistre et les faits qu’il invoque (ici, le rachat).',
+  notions: [['Fraude à l’assurance', 'tromperie de l’assuré pour obtenir une indemnité indue'], ['Amende civile', 'sanction d’un pourvoi abusif, payée au Trésor public']],
+});
+cc('26572784', {
+  ref: 'Civ. 1re, 31 oct. 2012, n° 11-17.476',
+  juridiction: 'Cour de cassation, première chambre civile', date: '31 octobre 2012', numero: 'Pourvoi n° 11-17.476',
+  faits: 'La victime d’un accident de la circulation de 1995, déjà indemnisée, invoque une aggravation : une expertise de 2009 conclut à la nécessité d’une assistance permanente. Elle demande une provision au responsable et à son assureur. Ceux-ci produisent le constat d’un huissier qui l’a suivie et filmée deux jours : elle conduisait seule, faisait ses courses, assistait à des parties de boules, lisait le journal au café.',
+  procedure: '- Par arrêt du 20 janvier 2011, la cour d’appel d’Aix-en-Provence retient une contestation sérieuse et refuse la provision.\n- La victime se pourvoit en cassation.',
+  moyens: 'Selon la victime, la filature organisée par l’assureur portait une atteinte illicite à sa vie privée (article 8 de la Convention européenne des droits de l’homme, article 9 du code civil).',
+  probleme: 'L’assureur peut-il produire le constat d’une filature de la victime réalisée dans des lieux publics ?',
+  solution: '**Rejet.** Les atteintes à la vie privée de la victime, **sur la voie publique ou dans des lieux ouverts au public, sans provocation aucune à s’y rendre**, et relatives à sa seule mobilité et autonomie, **n’étaient pas disproportionnées** au regard de la nécessaire et légitime préservation des droits de l’assureur et des intérêts de la collectivité des assurés. Pourvoi jugé abusif : amende civile de 2 000 euros.',
+  portee: '- La preuve obtenue par filature est admise si l’atteinte à la vie privée est proportionnée au but poursuivi.\n- Ici, la surveillance était proportionnée : le résumé initial du cours disait l’inverse.',
+  notions: [['Proportionnalité', 'contrôle de l’équilibre entre l’atteinte à un droit et le but légitime poursuivi'], ['Droit au respect de la vie privée', 'article 9 du code civil et article 8 de la Convention européenne des droits de l’homme']],
+});
+cc('25604618', {
+  ref: 'Civ. 2e, 29 mars 2012, n° 11-12.576',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '29 mars 2012', numero: 'Pourvoi n° 11-12.576',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Les locaux d’une entreprise de confection, en liquidation judiciaire, sont détruits par un incendie en 1999. Son liquidateur obtient en référé, en 2001, une provision de 17 millions de francs de ses assureurs, puis agit au fond pour une indemnité plus élevée. L’arrêt au fond du 25 mars 2010 dit que la provision viendra en déduction des condamnations ; le liquidateur demande de retrancher cette mention, au motif que personne ne l’avait demandée.',
+  procedure: '- Par arrêt rectificatif du 16 décembre 2010, la cour d’appel de Douai retranche la mention relative à l’imputation de la provision.\n- Les assureurs se pourvoient en cassation.',
+  moyens: 'Selon les assureurs, la provision versée en exécution du référé s’impute nécessairement sur la condamnation définitive.',
+  probleme: 'La provision versée en exécution d’une ordonnance de référé s’impute-t-elle sur l’indemnité fixée par les juges du fond ?',
+  solution: '**Cassation sans renvoi**, au visa des articles 4, 5, 463, 464 et 873 du code de procédure civile : **la provision versée par les assureurs en exécution de l’ordonnance de référé s’imputait de plein droit sur le montant des condamnations définitivement arrêtées** par les juges du fond saisis aux mêmes fins. Il n’y a pas lieu à rectification.',
+  portee: '- La provision est une avance : elle ne s’ajoute pas à l’indemnité finale.\n- L’imputation est automatique, même si aucune partie ne l’a demandée.',
+  notions: [['Provision', 'somme accordée en référé quand l’obligation n’est pas sérieusement contestable (article 835 du code de procédure civile)'], ['Référé', 'procédure rapide devant un juge pour obtenir des mesures provisoires']],
+});
+cc('17963712', {
+  ref: 'Civ. 2e, 17 janv. 2008, n° 06-21.857',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '17 janvier 2008', numero: 'Pourvoi n° 06-21.857',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Un constructeur et son assureur Axa sont condamnés, avec exécution provisoire, à indemniser un syndicat de copropriétaires pour des malfaçons. L’assureur paie ; le constructeur lui rembourse la franchise. En appel, l’assureur est mis hors de cause mais la condamnation du constructeur est maintenue. Le constructeur signe alors une transaction avec le syndicat, puis réclame à l’assureur le remboursement de la franchise.',
+  procedure: '- Par arrêt du 12 septembre 2006, la cour d’appel de Paris rejette sa demande.\n- Le constructeur se pourvoit en cassation.',
+  moyens: 'Selon le constructeur, la somme versée n’étant plus due, il pouvait en obtenir la restitution ; l’assureur, tiers à la transaction, ne pouvait pas l’invoquer.',
+  probleme: 'L’assureur peut-il se prévaloir de la transaction conclue entre son assuré et la victime, à laquelle il n’était pas partie ?',
+  solution: '**Rejet.** La transaction avait été conclue au regard des sommes remboursées par la copropriété à l’assureur, qui n’incluaient pas la franchise : l’assurée restait tenue de cette somme envers la victime, comme partie de l’indemnisation globale. La cour d’appel en a exactement déduit que **l’assureur était fondé à exciper de cette transaction bien que n’y ayant pas été partie**.',
+  portee: '- Un tiers peut invoquer une transaction pour en tirer les conséquences, même s’il ne peut pas se la voir opposer.\n- À comparer avec Civ. 2e, 8 févr. 2018, n° 16-20.951 (transaction inopposable au coresponsable qui n’y est pas partie).',
+  notions: [['Transaction', 'contrat par lequel les parties terminent ou préviennent une contestation par des concessions réciproques (article 2044 du code civil)'], ['Franchise', 'part du dommage qui reste à la charge de l’assuré']],
+});
+cc('36635621', {
+  ref: 'Civ. 2e, 8 févr. 2018, n° 16-20.951',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '8 février 2018', numero: 'Pourvoi n° 16-20.951',
+  publication: 'Inédit (non publié au Bulletin)',
+  faits: 'Les deux parents d’un mineur sont déclarés civilement responsables des violences qu’il a commises. L’assureur de responsabilité civile de la mère indemnise la victime par une transaction, puis réclame au père la moitié de l’indemnité.',
+  procedure: '- Par arrêt du 26 mai 2016, rendu sur renvoi après cassation, la cour d’appel d’Aix-en-Provence juge la transaction opposable au père, qui ne pouvait l’ignorer, et le condamne à rembourser la moitié.\n- Le père se pourvoit en cassation.',
+  moyens: 'Selon le père, la transaction, à laquelle il n’était pas partie, ne lui était pas opposable, et sa condamnation envers la victime ne réglait pas la répartition de la dette entre coresponsables.',
+  probleme: 'La transaction conclue entre l’assureur d’un coresponsable et la victime est-elle opposable à l’autre coresponsable ?',
+  solution: '**Cassation totale.**\n- Au visa de l’ancien article 2051 du code civil : **la transaction conclue entre l’assureur et la victime ne pouvait être opposée au père, tiers à cette convention**, même s’il en connaissait l’existence.\n- Au visa de l’autorité de la chose jugée : la décision déclarant les deux parents responsables envers la victime ne tranchait pas la contribution à la dette entre eux.\nRenvoi devant la cour d’appel de Lyon.',
+  portee: '- Effet relatif de la transaction : elle ne lie que ses parties.\n- L’assureur qui a transigé doit établir, dans son recours, la part due par le coresponsable.',
+  notions: [['Effet relatif', 'un contrat ne crée d’obligations qu’entre ses parties (article 1199 du code civil)'], ['Contribution à la dette', 'répartition finale de la charge entre coresponsables, distincte de l’obligation envers la victime']],
+});
+cc('24818716', {
+  ref: 'Civ. 3e, 16 nov. 2011, n° 10-25.246',
+  juridiction: 'Cour de cassation, troisième chambre civile', date: '16 novembre 2011', numero: 'Pourvoi n° 10-25.246',
+  faits: 'En 1994, une entreprise de pavage réalise des travaux pour une commune. Des désordres apparaissent ; après expertise, l’entreprise est condamnée à indemniser la commune et assigne en garantie son assureur, qui invoque la prescription biennale. Les conditions générales indiquaient seulement : « toutes actions dérivant de ce contrat sont prescrites par deux ans […] (articles L. 114-1 et L. 114-2 du code des assurances) ».',
+  procedure: '- Par arrêt du 15 juin 2010, la cour d’appel de Paris juge cette information suffisante et rejette les demandes de l’assurée.\n- L’assurée se pourvoit en cassation.',
+  moyens: 'Selon l’assurée, la police devait rappeler les causes d’interruption de la prescription, et non seulement viser les articles.',
+  probleme: 'Une police qui mentionne le délai de deux ans et vise les articles L. 114-1 et L. 114-2, sans énoncer les causes d’interruption, informe-t-elle suffisamment l’assuré ?',
+  solution: '**Cassation**, au visa de l’article R. 112-1 du code des assurances : **l’assureur est tenu de rappeler dans le contrat, sous peine d’inopposabilité à l’assuré du délai de prescription de l’article L. 114-1, les causes d’interruption de la prescription biennale prévues à l’article L. 114-2**. Renvoi devant la cour d’appel de Paris autrement composée.',
+  portee: '- Sanction forte du devoir d’information : sans rappel des causes d’interruption, l’assureur perd le bénéfice du délai de deux ans.\n- Un simple renvoi aux articles ne suffit pas.',
+  notions: [['Prescription biennale', 'délai de deux ans pour agir en matière d’assurance (article L. 114-1)'], ['Interruption de la prescription', 'événement qui efface le délai écoulé et en fait courir un nouveau (article L. 114-2)']],
+});
+cc('19570914', {
+  ref: 'Civ. 2e, 2 oct. 2008, n° 07-19.672',
+  juridiction: 'Cour de cassation, deuxième chambre civile', date: '2 octobre 2008', numero: 'Pourvoi n° 07-19.672',
+  faits: 'Un chirurgien est assuré en responsabilité civile professionnelle par AGF jusqu’au 31 décembre 2002, puis par un autre assureur à partir du 1er janvier 2003. Un patient qu’il a opéré décède le 19 mars 2002. Le 7 mars 2003, sa famille assigne le chirurgien en référé-expertise. AGF, à qui le sinistre est déclaré, refuse sa garantie.',
+  procedure: '- Par arrêt du 12 juillet 2007, la cour d’appel de Bourges condamne AGF, assureur à la date du fait générateur, en invoquant une période transitoire de cinq ans pour les anciens contrats.\n- AGF se pourvoit en cassation.',
+  moyens: 'Selon AGF, le sinistre relevait du contrat en vigueur lors de la première réclamation, conclu avec le nouvel assureur.',
+  probleme: 'Quand plusieurs contrats successifs peuvent couvrir le même sinistre médical, lequel s’applique ?',
+  solution: '**Cassation**, au visa de l’article L. 251-2, alinéa 7, du code des assurances et de l’article 5 de la loi du 30 décembre 2002 : **lorsqu’un même sinistre est susceptible de mettre en jeu plusieurs contrats successifs, il est couvert en priorité par le contrat en vigueur au moment de la première réclamation**. Le nouveau contrat, en cours lors de la première réclamation (mars 2003), devait s’appliquer. Renvoi devant la cour d’appel d’Orléans.',
+  portee: '- Application de la garantie « base réclamation » en responsabilité médicale.\n- La période transitoire ne profite pas à l’ancien contrat quand un nouveau contrat est en cours lors de la réclamation.',
+  notions: [['Base réclamation', 'le sinistre est rattaché au contrat en cours lors de la première réclamation de la victime'], ['Fait générateur', 'événement à l’origine du dommage']],
+});
+const cj = (celex, x) => CD.fichesArrets.push({ question: 1, officiel: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:' + celex, verifie: '6 décembre 2026', sources: [], ...x });
+cj('62011CJ0166', {
+  ecli: 'ECLI:EU:C:2012:119',
+  ref: 'CJUE, 1er mars 2012, González Alonso, C-166/11',
+  juridiction: 'Cour de justice de l’Union européenne, cinquième chambre', date: '1er mars 2012', numero: 'Affaire C-166/11',
+  faits: 'En 2007, un employé d’un assureur rend visite à un particulier sur son lieu de travail et lui présente un « compte rémunéré à haut rendement ». Le client signe un contrat comprenant une assurance vie (capital minimal de 3 000 euros en cas de décès) dont les primes mensuelles sont investies dans des placements et produits financiers. En 2008, il demande l’annulation du contrat et la restitution des primes, en invoquant la loi espagnole sur les contrats conclus hors établissement.',
+  procedure: 'L’Audiencia Provincial de Oviedo (Espagne), saisie en appel, interroge la Cour par une question préjudicielle.',
+  moyens: 'Un contrat conclu hors établissement, offrant une assurance vie dont les primes sont investies dans des placements financiers, échappe-t-il à la directive 85/577 sur le démarchage, qui exclut les contrats d’assurance ?',
+  probleme: 'Un contrat d’assurance vie en unités de compte est-il un « contrat d’assurance » exclu de la directive sur le démarchage à domicile ?',
+  solution: 'La notion de contrat d’assurance reçoit une **interprétation autonome et uniforme**. Le contrat prévoit une assurance vie au sens strict : **sa qualification de contrat d’assurance n’apparaît pas manifestement erronée**. Les contrats « en unités de compte » sont courants et le législateur de l’Union les range dans l’assurance vie. **Ce contrat ne relève donc pas du champ d’application de la directive 85/577** (article 3, paragraphe 2, sous d). La Cour rappelle que la directive « assurance vie » prévoit par ailleurs un droit de renonciation du preneur.',
+  portee: '- La part financière d’un contrat n’exclut pas sa qualification d’assurance vie.\n- Le consommateur n’est pas sans protection : il dispose du droit de renonciation propre à l’assurance vie.',
+  notions: [['Unités de compte', 'supports d’investissement dont la valeur varie ; le risque financier pèse sur le souscripteur'], ['Interprétation autonome', 'sens propre au droit de l’Union, indépendant des droits nationaux']],
+});
+cj('62009CJ0236', {
+  ecli: 'ECLI:EU:C:2011:100',
+  ref: 'CJUE, 1er mars 2011, Test-Achats, C-236/09',
+  juridiction: 'Cour de justice de l’Union européenne, grande chambre', date: '1er mars 2011', numero: 'Affaire C-236/09',
+  faits: 'Une association belge de consommateurs et deux particuliers demandent l’annulation de la loi belge du 21 décembre 2007 transposant la directive 2004/113. Cette loi utilise la faculté, ouverte par l’article 5, paragraphe 2, de la directive, de faire varier primes et prestations d’assurance selon le sexe lorsque ce facteur est déterminant dans l’évaluation du risque.',
+  procedure: 'La Cour constitutionnelle de Belgique interroge la Cour sur la validité de cette disposition au regard du principe d’égalité.',
+  moyens: 'L’article 5, paragraphe 2, de la directive 2004/113, qui permet aux États de déroger sans limite de temps à la règle des primes et prestations unisexes, est-il compatible avec le principe d’égalité entre les femmes et les hommes ?',
+  probleme: 'Une directive peut-elle autoriser les États à maintenir sans limitation dans le temps des primes d’assurance différentes selon le sexe ?',
+  solution: 'La directive repose sur la prémisse que les situations des femmes et des hommes sont comparables au regard des primes et prestations d’assurance (articles 21 et 23 de la Charte des droits fondamentaux). Une disposition permettant aux États de **maintenir sans limitation dans le temps** une dérogation à la règle des primes et prestations unisexes est contraire à cet objectif. **L’article 5, paragraphe 2, de la directive 2004/113 est invalide avec effet au 21 décembre 2012.**',
+  portee: '- Depuis le 21 décembre 2012, le sexe ne peut plus faire varier primes et prestations dans les nouveaux contrats.\n- En droit français, voir l’article L. 111-7 du code des assurances.',
+  notions: [['Facteur actuariel', 'critère statistique utilisé pour évaluer un risque et fixer la prime'], ['Invalidité', 'la Cour déclare un acte de l’Union contraire à une règle supérieure ; elle peut en différer les effets']],
+});
+cj('62014CJ0240', {
+  ecli: 'ECLI:EU:C:2015:567',
+  ref: 'CJUE, 9 sept. 2015, Prüller-Frey, C-240/14',
+  juridiction: 'Cour de justice de l’Union européenne, première chambre', date: '9 septembre 2015', numero: 'Affaire C-240/14',
+  faits: 'Le 30 août 2010, une résidente autrichienne survole gratuitement en autogire une plantation en Espagne qu’elle envisage d’acheter au pilote. L’appareil s’écrase ; elle est blessée. L’autogire est assuré par Axa, selon une police soumise au droit allemand, qui n’admet pas l’action directe. Elle agit en Autriche contre le détenteur et l’assureur.',
+  procedure: 'Le Landesgericht Korneuburg (Autriche) interroge la Cour par des questions préjudicielles.',
+  moyens: 'La demande relève-t-elle exclusivement de la convention de Montréal ? L’action directe contre l’assureur dépend-elle de la loi du contrat d’assurance ou de la loi applicable à la responsabilité ?',
+  probleme: 'La victime peut-elle agir directement contre l’assureur du responsable quand la loi applicable au délit le permet, alors que la loi du contrat d’assurance ne le prévoit pas ?',
+  solution: '- Ce vol gratuit, au départ et à l’arrivée du même lieu, ne relève pas de la convention de Montréal (article 17) ni du règlement 2027/97.\n- **L’article 18 du règlement Rome II permet à la victime d’exercer une action directe contre l’assureur du responsable lorsqu’une telle action est prévue par la loi applicable à l’obligation non contractuelle, indépendamment de ce que prévoit la loi applicable au contrat d’assurance choisie par les parties.**',
+  portee: '- L’article 18 de Rome II offre deux rattachements alternatifs, favorables à la victime : la loi du délit ou la loi du contrat d’assurance.\n- Les parties au contrat ne peuvent pas priver la victime de l’action directe par leur choix de loi.',
+  notions: [['Action directe', 'action de la victime contre l’assureur de responsabilité du responsable'], ['Règlement Rome II', 'règlement (CE) n° 864/2007 sur la loi applicable aux obligations non contractuelles']],
+});
+}
