@@ -218,8 +218,13 @@ const App = (() => {
     if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); const { id } = route(); location.hash = `#/${p}${id ? '/' + id : ''}?${q}`; }
     if ('mnSon' in t.dataset) { Donnees.maj(d => { d.sonnerie = t.checked; }); if (t.checked) Minuteur.essai(); }
     if ('mnMat' in t.dataset) { Minuteur.solder(); Minuteur.poser({ ...Minuteur.etat(), matiere: t.value }); }
-    if ('import' in t.dataset && t.files[0]) t.files[0].text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); aDocs = o.documents || null; confirmerImport(o.date); }).catch(e => toast(e.message)).finally(() => { t.value = ''; });
+    if ('import' in t.dataset && t.files[0]) lireSauvegarde(t.files[0]).finally(() => { t.value = ''; });
   });
+  /* Sauvegarde déposée sur le bouton « Importer » : secours pour les apps Safari du Dock, où le sélecteur de fichiers ne s’ouvre parfois pas. */
+  const lireSauvegarde = f => f.text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); aDocs = o.documents || null; confirmerImport(o.date); }).catch(e => toast(e.message));
+  document.addEventListener('dragover', ev => { const z = ev.target.closest?.('.btn-fichier'); if (z) { ev.preventDefault(); z.classList.add('survol'); } });
+  document.addEventListener('dragleave', ev => ev.target.closest?.('.btn-fichier')?.classList.remove('survol'));
+  document.addEventListener('drop', ev => { const z = ev.target.closest?.('.btn-fichier'); if (!z) return; ev.preventDefault(); z.classList.remove('survol'); const f = ev.dataTransfer.files[0]; if (f) lireSauvegarde(f); });
   document.addEventListener('input', ev => {
     const t = ev.target;
     if (t.dataset.note) Donnees.maj(d => { (d.fiches[t.dataset.note] ||= {}).note = t.value; });
