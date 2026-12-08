@@ -226,7 +226,36 @@ const FicheAuto = (() => {
     const verif = verifier(plat, D, A, q);
     const html = plan.map(p => p.html.replace(/<details[\s\S]*?<\/details>/g, '')).join(' '), mf = mots(sansHtml(html)), pc = source ? Math.round(mf / source * 100) : 0;
     const chapo = [...entete.filter(x => norm(x) !== norm(c.titre)), ...sur.filter(x => norm(x) !== norm(c.titre))].slice(0, 3).map(md).join(' · ');
+    /* Format choisi à l’import (Schéma ou Tableau) : construit à partir des mêmes passages du cours, sans rien ajouter.
+       Une partie qui ne se prête pas au format est laissée de côté (elle reste dans la version classique). */
+    const fmt = ['schema', 'tableau'].includes(c.format) ? c.format : '';
+    const EXC = /(?<![\wÀ-ÿ])(?:toutefois|par exception|à titre exceptionnel|sauf|néanmoins|cependant|en revanche|à l['’]exception)(?:(?<=['’])|(?![\wÀ-ÿ]))/i, COND = /(?<![\wÀ-ÿ])(?:à condition (?:que|de|d['’])|sous réserve|lorsqu(?:e|['’])|dès lors que|il faut que|suppose|exige|conditions?)(?:(?<=['’])|(?![\wÀ-ÿ]))/i, EFF = /(?<![\wÀ-ÿ])(?:a pour effet|ont pour effet|entraînent?|emportent?|produisent?|en conséquence|par conséquent|il en résulte|sanctionnée?s?|nullité|est nul(?:le)?|engagent?|oblige(?:nt)?)(?:(?<=['’])|(?![\wÀ-ÿ]))/i;
+    const tousL = n => [...n.l, ...n.f.flatMap(tousL)];
+    const classer = n => { const P = [...new Set(tousL(n).filter(x => x.k !== 'tr').flatMap(x => phrases(x.t)).map(sansRien).filter(s => !inutile(s) && mots(s) <= 70))], pris = new Set(), prendre = f => P.filter(s => !pris.has(s) && f(s)).slice(0, 5).map(s => (pris.add(s), s));
+      const exc = prendre(s => EXC.test(s)), cond = prendre(s => COND.test(s)), eff = prendre(s => EFF.test(s)), pr = prendre(s => PRINCIPE.test(s) || DEF.test(s) || RART1.test(s) && NORMATIF.test(s)).slice(0, 2);
+      return { exc: exc.map(md), cond: cond.map(md), eff: eff.map(md), pr: pr.map(md) }; };
+    const C = entrees.map(e => classer(e.n));
+    const schemaAuto = () => entrees.flatMap(({ n }, p) => {
+      const k = C[p], titre = md(n.t), autres = k.cond.length + k.eff.length + k.exc.length, num = n.l.filter(x => x.k === 'li' && x.num);
+      if (k.pr.length && autres) return [{ type: 'regle', p, titre, etiquette: 'Règle ou idée clé', etiquetteExc: 'Nuances, exceptions et limites', principe: k.pr.join(' '), conditions: k.cond, effets: k.eff, exceptions: k.exc }];
+      if (num.length >= 2) return [{ type: 'etapes', p, titre, etapes: num.slice(0, 12).map(x => ({ t: md(x.t) })) }];
+      if (n.f.length >= 2) return [{ type: 'carte', p, titre, centre: titre, branches: n.f.slice(0, 8).map(y => { const s = tousL(y).filter(x => x.k !== 'tr').flatMap(x => phrases(x.t)).map(sansRien).find(s => !inutile(s) && mots(s) <= 60); return { t: md(y.t), ...(s && { d: md(s) }) }; }) }];
+      if (k.pr.length + autres >= 2) return [{ type: 'regle', p, titre, etiquette: 'Règle ou idée clé', etiquetteExc: 'Nuances, exceptions et limites', principe: k.pr.join(' ') || k.cond.concat(k.eff).shift(), conditions: k.pr.length ? k.cond : k.cond.slice(1), effets: k.pr.length || k.cond.length ? k.eff : k.eff.slice(1), exceptions: k.exc }];
+      return [];
+    });
+    const tableauAuto = () => {
+      const l = [];
+      entrees.forEach(({ n }, p) => { const tr = n.l.filter(x => x.k === 'tr'); if (tr.length >= 2 && tr.every(x => x.c.length === tr[0].c.length) && tr[0].c.length <= 6) l.push({ p, titre: md(n.t), cols: tr[0].c.map(md), lignes: tr.slice(1).map(x => x.c.map(md)) }); });
+      const cel = a => a.length ? a.join('<br>') : '—', lg = entrees.map(({ n }, p) => [p, md(n.t), C[p]]).filter(([, , k]) => [k.pr.concat(k.eff), k.cond, k.exc].filter(x => x.length).length >= 2);
+      if (lg.length) l.push({ p: lg[0][0], titre: 'Règles du cours, partie par partie', cols: ['Partie', 'Règle et effets', 'Conditions', 'Exceptions et limites'], lignes: lg.map(([, t, k]) => [t, cel(k.pr.concat(k.eff)), cel(k.cond), cel(k.exc)]) });
+      if (defs.length >= 2) l.push({ p: 0, titre: 'Définitions', cols: ['Notion', 'Définition'], lignes: defs.map(d => [md(d.m), md(d.s)]) });
+      if (arts.length) l.push({ p: 0, titre: 'Articles cités dans le cours', cols: ['Article', 'Ce qu’en dit le cours'], lignes: arts.map(a => [a.ref, a.texte]) });
+      const ok = arrets.filter(a => a.connu); if (ok.length) l.push({ p: 0, titre: 'Décisions citées dans le cours', cols: ['Décision', 'Apport'], lignes: ok.map(a => [a.ref, a.portee]) });
+      return l;
+    };
+    const vue = fmt === 'schema' ? schemaAuto() : fmt === 'tableau' ? tableauAuto() : [];
     return {
+      ...(fmt && { formatDemande: fmt }), ...(vue.length && { formats: { [fmt]: vue } }),
       id: c.id, matiere: c.matiere, perso: true, titre: esc(c.titre), duree: Math.max(2, Math.round(mf / 150)),
       resume: (chapo ? chapo + '. ' : '') + `Fiche tirée de ton cours : ${pluriel(entrees.length, 'partie')}, ${mf.toLocaleString('fr-FR')} mots pour ${source.toLocaleString('fr-FR')} dans le cours (${pc} %).`,
       source: 'Ton cours importé. Le contenu vient uniquement du cours : relis la fiche et les « Points à vérifier ».',

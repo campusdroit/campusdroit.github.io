@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '', corbeille: [], docs: [] });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '', corbeille: [], docs: [], favoris: [] });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -106,7 +106,7 @@ const Donnees = (() => {
   }
   function supprimerCompte() {
     const s = session(), c = lire('comptes', {}); delete c[s];
-    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:', 'espace:'].forEach(k => localStorage.removeItem(CLE + k + s)); if (typeof Docs === 'object') Docs.purger(s); deconnecter();
+    ecrire('comptes', c); ['donnees:', 'brouillon:', 'abime:donnees:', 'espace:', 'avant-import:'].forEach(k => localStorage.removeItem(CLE + k + s)); if (typeof Docs === 'object') Docs.purger(s); deconnecter();
   }
   /* Vérifie une sauvegarde avant de toucher aux données. Renvoie les données nettoyées. */
   function verifierSauvegarde(obj) {
@@ -120,7 +120,7 @@ const Donnees = (() => {
     d.agenda = d.agenda.filter(e => objet(e) && /^\d{4}-\d\d-\d\d$/.test(e.date) && /^\d\d:\d\d$/.test(e.debut) && /^\d\d:\d\d$/.test(e.fin)).map((e, i) => ({ ...e, id: id(e.id) || 'i' + i, titre: String(e.titre || ''), type: ['cours', 'td', 'revision', 'examen'].includes(e.type) ? e.type : 'cours' }));
     d.resultats = d.resultats.filter(r => objet(r) && Number.isFinite(r.score) && Number.isFinite(r.date));
     d.mode = ['auto', 'clair', 'sombre'].includes(d.mode) ? d.mode : 'auto';
-    d.cours = d.cours.filter(c => objet(c) && /^perso-[a-z0-9]+$/.test(c.id) && typeof c.texte === 'string' && connue(c.matiere)).map(c => ({ ...c, titre: String(c.titre || 'Sans titre'), src: objet(c.src) ? Object.fromEntries(['ens', 'etab', 'annee', 'nature', 'refs'].filter(k => typeof c.src[k] === 'string' && c.src[k]).map(k => [k, c.src[k].slice(0, 200)])) : undefined }));
+    d.cours = d.cours.filter(c => objet(c) && /^perso-[a-z0-9]+$/.test(c.id) && typeof c.texte === 'string' && connue(c.matiere)).map(c => ({ ...c, titre: String(c.titre || 'Sans titre'), format: ['schema', 'tableau'].includes(c.format) ? c.format : undefined, src: objet(c.src) ? Object.fromEntries(['ens', 'etab', 'annee', 'nature', 'refs'].filter(k => typeof c.src[k] === 'string' && c.src[k]).map(k => [k, c.src[k].slice(0, 200)])) : undefined }));
     const nombres = o => Object.fromEntries(Object.entries(o).filter(([, x]) => objet(x)).map(([k, x]) => [k, Object.fromEntries(Object.entries(x).filter(([, n]) => Number.isFinite(n) && n >= 0))]));
     d.temps = nombres(d.temps); d.tempsMat = nombres(d.tempsMat);
     for (const k of ['fiches', 'reponses']) d[k] = Object.fromEntries(Object.entries(d[k]).filter(([, x]) => objet(x)));
@@ -145,12 +145,28 @@ const Donnees = (() => {
     d.annot = Object.fromEntries(Object.entries(objet(d.annot) ? d.annot : {}).filter(([k, l]) => cleA(k) && Array.isArray(l)).map(([k, l]) => [k, l.filter(a => objet(a) && typeof a.q === 'string' && a.q).slice(0, 500).map(a => ({ id: id(a.id), c: COUL.includes(a.c) ? a.c : 'jaune', q: txt(a.q, 3000), av: txt(a.av, 40), ap: txt(a.ap, 40), note: txt(a.note, 2000), sec: txt(a.sec, 120), titre: txt(a.titre, 160), mat: id(a.mat), t: +a.t || 0, ...(a.m && { m: +a.m }), ...(a.epingle && { epingle: 1 }) }))]).filter(([, l]) => l.length));
     d.lecture = Object.fromEntries(Object.entries(objet(d.lecture) ? d.lecture : {}).filter(([k, p]) => cleA(k) && objet(p)).map(([k, p]) => [k, { k, r: Math.min(1, Math.max(0, +p.r || 0)), sec: txt(p.sec, 120), ancre: id(p.ancre), titre: txt(p.titre, 160), mat: id(p.mat), t: +p.t || 0 }]));
     d.derniere = cleA(d.derniere) ? d.derniere : '';
-    for (const k of ['fautes', 'examens', 'glossaire', 'perso', 'annot', 'lecture']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
+    d.favoris = [...new Set(d.favoris.filter(x => typeof x === 'string' && /^[\w-]{1,120}$/.test(x)))].slice(0, 1000);
+    for (const k of ['fautes', 'examens', 'glossaire', 'perso', 'annot', 'lecture', 'favoris']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }
-  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, redigees: (d.redigees || []).length, docs: (d.docs || []).length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
-  function importer(d) { if (!ecrire('donnees:' + session(), d)) throw Error('La mémoire du navigateur est pleine. Rien n’a été remplacé.'); cache = null; }
+  const resume = d => ({ resultats: d.resultats.length, fiches: Object.values(d.fiches).filter(f => f?.statut).length, notes: Object.values(d.fiches).filter(f => f?.note?.trim()).length, surlignages: Object.values(d.annot || {}).reduce((s, l) => s + l.length, 0), glossaire: (d.glossaire || []).length, fautes: (d.fautes || []).length, matieres: (d.matieresPerso || []).length, favoris: (d.favoris || []).length, copies: Object.keys(d.reponses).length, cours: d.cours.length, redigees: (d.redigees || []).length, docs: (d.docs || []).length, agenda: d.agenda.length, temps: Object.values(d.temps).reduce((s, j) => s + Object.values(j).reduce((a, b) => a + b, 0), 0) });
+  /* Restauration : les données actuelles sont gardées dans « avant-import » pour pouvoir annuler.
+     Sans cette copie (mémoire pleine), rien n’est remplacé, sauf si l’étudiant le confirme (sansCopie). */
+  const COPIE = () => 'avant-import:' + session();
+  function importer(d, sansCopie) {
+    const actuel = localStorage.getItem(CLE + 'donnees:' + session());
+    if (actuel && !sansCopie) try { localStorage.setItem(CLE + COPIE(), JSON.stringify({ date: Date.now(), donnees: actuel })); } catch { throw Object.assign(Error('Pas assez de place pour garder une copie de tes données actuelles. Rien n’a été remplacé.'), { copie: true }); }
+    if (!ecrire('donnees:' + session(), d)) throw Error('La mémoire du navigateur est pleine. Rien n’a été remplacé.'); cache = null;
+  }
+  const copieAvantImport = () => { const c = lire(COPIE(), null); return c && typeof c.donnees === 'string' && Number.isFinite(c.date) ? c : null; };
+  function annulerImport() {
+    const c = copieAvantImport(); if (!c) throw Error('Aucune restauration à annuler.');
+    try { localStorage.setItem(CLE + 'donnees:' + session(), c.donnees); } catch { throw Error('La mémoire du navigateur est pleine. Rien n’a été modifié.'); }
+    localStorage.removeItem(CLE + COPIE()); cache = null;
+  }
+  /* Date de la dernière activité enregistrée : sert à prévenir quand une sauvegarde est plus ancienne. */
+  const derniereActivite = d => Math.max(+d.dernierComptage || 0, +d.sauvegarde || 0, ...d.resultats.map(r => +r.date || 0), ...(d.redigees || []).map(f => +f.maj || 0), ...Object.values(d.annot || {}).flat().map(a => +a.m || +a.t || 0), ...Object.values(d.lecture || {}).map(p => +p.t || 0), ...(d.glossaire || []).map(x => +x.maj || 0), ...Object.values(d.reponses || {}).map(r => +r?.maj || 0));
   /* Demande au navigateur de ne pas effacer ces données quand il manque de place. */
   const proteger = () => navigator.storage?.persist?.().catch(() => false);
   const brouillon = { lire: () => lire('brouillon:' + session(), {}), ecrire: b => ecrire('brouillon:' + session(), b) };
@@ -210,5 +226,5 @@ const Donnees = (() => {
     d.fiches['suretes-cautionnement'] = { statut: 'encours', vu: Date.now() }; d.objectif = 20; d.parcours = 'jae'; d.approfs = { jae: ['fiscal-approfondi-1', 'dip-approfondi-1'] };
     ecrire('donnees:' + DEMO, d);
   }
-  return { session, compte, data, maj, inscrire, connecter, deconnecter, modifierCompte, changerMdp, supprimerCompte, verifier, verifierSauvegarde, resume, importer, proteger, brouillon, demo, jour, plus, quart, total, periode, serie, lundi, ajouterTemps, sha256, p2 };
+  return { session, compte, data, maj, inscrire, connecter, deconnecter, modifierCompte, changerMdp, supprimerCompte, verifier, verifierSauvegarde, resume, importer, copieAvantImport, annulerImport, derniereActivite, proteger, brouillon, demo, jour, plus, quart, total, periode, serie, lundi, ajouterTemps, sha256, p2 };
 })();

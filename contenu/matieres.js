@@ -3,6 +3,9 @@
    Fichier chargé avant les fiches et les exercices. */
 window.CD = { matieres: [], fiches: [], exercices: [] };
 CD.fiche = f => CD.fiches.push(f);
+/* Versions Schéma et Tableau d’une fiche existante (voir js/formats.js) : rattachées à son identifiant. */
+CD.formats = {};
+CD.format = (id, f) => { CD.formats[id] = f; };
 CD.exercice = e => CD.exercices.push(CD.melanger(e));
 CD.melanger = e => {
   // QCM : l'ordre des réponses change à chaque ouverture (sauf Vrai / Faux et Oui / Non).
