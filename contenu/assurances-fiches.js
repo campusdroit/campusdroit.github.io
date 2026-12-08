@@ -96,7 +96,7 @@ Contrat aléatoire au sens de l’art. 1108 C. civ. L’ancien art. 1964 le disa
 - **Assistance** : elle peut être une branche d’assurance.
 - **Cautionnement** : la caution garantit la dette d’autrui. L’assureur de responsabilité couvre la dette qui naît contre son assuré.`],
  ['Conditions de droit commun', `- Consentement non vicié et capacité.
-- Assureur **agréé** : l’absence d’agrément ne doit pas nuire à l’assuré de bonne foi (Com., 1er avr. 2014, cité en cours).
+- Assureur **agréé** : l’absence d’agrément ne doit pas nuire à l’assuré de bonne foi (Com., 1er avr. 2014, n° 12-14.418 et 12-15.339).
 - Contenu licite : Civ. 1re, 12 juill. 1989, sur du matériel d’occultisme, illustre la cause illicite en droit commun.`],
  ['L’intérêt d’assurance', `Art. L. 121-6. Toute personne ayant intérêt à conserver une chose peut l’assurer. Il peut être direct ou indirect. Il sépare la garantie de la spéculation.`],
  ['L’aléa', `Il s’apprécie **au jour du contrat**. Art. L. 121-15 : l’assurance est nulle si la chose a déjà péri ou ne peut plus être exposée au risque. On ne couvre pas un incendie déjà survenu.
@@ -154,7 +154,7 @@ F('ass-exclusions-legales', 'Faute de l’assuré, fait d’autrui et risques de
  ['Guerre, émeutes et mouvements populaires', `Art. L. 121-8. Ces risques sont exclus, sauf convention contraire.
 - Guerre **étrangère** : l’assuré prouve que le sinistre a une autre cause.
 - Guerre **civile**, émeute, mouvement populaire : l’assureur prouve cette cause.
-Le Sénat a adopté en juin 2025 une proposition créant une garantie des émeutes et modifiant ce texte. Vérifie où en est la procédure.`],
+Au 8 décembre 2026, l’article L. 121-8 reste dans sa version de 1976.`],
 ], ['Faute simple : couverte.', 'Intention : dommage voulu.', 'Faute d’autrui : garantie malgré sa gravité.', 'Guerre étrangère : preuve sur l’assuré.'], [['Art. L. 113-1, al. 2 C. assur.', 'Faute intentionnelle ou dolosive.'], ['Art. L. 121-2 C. assur.', 'Personnes dont l’assuré répond.'], ['Art. L. 121-8 C. assur.', 'Guerre, émeutes, mouvements populaires.'], ['Art. 1242 C. civ.', 'Responsabilité du fait d’autrui.']], ['Assimiler faute lourde et faute intentionnelle.', 'Appliquer L. 113-1 à la faute intentionnelle de l’enfant.', 'Mettre la même preuve pour la guerre étrangère et l’émeute.'], [['Qui prouve une émeute ?', 'L’assureur.'], ['Faut-il vouloir le dommage dans la faute dolosive ?', 'Non, il faut savoir qu’il est inéluctable.'], ['Règle de l’art. L. 121-2 ?', 'La gravité de la faute d’autrui est indifférente.']]);
 
 F('ass-sinistre', 'Le sinistre : déclaration, déchéance, preuve et fraude', 16, 'Réagir vite, prouver l’événement et ne pas tricher. Chaque manquement a sa sanction.', [
@@ -188,6 +188,7 @@ F('ass-subrogation', 'Provision, transaction et subrogation', 13, 'Après le pai
 - L’assureur de responsabilité peut invoquer la transaction conclue par son assuré avec la victime (Civ. 2e, 17 janv. 2008, n° 06-21.857).
 - Elle ne s’oppose pas en principe au coresponsable qui n’y a pas participé (Civ. 2e, 8 févr. 2018, n° 16-20.951).`],
  ['La subrogation spéciale', `Art. L. 121-12 C. assur. L’assureur qui a **payé l’indemnité due** exerce les droits de l’assuré contre le tiers responsable, dans la limite de ce qu’il a payé.
+- Depuis le 25 juin 2025, le texte réserve le recours de l’assureur contre le parent condamné prévu à l’art. L. 121-2, al. 2.
 - Domaine : assurances de dommages.
 - Il n’agit pas pour une somme plus forte que l’indemnité.
 - Il peut être libéré si l’assuré l’empêche d’être subrogé.`],
