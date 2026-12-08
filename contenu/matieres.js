@@ -37,6 +37,9 @@ CD.melanger = e => {
     ['comptabilite', 'Comptabilité'],
     ['penal-affaires', 'Droit pénal des affaires'],
   ]);
+  ue(7, 'Langue', [
+    ['anglais-juridique', 'Legal English / Anglais juridique'],
+  ]);
   ue(8, 'Unité fondamentale de droit des affaires', [
     ['fiscal-2', 'Droit fiscal 2'],
     ['dip-2', 'Droit international privé 2'],

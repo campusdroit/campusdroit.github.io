@@ -39,3 +39,9 @@ CD.entrainement = (matiere, source) => ({
   qcm: (id, titre, fiche, duree, l) => CD.exercice({ id, type: 'qcm', matiere, titre, fiche, duree, source, questions: l.map(([q, choix, bonnes, explication]) => ({ q, choix, bonnes, explication })) }),
   exo: (type, id, titre, fiche, duree, enonce, corrige, bareme) => CD.exercice({ id, type, matiere, titre, fiche, duree, source, enonce: CD.texte(enonce), corrige: corrige.map(([t, x]) => ({ titre: t, html: CD.texte(x) })), bareme: bareme.map(([critere, points]) => ({ critere, points })) }),
 });
+
+/* Corrigé détaillé d’une question de QCM : pourquoi la bonne réponse, pourquoi pas les autres, nuance éventuelle.
+   Les réponses sont mélangées à l’affichage : on désigne les propositions par leur contenu, jamais par une lettre. */
+CD.pourquoi = (pourquoi, autres, nuance) => `<b>Pourquoi :</b> ${pourquoi}` + (autres ? `<br><b>Les autres propositions :</b> ${autres}` : '') + (nuance ? `<br><b>Nuance :</b> ${nuance}` : '');
+/* Barème commun des cas pratiques de niveau M1 (total 20). */
+CD.baremeCasM1 = [['Faits pertinents dégagés et qualifications justifiées', 4], ['Règles exactes : textes, conditions, exceptions, jurisprudence', 5], ['Application précise aux faits, sans sauter d’étape', 6], ['Discussion des solutions possibles et des incertitudes', 3], ['Conclusion nette et rédaction claire', 2]];
