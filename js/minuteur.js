@@ -12,9 +12,23 @@ const Minuteur = (() => {
   let audio;
   function preparerSon() { try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch { /* pas de son */ } }
   function sonner() {
-    if (!audio) return;
+    if (!audio || Donnees.data().sonnerie === false) return;
+    audio.resume?.();
     [0, .28, .56].forEach((t, i) => { const o = audio.createOscillator(), g = audio.createGain(), a = audio.currentTime + t; o.frequency.value = [660, 830, 990][i]; g.gain.setValueAtTime(.0001, a); g.gain.exponentialRampToValueAtTime(.25, a + .03); g.gain.exponentialRampToValueAtTime(.0001, a + .6); o.connect(g).connect(audio.destination); o.start(a); o.stop(a + .65); });
   }
+  /* Fenêtre « Temps écoulé » : toujours affichée, quelle que soit la page ouverte (le son, lui, dépend du réglage). */
+  function alerte(texte) {
+    let b = $('#mn-fin');
+    if (!b) { b = document.createElement('div'); b.id = 'mn-fin'; b.setAttribute('role', 'alertdialog'); b.setAttribute('aria-labelledby', 'mn-fin-t'); document.body.append(b); }
+    b.innerHTML = `<span class="pic">${ic('minuteur')}</span><div><h2 id="mn-fin-t">Temps écoulé</h2><p></p><div class="actions"><button class="btn" data-mn-fermer>Fermer</button>${location.hash.startsWith('#/minuteur') ? '' : '<a class="btn gris" href="#/minuteur" data-mn-fermer>Voir le minuteur</a>'}</div></div>`;
+    b.querySelector('p').textContent = texte; b.hidden = false; b.querySelector('button').focus({ preventScroll: true });
+  }
+  const fermerAlerte = () => { const b = $('#mn-fin'); if (b) b.hidden = true; };
+  document.addEventListener('click', e => { if (e.target.closest('[data-mn-fermer]')) fermerAlerte(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#mn-fin:not([hidden])')) fermerAlerte(); });
+  /* Une seule sonnerie par fin : le premier onglet qui constate la fin la « réserve » ; les autres affichent seulement la fenêtre. */
+  const CLE_FIN = 'campusdroit:minuteur-fin';
+  window.addEventListener('storage', e => { if (e.key !== CLE_FIN || !e.newValue) return; try { const v = JSON.parse(e.newValue); if (v.s === Donnees.session()) alerte(v.texte); } catch { /* ignoré */ } });
   function demarrer() { preparerSon(); const m = { ...etat() }; if (m.etat === 'marche') return; compter(); m.etat = 'marche'; m.fin = Date.now() + m.reste * 1000; poser(m); }
   function pause() { const m = { ...etat() }; if (m.etat !== 'marche') return; compter(); m.reste = reste(m); m.etat = 'pause'; poser(m); }
   const basculer = () => etat().etat === 'marche' ? pause() : demarrer();
@@ -22,12 +36,15 @@ const Minuteur = (() => {
   function choisir(mode, min) { compter(); const a = etat(); poser({ ...neuf(mode, min), matiere: a.matiere }); }
   function lancer(min, libelle, matiere) { compter(); poser({ ...neuf('libre', min), libelle, matiere }); demarrer(); toast(`Minuteur lancé : ${min} min`); }
   function terminer() {
-    compter(); const m = etat(), M = MODES[m.mode]; let n;
+    const m = etat(), id = Donnees.session() + ':' + m.fin;
+    try { if (JSON.parse(localStorage.getItem(CLE_FIN) || '{}').id === id) return; } catch { /* valeur illisible : on continue */ }
+    compter(); const M = MODES[m.mode]; let n;
     if (m.phase === 'travail' && M.p) n = { ...m, phase: 'pause', duree: M.p * 60, cycles: m.cycles + 1 };
     else if (m.phase === 'pause') n = { ...m, phase: 'travail', duree: M.t * 60 };
     else n = { ...m, cycles: m.cycles + 1 };
-    poser({ ...n, etat: 'arret', reste: n.duree }); sonner();
-    toast(n.phase === 'pause' ? 'Session terminée. Lance ta pause quand tu veux.' : m.phase === 'pause' ? 'Pause terminée. On reprend ?' : 'Temps écoulé !');
+    const texte = n.phase === 'pause' ? 'Session terminée. Lance ta pause quand tu veux.' : m.phase === 'pause' ? 'Pause terminée. On reprend ?' : 'Ta session de révision est terminée.';
+    try { localStorage.setItem(CLE_FIN, JSON.stringify({ id, s: Donnees.session(), texte })); } catch { /* stockage plein : sans effet sur le minuteur */ }
+    poser({ ...n, etat: 'arret', reste: n.duree }); if (Date.now() - m.fin < 60000) sonner(); alerte(texte);
     if (location.hash.startsWith('#/minuteur')) App.rendre();
   }
 
@@ -58,5 +75,5 @@ const Minuteur = (() => {
   setInterval(tic, 1000);
   document.addEventListener('visibilitychange', () => { tic(); if (Donnees.session()) vider(); });
   window.addEventListener('pagehide', () => { if (Donnees.session()) { compter(); vider(); } });
-  return { MODES, etat, poser, reste, format, basculer, reinit, choisir, lancer, afficher, demarrer, solder() { if (Donnees.session()) { compter(); vider(); } }, contexte(c) { this.solder(); contexte = c; dernier = activite = Date.now(); } };
+  return { MODES, etat, essai() { preparerSon(); sonner(); }, poser, reste, format, basculer, reinit, choisir, lancer, afficher, demarrer, solder() { if (Donnees.session()) { compter(); vider(); } }, contexte(c) { this.solder(); contexte = c; dernier = activite = Date.now(); } };
 })();

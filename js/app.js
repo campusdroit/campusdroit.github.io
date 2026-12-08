@@ -217,6 +217,7 @@ const App = (() => {
     const t = ev.target;
     if (t.dataset.periode) { Etat.per[t.dataset.periode] = +t.value; Vues.remplirAccueil(); }
     if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); const { id } = route(); location.hash = `#/${p}${id ? '/' + id : ''}?${q}`; }
+    if ('mnSon' in t.dataset) { Donnees.maj(d => { d.sonnerie = t.checked; }); if (t.checked) Minuteur.essai(); }
     if ('mnMat' in t.dataset) { Minuteur.solder(); Minuteur.poser({ ...Minuteur.etat(), matiere: t.value }); }
     if ('import' in t.dataset && t.files[0]) t.files[0].text().then(x => { let o; try { o = JSON.parse(x); } catch { throw Error('Ce fichier n’est pas une sauvegarde CampusDroit.'); } aImporter = Donnees.verifierSauvegarde(o); aDocs = o.documents || null; confirmerImport(o.date); }).catch(e => toast(e.message)).finally(() => { t.value = ''; });
   });
