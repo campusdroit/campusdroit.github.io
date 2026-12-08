@@ -412,7 +412,7 @@ CD.guide = {
         ['p', 'Choisis un format, puis une matière avec le menu de filtre.'],
         ['img', 'exercices', 'Les six formats d’exercices.'],
         ['liste', [
-          '**QCM** : réponses corrigées immédiatement, avec explication.',
+          '**QCM** : sous chaque question, la consigne indique **Une seule réponse** ou **Plusieurs réponses possibles** (coche alors toutes les bonnes). La correction est immédiate et explique pourquoi la bonne réponse est juste et pourquoi les autres propositions sont fausses.',
           '**Cas pratiques** : résoudre un litige avec le syllogisme juridique.',
           '**Commentaires d’arrêt** : fiche d’arrêt puis commentaire.',
           '**Questions de cours** : plan et développement.',
