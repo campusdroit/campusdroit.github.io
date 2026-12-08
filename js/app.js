@@ -151,7 +151,7 @@ const App = (() => {
       Donnees.maj(d => { d.sauvegarde = Date.now(); }); rendre(); toast('Sauvegarde téléchargée. Garde ce fichier.');
     },
     'cours-suppr'(b) { dialogue(`<h2>Supprimer cette fiche ?</h2><p>Elle sera effacée de cet appareil. Ton document d’origine n’est pas touché.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="cours-suppr-oui" data-id="${esc(b.dataset.id)}">Supprimer la fiche</button><button class="btn gris" data-a="fermer">Annuler</button></div>`); },
-    'cours-suppr-oui'(b) { Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== b.dataset.id); d.fiches[b.dataset.id] = undefined; d.favoris = d.favoris.filter(x => x !== b.dataset.id); }); $('#dlg').close(); location.hash = '#/mes-cours'; rendre(); toast('Fiche supprimée'); },
+    'cours-suppr-oui'(b) { Donnees.maj(d => { d.cours = (d.cours || []).filter(c => c.id !== b.dataset.id); d.fiches[b.dataset.id] = undefined; d.favoris = d.favoris.filter(x => x !== b.dataset.id); Annot.oublier(d, b.dataset.id); }); $('#dlg').close(); location.hash = '#/mes-cours'; rendre(); toast('Fiche supprimée'); },
     async 'cours-ia'(b) {
       const f = b.closest('form'), t = f.texte.value.trim(); if (t.length < 80) return toast('Ajoute d’abord le texte de ton cours.'); if (t.length > 60000) return toast('Ce texte est trop long pour l’IA. Découpe-le par chapitre.');
       b.disabled = true; b.textContent = 'Rédaction en cours…';

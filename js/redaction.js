@@ -317,7 +317,7 @@ $(`[data-ed="citation"]`, b).setAttribute('aria-pressed', !!ancetre(n, 'blockquo
   };
   /* Accès rapide : les documents dont la lecture est en cours et les fiches modifiées récemment */
   function reprendre() {
-    const L = Object.values(Donnees.data().lecture || {}).filter(p => p.r > .02 && p.r < .98).sort((a, b) => b.t - a.t).slice(0, 3).map(p => [Annot.lien(p.k) + '?reprendre=1', p.titre || 'Document', `Lecture à ${Math.round(p.r * 100)} %${p.sec ? ' · ' + p.sec : ''}`]);
+    const L = Annot.enCours().sort((a, b) => b.t - a.t).slice(0, 3).map(p => [Annot.lien(p.k) + '?reprendre=1', p.titre || 'Document', `Lecture à ${Math.round(p.r * 100)} %${p.sec ? ' · ' + p.sec : ''}`]);
     const M = liste().slice().sort((a, b) => b.maj - a.maj).slice(0, 3).map(f => ['#/redaction/' + f.id, f.titre, 'Modifiée ' + quand(f.maj)]);
     const l = [...L, ...M]; return l.length ? `<section class="carte" style="margin-bottom:var(--ecart)"><h2>Reprendre</h2><div class="suite large rv">${l.map(([h, t, s]) => `<a href="${h}"><span>${esc(texte(t))}</span><small>${esc(s)}</small></a>`).join('')}</div><p class="nb" style="text-align:left;margin-top:8px">Tes passages surlignés et tes notes sont dans <a href="#/carnet">Mon carnet</a>.</p></section>` : '';
   }

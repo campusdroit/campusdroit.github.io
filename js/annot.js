@@ -139,7 +139,11 @@ const Annot = (() => {
     z.prepend(b);
   }
   /* Dernière lecture, pour le tableau de bord */
-  const derniere = () => { const d = D(), k = d.derniere, p = k && d.lecture?.[k]; return p && { ...p, lien: lien(k) + '?reprendre=1' }; };
+  const derniere = () => { const d = D(), k = d.derniere, p = k && existe(k) && d.lecture?.[k]; return p && { ...p, lien: lien(k) + '?reprendre=1' }; };
+  /* Une lecture en cours ne compte que si sa fiche existe encore (une fiche tirée d’un cours importé peut avoir été supprimée). */
+  const existe = k => { const [t, id] = String(k).split(':'); return t !== 'fiche' || CD.fiches.some(f => f.id === id); };
+  const enCours = () => Object.values(D().lecture || {}).filter(p => p.r > .02 && p.r < .98 && existe(p.k));
+  const oublier = (d, id) => { if (d.lecture) delete d.lecture['fiche:' + id]; if (d.derniere === 'fiche:' + id) d.derniere = ''; };
   const lien = k => { const [t, id] = k.split(':'); return t === 'fiche' ? '#/fiche/' + id : t === 'arret' ? '#/arret/' + id : '#/'; };
 
   const F = {
@@ -150,5 +154,5 @@ const Annot = (() => {
       $('#dlg').close(); toast(note ? 'Note enregistrée' : 'Note retirée'); Annot.apres?.(); Annot.apres = null;
     },
   };
-  return { COUL, appliquer, poser, retirer, noteDialogue, derniere, lien, liste, F };
+  return { COUL, appliquer, poser, retirer, noteDialogue, derniere, lien, liste, existe, enCours, oublier, F };
 })();
