@@ -73,7 +73,7 @@ CD.fiche({
       <ul><li>Le juge étatique doit se déclarer incompétent (art. 1448 CPC).</li>
       <li><strong>Exception</strong> : si le tribunal arbitral n’est pas encore saisi et que la convention est <strong>manifestement nulle ou manifestement inapplicable</strong>.</li>
       <li><strong>Limites</strong> : le juge ne peut pas relever d’office son incompétence, et l’effet négatif n’empêche pas les mesures provisoires ou conservatoires.</li>
-      <li><strong>Salariés et consommateurs</strong> : la protection de la partie faible fait échec à la clause.</li></ul>` },
+      <li><strong>Salariés</strong> : la clause compromissoire d’un contrat de travail international ne leur est pas opposable.</li><li><strong>Consommateurs</strong> : en arbitrage interne, la clause ne peut leur être opposée (art. 2061 C. civ.) ; en arbitrage international, le juge étatique l’écarte si elle est abusive (Civ. 1re, 30 sept. 2020, n° 18-19.241).</li></ul>` },
     { titre: 'VI. Comparer avec la clause attributive', html: `
       <ul><li><strong>Points communs</strong> : source conventionnelle, autonomie par rapport au contrat, effet positif et effet négatif.</li>
       <li><strong>Différences</strong> : juge privé et CPC pour l’arbitrage, juge d’un État membre et article 25 pour la clause attributive. Dans une chaîne de contrats, la clause d’arbitrage se transmet, alors que la clause attributive suppose le consentement du sous-acquéreur (Refcomp).</li></ul>` },
