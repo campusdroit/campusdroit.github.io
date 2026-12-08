@@ -169,7 +169,7 @@ const MesCours = {
   },
   liste: () => (Donnees.compte() && Donnees.data().cours || []).filter(c => c && /^perso-[\w-]+$/.test(c.id) && typeof c.texte === 'string'),
   charger() { // les fiches personnelles rejoignent les autres fiches le temps de la session
-    const l = this.liste(), k = JSON.stringify(l.map(c => [c.id, c.maj])) + (Donnees.compte()?.email || ''); if (k === this.k) return; this.k = k;
+    const l = this.liste(), k = JSON.stringify(l.map(c => [c.id, c.maj, c.gen])) + (Donnees.compte()?.email || ''); if (k === this.k) return; this.k = k;
     CD.fiches = CD.fiches.filter(f => !f.perso); CD.exercices = CD.exercices.filter(e => !e.perso); l.forEach(c => { try { const mat = CD.matieres.some(m => m.id === c.matiere) ? c.matiere : CD.matieres[0].id, f = this.fiche({ ...c, titre: String(c.titre), matiere: mat }); f.sources = this.sources({ ...c, matiere: mat }, f); CD.fiches.push(f); CD.exercices.push(...this.exercices(f)); } catch (e) { console.error(e); } });
   },
 };

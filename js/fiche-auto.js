@@ -131,8 +131,8 @@ const FicheAuto = (() => {
     });
     flush(); return h;
   }
-  function blocs(l) {
-    let h = '', i = 0; const P = condenser(l.map(x => x.k === 'li' || x.k === 'p' && !(CITATION.test(x.t) && mots(x.t) > 60) ? nettoyer(x.t) : null), l.map(x => x.k === 'li'));
+  function blocs(l, P) {
+    let h = '', i = 0; P ||= condenser(l.map(x => x.k === 'li' || x.k === 'p' && !(CITATION.test(x.t) && mots(x.t) > 60) ? nettoyer(x.t) : null), l.map(x => x.k === 'li'));
     while (i < l.length) {
       const x = l[i];
       if (x.k === 'li') { const num = x.num, it = []; while (i < l.length && l[i].k === 'li' && !!l[i].num === !!num) { const s = (P[i] || []).join(' '); if (s) it.push(`<li>${enrichir(s)}</li>`); i++; } if (it.length) h += num ? `<ol>${it.join('')}</ol>` : `<ul>${it.join('')}</ul>`; continue; }
@@ -145,6 +145,46 @@ const FicheAuto = (() => {
   const brutNoeud = (n, prof = 0) => brut(n.l) + n.f.map(y => `<p><strong>${md(y.t)}</strong></p>` + brutNoeud(y, prof + 1)).join('');
   function rendre(n, rel) { // contenu d’une partie, avec ses sous-parties
     return blocs(n.l) + n.f.map(y => (rel === 1 ? `<h3>${md(y.t)}</h3>` : rel === 2 ? `<h4>${md(y.t)}</h4>` : `<p><strong>${md(y.t)}</strong></p>`) + rendre(y, rel + 1)).join('');
+  }
+
+  /* ---------- Méthode 2 : sélectionner et hiérarchiser au lieu de tout garder ----------
+     L’ancienne méthode gardait presque toutes les phrases juridiques et recopiait le cours sous chaque partie.
+     Ici, chaque phrase reçoit un poids : règle, définition, référence, condition, exception l’emportent ; exemple, rappel, historique et digression passent après.
+     Chaque partie garde les phrases les plus utiles dans la limite d’un volume cible (50 à 70 % selon la longueur du cours),
+     sans jamais écarter une définition, un principe, une règle tirée d’un article ou une décision datée.
+     Les conditions et les exceptions restent à leur place (sorties de leur contexte, elles perdraient leur sens) et sont mises en gras. Rien n’est ajouté au cours. */
+  const EXC = /(?<![\wÀ-ÿ])(?:toutefois|par exception|à titre exceptionnel|sauf|néanmoins|cependant|en revanche|à l['’]exception)(?:(?<=['’])|(?![\wÀ-ÿ]))/i, COND = /(?<![\wÀ-ÿ])(?:à condition (?:que|de|d['’])|sous réserve|lorsqu(?:e|['’])|dès lors que|il faut que|suppose|exige|conditions?)(?:(?<=['’])|(?![\wÀ-ÿ]))/i, EFF = /(?<![\wÀ-ÿ])(?:a pour effet|ont pour effet|entraînent?|emportent?|produisent?|en conséquence|par conséquent|il en résulte|sanctionnée?s?|nullité|est nul(?:le)?|engagent?|oblige(?:nt)?)(?:(?<=['’])|(?![\wÀ-ÿ]))/i;
+  const EXEMPLE = /^(?:ex\.?\s*[:,]|exemple|par exemple|prenons|imaginons|illustration)|(?<![\wÀ-ÿ])par exemple(?![\wÀ-ÿ])/i;
+  const HISTO = /(?<![\wÀ-ÿ])(?:autrefois|jadis|historiquement|à l['’]origine|sous l['’]ancien régime|dans le code de 1804|en droit romain)(?![\wÀ-ÿ])/i;
+  const CONNECT = /^(?:ainsi|en effet|par ailleurs|de plus|en outre|d['’]ailleurs|de même|or|donc|alors|en fait|bien sûr|évidemment|il faut savoir que|il est à noter que|on peut dire que|on notera que|on remarquera que)\s*,?\s+(?=\S)/i;
+  const alleger = s => { const x = s.replace(CONNECT, '').replace(/\s*\((?:cf\.?|v\.|voir|supra|infra)\s[^()]{0,60}\)/gi, ''); return x === s || mots(x) < 4 ? s : x.charAt(0).toUpperCase() + x.slice(1); };
+  const defOk = s => DEF.test(s) && sujetOk(s.match(DEF)[1]) && mots(s) < 90 && !/\?$/.test(s);
+  const vital = s => defOk(s) || PRINCIPE.test(s) || RART1.test(s) && (NORMATIF.test(s) || mots(s) <= 60) || RJUR1.test(s) && RDATE.test(s) || PIEGE.test(s);
+  const poids = s => {
+    let p = 0;
+    if (defOk(s) || PRINCIPE.test(s)) p += 5; if (RART1.test(s)) p += 4; if (RJUR1.test(s) && RDATE.test(s)) p += 4;
+    if (EXC.test(s) || COND.test(s)) p += 3; if (PIEGE.test(s)) p += 3; if (EFF.test(s) || NORMATIF.test(s)) p += 2; if (/\*\*|«/.test(s)) p += 1;
+    if (EXEMPLE.test(s)) p -= 3; if (HISTO.test(s)) p -= 2; if (/\?$/.test(s)) p -= 2; if (REDITE.test(s)) p -= 4;
+    return p - Math.max(0, mots(s) - 45) / 25;
+  };
+  let cible = .6;
+  function choisir(P, puce) {
+    const all = []; P.forEach((l, j) => l && l.forEach((s, k) => all.push({ s, j, k, p: poids(s) + (k === 0 ? 1 : 0) + (puce[j] ? 1 : 0), g: vital(s) })));
+    if (all.length < 3) return P;
+    const total = all.reduce((t, x) => t + mots(x.s), 0); let n = all.reduce((t, x) => t + (x.g ? mots(x.s) : 0), 0), ex = 0;
+    all.filter(x => !x.g).sort((a, b) => b.p - a.p || a.j - b.j || a.k - b.k).forEach(x => {
+      const e = EXEMPLE.test(x.s); if (x.p < -2 || e && ex) return; // un seul exemple par partie suffit
+      if (n + mots(x.s) <= total * cible || x.p >= 3 && n + mots(x.s) <= total * (cible + .12)) { x.g = true; n += mots(x.s); if (e) ex++; }
+    });
+    if (!all.some(x => x.g)) all.slice(0, 2).forEach(x => { x.g = true; });
+    return P.map((l, j) => l && l.filter((_, k) => all.find(x => x.j === j && x.k === k).g));
+  }
+  function blocs2(l) {
+    const P = choisir(l.map(x => x.k === 'li' || x.k === 'p' && !(CITATION.test(x.t) && mots(x.t) > 60) ? nettoyer(x.t).map(alleger) : null), l.map(x => x.k === 'li'));
+    return blocs(l, P); // conditions et exceptions restent à leur place dans le raisonnement du cours ; elles sont mises en gras par enrichir()
+  }
+  function rendre2(n, rel) {
+    return blocs2(n.l) + n.f.map(y => (rel === 1 ? `<h3>${md(y.t)}</h3>` : rel === 2 ? `<h4>${md(y.t)}</h4>` : `<p><strong>${md(y.t)}</strong></p>`) + rendre2(y, rel + 1)).join('');
   }
 
   /* ---------- Qualité du texte importé ---------- */
@@ -198,7 +238,9 @@ const FicheAuto = (() => {
     if (entete.length && parts.length > 2 && !parts[0].m && parts[0].t !== 'Introduction' && mots(parts[0].t) <= 5 && parts.slice(1).every(p => p.m)) { entete.push(parts[0].t); parts[0] = { ...parts[0], t: 'Introduction' }; } // ligne d’auteur après la page de titre
     const seuil = source > 5000 ? 1500 : 600, detail = (source > 5000 || parts.length < 4) && parts.some(p => p.f.length > 1 && motsNoeud(p) > seuil);
     const entrees = []; parts.forEach(p => { if (detail && p.f.length > 1 && motsNoeud(p) > seuil) { entrees.push({ n: { t: p.t, l: p.l, f: [] }, niv: 1, src: p }); p.f.forEach(y => entrees.push({ n: y, niv: 2, src: y })); } else entrees.push({ n: p, niv: 1, src: p }); });
-    const plan = entrees.map(({ n, niv, src }) => ({ titre: md(n.t), niv, html: rendre(n, 1) + `<details class="complet"><summary>Voir ce passage dans le cours</summary>${brutNoeud(src)}</details>` }));
+    // méthode 2 (cours importés depuis la refonte, ou fiches régénérées) : sélection hiérarchisée, sans recopier le cours sous chaque partie
+    const v2 = c.gen === 2; cible = source <= 3000 ? .75 : source <= 8000 ? .65 : .55;
+    const plan = entrees.map(({ n, niv, src }) => ({ titre: md(n.t), niv, html: v2 ? rendre2(n, 1) : rendre(n, 1) + `<details class="complet"><summary>Voir ce passage dans le cours</summary>${brutNoeud(src)}</details>` }));
 
     // références sur l’ensemble du cours
     const D = decisions(plat), A = articles(plat), ph = plat.split('\n').flatMap(phrases).map(sansRien);
@@ -229,7 +271,6 @@ const FicheAuto = (() => {
     /* Format choisi à l’import (Schéma ou Tableau) : construit à partir des mêmes passages du cours, sans rien ajouter.
        Une partie qui ne se prête pas au format est laissée de côté (elle reste dans la version classique). */
     const fmt = ['schema', 'tableau'].includes(c.format) ? c.format : '';
-    const EXC = /(?<![\wÀ-ÿ])(?:toutefois|par exception|à titre exceptionnel|sauf|néanmoins|cependant|en revanche|à l['’]exception)(?:(?<=['’])|(?![\wÀ-ÿ]))/i, COND = /(?<![\wÀ-ÿ])(?:à condition (?:que|de|d['’])|sous réserve|lorsqu(?:e|['’])|dès lors que|il faut que|suppose|exige|conditions?)(?:(?<=['’])|(?![\wÀ-ÿ]))/i, EFF = /(?<![\wÀ-ÿ])(?:a pour effet|ont pour effet|entraînent?|emportent?|produisent?|en conséquence|par conséquent|il en résulte|sanctionnée?s?|nullité|est nul(?:le)?|engagent?|oblige(?:nt)?)(?:(?<=['’])|(?![\wÀ-ÿ]))/i;
     const tousL = n => [...n.l, ...n.f.flatMap(tousL)];
     const classer = n => { const P = [...new Set(tousL(n).filter(x => x.k !== 'tr').flatMap(x => phrases(x.t)).map(sansRien).filter(s => !inutile(s) && mots(s) <= 70))], pris = new Set(), prendre = f => P.filter(s => !pris.has(s) && f(s)).slice(0, 5).map(s => (pris.add(s), s));
       const exc = prendre(s => EXC.test(s)), cond = prendre(s => COND.test(s)), eff = prendre(s => EFF.test(s)), pr = prendre(s => PRINCIPE.test(s) || DEF.test(s) || RART1.test(s) && NORMATIF.test(s)).slice(0, 2);
@@ -256,7 +297,7 @@ const FicheAuto = (() => {
     const vue = fmt === 'schema' ? schemaAuto() : fmt === 'tableau' ? tableauAuto() : [];
     return {
       ...(fmt && { formatDemande: fmt }), ...(vue.length && { formats: { [fmt]: vue } }),
-      id: c.id, matiere: c.matiere, perso: true, titre: esc(c.titre), duree: Math.max(2, Math.round(mf / 150)),
+      id: c.id, matiere: c.matiere, perso: true, gen: v2 ? 2 : 1, regen: !!c.regen, titre: esc(c.titre), duree: Math.max(2, Math.round(mf / 150)),
       resume: (chapo ? chapo + '. ' : '') + `Fiche tirée de ton cours : ${pluriel(entrees.length, 'partie')}, ${mf.toLocaleString('fr-FR')} mots pour ${source.toLocaleString('fr-FR')} dans le cours (${pc} %).`,
       source: 'Ton cours importé. Le contenu vient uniquement du cours : relis la fiche et les « Points à vérifier ».',
       plan, aRetenir: ret.slice(0, 8).map(enrichir), articles: arts.map(({ ref, texte }) => ({ ref, texte })), arrets: arrets.map(({ ref, portee }) => ({ ref, portee })), pieges: pieges.map(enrichir), cartes: cartes.slice(0, 30), verifier: verif.map(x => ({ passage: esc(x.passage), raison: esc(x.raison) })), stats: { source, fiche: mf, pc }
