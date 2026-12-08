@@ -138,7 +138,7 @@ CD.format('pi-validite', {
     { type: 'carte', p: 4, titre: 'Marques notoires et marques renommées',
       centre: 'Deux exceptions au <strong>principe de spécialité</strong>',
       branches: [
-        { t: 'Marque notoire', d: 'Très connue du public concerné, appréciée souverainement par les juges (notoriété acquise ou perdue). Dispense de dépôt ; 5 ans pour faire annuler un dépôt (forclusion) ; action en responsabilité civile (Boeing).', ref: 'art. 6 bis CUP ; art. L.713-5 CPI' },
+        { t: 'Marque notoire', d: 'Très connue du public concerné, appréciée souverainement par les juges (notoriété acquise ou perdue). Dispense de dépôt ; 5 ans pour faire annuler un dépôt (prescription, art. L.716-2-7 CPI) ; action en responsabilité civile (Boeing).', ref: 'art. 6 bis CUP ; art. L.713-5 CPI' },
         { t: 'Marque de renommée', d: 'Connue d’une partie significative du public. Usage interdit, même pour des produits non similaires, s’il tire indûment profit de la marque ou lui porte préjudice : véritable action en contrefaçon.', ref: 'art. L.713-3 CPI' },
         { t: 'Citroën / Polestar (2020, 2021)', d: 'Similitude faible : pas de contrefaçon ; mais atteinte à la marque de renommée → indemnisation.' },
       ] },
@@ -200,7 +200,7 @@ CD.format('pi-naissance-perte', {
       principe: 'Dans les <strong>2 mois suivant la publication</strong> de la demande, une opposition peut être formée auprès du directeur général de l’INPI en cas d’atteinte à un droit antérieur.', ref: 'art. L.712-4 CPI',
       conditions: ['Marque antérieure ; marque renommée ; dénomination sociale ; nom commercial, enseigne, nom de domaine non local ; indication géographique ; collectivité ; entité publique.', 'Aussi pour une marque protégée dans un État partie à la CUP.'],
       effets: ['L’INPI ne contrôlant pas l’antériorité, l’opposition permet au titulaire d’un droit antérieur d’agir avant l’enregistrement (6 000 à 7 000 oppositions pour 90 000 dépôts en 2024).'],
-      exceptions: ['Rejet définitif de la demande : recours du déposant dans les 2 mois ; pourvoi possible du directeur de l’INPI.'], etiquetteExc: 'Recours' },
+      exceptions: ['Rejet définitif de la demande : recours du déposant devant la cour d’appel dans le mois de la notification ; pourvoi en cassation ouvert aux parties et au directeur de l’INPI.'], etiquetteExc: 'Recours' },
     { type: 'etapes', p: 2, titre: 'Agir contre un contrefacteur',
       etapes: [
         { t: 'Dès le dépôt : saisie-contrefaçon', d: 'Notification d’une copie de la demande au présumé contrefacteur : les faits postérieurs peuvent être constatés et poursuivis.', ref: 'art. L.716-4-1 CPI' },
@@ -236,11 +236,11 @@ CD.format('pi-naissance-perte', {
       cols: ['Étape', 'Délai', 'Texte ou source'],
       lignes: [
         ['Opposition', '2 mois à compter de la publication de la demande.', 'Art. L.712-4 CPI'],
-        ['Recours contre un rejet définitif', '2 mois.', 'Fiche (cours).'],
+        ['Recours contre un rejet définitif', '1 mois à compter de la notification.', 'Art. R.411-21 CPI'],
         ['Action au fond après saisie-contrefaçon', '30 jours (20 jours ouvrables ou 31 jours civils).', 'Fiche (cours).'],
         ['Durée de la marque', '10 ans, renouvelables.', 'Art. L.712-9 CPI'],
         ['Déchéance pour non-usage', '5 ans ininterrompus sans usage sérieux.', 'Art. L.714-5 CPI'],
-        ['Usage tardif sans effet', 'Commencé dans les 3 mois précédant la demande de déchéance.', 'Fiche (cours).'],
+        ['Usage tardif sans effet', 'Commencé dans les 3 mois précédant la demande de déchéance.', 'Art. L.716-3 CPI'],
       ] },
     { p: 2, titre: 'Saisie réelle et saisie descriptive',
       cols: ['Saisie', 'Contenu', 'Intérêt'],
@@ -289,9 +289,9 @@ CD.format('pi-contrefacon', {
       centre: 'La contrefaçon : délit civil et pénal',
       branches: [
         { t: 'Compétence et prescription', l: ['Civil : 10 tribunaux judiciaires spécialisés ; pénal : pas de spécialisation.', 'Prescription civile : 5 ans ; pénale : 6 ans ; à compter du dernier fait.', 'Preuve : saisie-contrefaçon.'] },
-        { t: 'Sanctions pénales', d: 'L.716-10 CPI : 3 ans et 300 000 € (5 ans et 500 000 € en cas de bande organisée, de réseau en ligne ou de marchandises dangereuses) ; L.716-9 CPI, importation, exportation ou production : 4 ans et 400 000 € (7 ans et 750 000 €) ; personne morale : amende quintuplée ; publication de la décision.' },
+        { t: 'Sanctions pénales', d: 'L.716-10 CPI : 3 ans et 300 000 € (7 ans et 750 000 € en cas de bande organisée, de réseau en ligne ou de marchandises dangereuses) ; L.716-9 CPI, importation, exportation ou production : 4 ans et 400 000 € (7 ans et 750 000 €) ; personne morale : amende quintuplée ; publication de la décision.' },
         { t: 'Sanctions civiles', l: ['Publication du jugement, cessation, dommages et intérêts (réparation intégrale, pas de punitive damages).', 'Depuis 2007 : somme forfaitaire au moins supérieure aux redevances d’un licencié.', 'Art. L.716-4-10 : conséquences économiques négatives, préjudice moral, bénéfices du contrefacteur.'] },
-        { t: 'Amende civile (faute lucrative)', d: 'Art. 1254 C. civ., issu de la loi du 30 avril 2025 (le cours cite l’art. 1255) : somme versée à l’État, sur demande du ministère public, en plus des dommages et intérêts.' },
+        { t: 'Amende civile (faute lucrative)', d: 'Art. 1254 C. civ., issu de la loi du 30 avril 2025 (le cours cite l’art. 1255) : sanction civile demandée par le ministère public, en plus des dommages et intérêts, versée à un fonds de financement des actions de groupe.' },
       ] },
   ],
   tableau: [
@@ -314,9 +314,9 @@ CD.format('pi-contrefacon', {
     { p: 3, titre: 'Sanctions civiles et pénales',
       cols: ['Voie', 'Sanctions', 'Texte'],
       lignes: [
-        ['Pénale', '3 ans et 300 000 € (L.716-10) ; 4 ans et 400 000 € pour importation, exportation ou production (L.716-9) ; aggravation à 5 ans et 500 000 € ou 7 ans et 750 000 € ; amende quintuplée pour la personne morale, publication.', 'Art. L.716-9 et L.716-10 CPI'],
+        ['Pénale', '3 ans et 300 000 € (L.716-10) ; 4 ans et 400 000 € pour importation, exportation ou production (L.716-9) ; aggravation à 7 ans et 750 000 € dans les deux cas ; amende quintuplée pour la personne morale, publication.', 'Art. L.716-9 et L.716-10 CPI'],
         ['Civile', 'Cessation, publication, dommages et intérêts ou somme forfaitaire.', 'Art. L.716-4-10 CPI'],
-        ['Amende civile', 'Somme versée à l’État en cas de faute lucrative.', 'Art. 1254 C. civ.'],
+        ['Amende civile', 'Sanction civile en cas de faute lucrative ayant causé des dommages en série.', 'Art. 1254 C. civ.'],
       ],
       note: 'Pièges : réciter les peines aggravées sans vérifier ; citer l’art. 1255 C. civ. pour l’amende civile.' },
   ],
