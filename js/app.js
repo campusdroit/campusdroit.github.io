@@ -7,7 +7,7 @@ const App = (() => {
   const GROUPES = [
     ['', [['accueil', '', 'Tableau de bord']]],
     ['Réviser', [['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices'], ['rythme', 'revisions', 'Révisions']]],
-    ['Ressources', [['commentaire', 'jurisprudence', 'Jurisprudence'], ['livre', 'lexique', 'Lexique'], ['methode', 'methodes', 'Méthodologie'], ['balance', 'sources', 'Sources officielles']]],
+    ['Ressources', [['commentaire', 'jurisprudence', 'Jurisprudence'], ['journal', 'veille', 'Veille juridique'], ['livre', 'lexique', 'Lexique'], ['methode', 'methodes', 'Méthodologie'], ['balance', 'sources', 'Sources officielles']]],
     ['Mon travail', [['plus', 'mes-cours', 'Mes fiches'], ['livre', 'carnet', 'Mon carnet'], ['espace', 'espace', 'Espace de travail']]],
     ['Organisation', [['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances']]],
   ];
@@ -31,6 +31,7 @@ const App = (() => {
     const n = evtsDu(j).length; if (n) l.push([`${pluriel(n, 'événement')} aujourd’hui`, 'Voir le planning', '#/planning']);
     const rv = Progres.resumeAccueil(); if (rv) l.push(rv); // inclut les fiches marquées « À revoir »
     const r = rv ? 0 : CD.fiches.filter(f => D.fiches[f.id]?.statut === 'revoir').length; if (r) l.push([`${pluriel(r, 'fiche')} à revoir`, 'Reprendre maintenant', '#/fiches?statut=revoir']);
+    const vj = Veille.aSignaler(); if (vj) l.push(vj);
     if (Donnees.serie() && Donnees.total(new Date()) < 60) l.push(['Ta série continue ?', 'Révise au moins une minute aujourd’hui', prochainPas()]);
     return l;
   }
@@ -49,7 +50,7 @@ const App = (() => {
   function rendre() {
     MatPerso.sync(); // matières personnelles du compte connecté (aucune sans connexion)
     Notifs.planifier(); // met à jour les rappels prévus (connexion, déconnexion, planning, réglages)
-    Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide' || route().p === 'soutenir' && Soutien.ouvert()) && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
+    Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide' || route().p === 'soutenir' && Soutien.ouvert() || route().p === 'veille') && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp, route().id, route().q) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
     MesCours.charger(); const { p, id, q } = route(), neuf = location.hash !== dernierHash; dernierHash = location.hash;
     $('#racine').innerHTML = cadre();
     const connue = (p === 'accueil' || NAV.some(n => n[1] === p)) || PARENT[p], actif = PARENT[p] || p;
@@ -162,9 +163,9 @@ const App = (() => {
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
     'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A, MatPerso.A, Carnet.A, Arret.A);
+  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A, MatPerso.A, Carnet.A, Arret.A, Veille.A);
   const F = {
-    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F, ...MatPerso.F, ...Annot.F, ...Carnet.F,
+    ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F, ...MatPerso.F, ...Annot.F, ...Carnet.F, ...Veille.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
     connexion(v) { const mdp = Donnees.connecter(v.email, v.mdp); Donnees.proteger(); Modifs.appliquer(); Admin.ouvrir(mdp).catch(() => {}).finally(() => { if (route().p === 'admin') rendre(); }); rendre(); },
     profil(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.modifierCompte({ prenom: v.prenom.trim(), nom: v.nom.trim() }); rendre(); toast('Modifications enregistrées'); },

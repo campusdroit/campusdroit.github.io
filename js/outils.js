@@ -21,6 +21,7 @@ const TRACES = {
   fleche: '<path d="M4 12h16M14 6l6 6-6 6"/>', gauche: '<path d="m14.500 6-6 6 6 6"/>', droite: '<path d="m9.500 6 6 6-6 6"/>', bas: '<path d="m5 9 7 7 7-7"/>',
   recherche: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>', cloche: '<path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20h4"/>',
   horloge: '<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" stroke="#000"/>', rythme: '<rect x="3" y="4" width="18" height="16" rx="4" fill="currentColor"/><path d="M5.500 12.500h3l2-3.500 3 6 2-2.500h3" stroke="#000"/>',
+  journal: '<path d="M5 4.500h11.500A1.500 1.500 0 0 1 18 6v12.500a1.500 1.500 0 0 0 1.500 1.500H6a2.500 2.500 0 0 1-2.500-2.500V6A1.500 1.500 0 0 1 5 4.500z"/><path d="M18 9h1.500A1.500 1.500 0 0 1 21 10.500v8a1.500 1.500 0 0 1-1.500 1.500M7 8.500h7M7 12h7M7 15.500h4"/>',
   livre: '<path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>', coupe: '<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 4 1.500 5 3.700 5M17 6h3.500c0 4-1.500 5-3.700 5M12 15v4M8 20h8"/>',
   balance: '<path d="M12 3.500v16M7.500 20h9M5 6.500h14M5 6.500l-3 7h6zM19 6.500l-3 7h6z"/><path d="M2 13.500a3 3 0 0 0 6 0M16 13.500a3 3 0 0 0 6 0" fill="currentColor"/>',
   qcm: '<path d="m3.500 6 1.500 1.500L8 4.500M3.500 13l1.500 1.500 3-3M11.500 6h9M11.500 13h9M11.500 19.500h9M4 19.500h3"/>', cas: '<rect x="3.500" y="7.500" width="17" height="12.500" rx="2.500"/><path d="M9 7.500V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2.500M3.500 13h17"/>',

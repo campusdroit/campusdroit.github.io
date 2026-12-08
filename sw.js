@@ -3,13 +3,21 @@
    Règle : le réseau d'abord. En ligne, l'étudiant reçoit toujours la dernière version publiée ; la copie ne sert que hors connexion. */
 const CACHE = 'campusdroit-fichiers', NOTIFS = 'campusdroit-notifs';
 
-/* Notifications : le serveur envoie un simple « réveil », sans texte. Le texte vient de la copie locale préparée par js/notifs.js. */
+/* Notifications : le serveur envoie un simple « réveil », sans texte. Le texte vient de la copie locale préparée par js/notifs.js.
+   Veille juridique : si l’appareil l’a demandée, on interroge le serveur (/veille) sur la dernière veille annoncée (titre public). */
 self.addEventListener('push', e => e.waitUntil((async () => {
   const c = await caches.open(NOTIFS), u = new URL('notifs-miroir.json', self.registration.scope).href, r = await c.match(u);
   const m = r ? await r.json().catch(() => ({})) : {}, now = Date.now(), vus = m.vus || [];
   const l = (m.l || []).filter(x => x.t <= now + 5 * 6e4 && x.t >= now - 3 * 36e5 && !vus.includes(x.t)).slice(-3);
-  if (!l.length) l.push({ t: 0, titre: 'CampusDroit', corps: 'C’est le moment de reprendre tes révisions.', url: '#/' });
-  await c.put(u, new Response(JSON.stringify({ ...m, vus: vus.concat(l.map(x => x.t)).slice(-60) }), { headers: { 'Content-Type': 'application/json' } }));
+  let vue = m.veilleVue || '';
+  if (m.veille && /^https:\/\/[\w.-]+$/.test(m.serveur || '')) {
+    const v = await fetch(m.serveur + '/veille', { cache: 'no-store' }).then(x => x.ok ? x.json() : {}).catch(() => ({}));
+    if (/^\d{4}-\d{2}-\d{2}-[a-z0-9-]{1,60}$/.test(v.id || '') && v.id !== vue && v.t > now - 12 * 36e5) {
+      l.push({ t: 'veille-' + v.id, titre: 'Nouvelle veille juridique', corps: String(v.titre || 'Une nouvelle veille juridique est disponible.').slice(0, 180), url: '#/veille/' + v.id }); vue = v.id;
+    }
+  }
+  if (!l.length) l.push(m.veille && !m.rappels ? { t: 0, titre: 'Veille juridique', corps: 'Retrouve les dernières publications de la veille juridique.', url: '#/veille' } : { t: 0, titre: 'CampusDroit', corps: 'C’est le moment de reprendre tes révisions.', url: '#/' });
+  await c.put(u, new Response(JSON.stringify({ ...m, veilleVue: vue, vus: vus.concat(l.map(x => x.t).filter(t => typeof t === 'number')).slice(-60) }), { headers: { 'Content-Type': 'application/json' } }));
   await Promise.all(l.map(x => self.registration.showNotification(x.titre, { body: x.corps, icon: 'img/app/icon-192.png', tag: 'cd-' + (x.t || now), data: { url: x.url } })));
 })()));
 self.addEventListener('notificationclick', e => {

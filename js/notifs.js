@@ -1,4 +1,5 @@
-/* Mes notifications : rappels du planning, encouragements et objectif de la semaine.
+/* Mes notifications : rappels du planning, encouragements et objectif de la semaine (avec un compte) ;
+   nouvelles veilles juridiques (sans compte, réglage propre à l’appareil : appareil().veille).
    Le texte est préparé sur l’appareil, à partir des données de l’étudiant, et rangé dans une copie locale lue par sw.js.
    Le serveur d’envoi (dossier outils/notifications) reçoit seulement : un identifiant tiré au hasard, l’adresse d’abonnement
    du navigateur et des heures de réveil. Jamais de titre, de fiche, de cours, de note, de nom ni d’adresse e-mail.
@@ -27,6 +28,7 @@ const Notifs = (() => {
   }
   const actif = () => { const a = appareil(); return support() === 'ok' && Notification.permission === 'granted' && !!a && a.compte === Donnees.session() && !Donnees.compte()?.demo; };
   const enPause = () => prefs().pause > Date.now();
+  const veilleActive = () => support() === 'ok' && Notification.permission === 'granted' && !!appareil()?.veille;
   const pret = () => Promise.race([navigator.serviceWorker.ready, new Promise((_, n) => setTimeout(() => n(Error('L’application n’est pas encore prête. Recharge la page puis réessaie.')), 8000))]);
 
   /* Les moments où l’étudiant veut être prévenu, sur les 14 prochains jours, dans ses jours et heures. */
@@ -62,8 +64,9 @@ const Notifs = (() => {
   /* Copie locale lue par sw.js à la réception d’un réveil. Elle reste sur l’appareil. */
   const adresse = () => new URL('notifs-miroir.json', document.baseURI).href;
   async function miroir(l) {
-    const c = await caches.open(MIROIR), r = await c.match(adresse()), vus = r ? ((await r.json().catch(() => ({}))).vus || []).filter(t => t > Date.now() - JOUR) : [];
-    await c.put(adresse(), new Response(JSON.stringify({ l, vus }), { headers: { 'Content-Type': 'application/json' } }));
+    const c = await caches.open(MIROIR), r = await c.match(adresse()), m = r ? await r.json().catch(() => ({})) : {}, vus = (m.vus || []).filter(t => t > Date.now() - JOUR);
+    // veille : sw.js demande au serveur quelle veille est annoncée ; veilleVue évite de montrer deux fois la même.
+    await c.put(adresse(), new Response(JSON.stringify({ l, vus, rappels: actif(), veille: veilleActive(), serveur: serveur(), veilleVue: m.veilleVue || '' }), { headers: { 'Content-Type': 'application/json' } }));
   }
   async function appel(chemin, corps) {
     const r = await fetch(serveur() + chemin, { method: corps ? 'POST' : 'GET', headers: corps ? { 'Content-Type': 'application/json' } : {}, body: corps && JSON.stringify(corps), keepalive: !!corps, cache: 'no-store' }).catch(() => null);
@@ -79,10 +82,10 @@ const Notifs = (() => {
     if (s.endpoint !== a.endpoint) poser({ ...a, endpoint: s.endpoint });
     const l = actif() ? creneaux() : [];
     if (a.test > Date.now()) l.push({ t: a.test, titre: 'Test réussi', corps: 'Les notifications de CampusDroit fonctionnent, même quand l’application est fermée.', url: '#/parametres' });
-    const cle = JSON.stringify([s.endpoint, l]) + Donnees.jour(new Date());
+    const cle = JSON.stringify([s.endpoint, l, veilleActive()]) + Donnees.jour(new Date());
     if (!force && cle === dernier) return;
     await miroir(l);
-    await appel('/abonnement', { id: a.id, endpoint: s.endpoint, creneaux: l.map(x => x.t) });
+    await appel('/abonnement', { id: a.id, endpoint: s.endpoint, creneaux: l.map(x => x.t), veille: veilleActive() });
     dernier = cle; bravo();
   }
   const planifier = () => { clearTimeout(minuterie); minuterie = setTimeout(() => synchroniser().catch(() => {}), 1500); };
@@ -98,7 +101,8 @@ const Notifs = (() => {
     pret().then(r => r.showNotification('Objectif atteint !', { body: `Bravo, tu as atteint ton objectif de ${D.objectif} h de révision cette semaine !`, icon: 'img/app/icon-192.png', tag: 'cd-bravo', data: { url: '#/performances' } })).catch(() => {});
   }
 
-  async function activer(b) {
+  /* veille : true = seulement « me prévenir des nouvelles veilles » (possible sans compte) ; sinon les rappels du compte. */
+  async function activer(b, veille) {
     if (support() !== 'ok') return App.rendre();
     b.disabled = true;
     try {
@@ -108,10 +112,28 @@ const Notifs = (() => {
       let s = await reg.pushManager.getSubscription();
       if (s && s.options?.applicationServerKey && b64u(s.options.applicationServerKey) !== cle) { await s.unsubscribe(); s = null; }
       s ||= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) });
-      const id = appareil()?.id || b64u(crypto.getRandomValues(new Uint8Array(16)));
-      poser({ id, endpoint: s.endpoint, compte: Donnees.session() });
-      await synchroniser(true); App.rendre(); toast('Notifications activées');
+      const a = appareil(), id = a?.id || b64u(crypto.getRandomValues(new Uint8Array(16)));
+      poser(veille ? { id, endpoint: s.endpoint, compte: a?.compte ?? null, veille: true } : { id, endpoint: s.endpoint, compte: Donnees.session(), veille: !!a?.veille });
+      await synchroniser(true); App.rendre(); toast(veille ? 'Tu seras prévenu à chaque nouvelle veille' : 'Notifications activées');
     } catch (e) { b.disabled = false; toast(e.message || 'Activation impossible sur cet appareil.'); }
+  }
+  /* Plus de veille : si les rappels du compte restent actifs, on garde l’abonnement ; sinon on le supprime. */
+  async function arreterVeille() {
+    const a = appareil(); if (!a) return;
+    if (actif()) { poser({ ...a, veille: false }); await synchroniser(true); } else { await desactiver(); }
+  }
+
+  /* Encart de la rubrique Veille juridique (avec ou sans compte). Rien si le service n’est pas réglé ou si le navigateur ne sait pas faire. */
+  function veilleCarte() {
+    if (!ouvert()) return '';
+    const s = support(), t = '<h2>Être prévenu des nouvelles veilles</h2>';
+    let c;
+    if (s === 'non') return '';
+    if (s === 'ios') c = '<p>Sur iPhone et iPad, installe d’abord CampusDroit sur l’écran d’accueil (iOS 16.4 ou plus récent), puis ouvre-le depuis son icône.</p>';
+    else if (s === 'bloque') c = '<p>Les notifications sont bloquées pour CampusDroit dans ce navigateur. Autorise-les dans les réglages du site, puis recharge la page.</p>';
+    else if (veilleActive()) c = '<p>Activé sur cet appareil : une notification le mercredi matin et le dimanche à 19 h, seulement quand une nouvelle veille paraît.</p><div class="actions"><button class="btn gris" data-a="nt-veille-off">Ne plus être prévenu</button></div>';
+    else c = '<p>Une notification le mercredi matin et le dimanche à 19 h, seulement quand une nouvelle veille paraît. Pas besoin de compte.</p><div class="actions"><button class="btn" data-a="nt-veille">Me prévenir</button></div>';
+    return `<section class="carte vl-notif noprint">${t}${c}</section>`;
   }
   async function desactiver() {
     const a = appareil(); poser(null); dernier = '';
@@ -136,7 +158,7 @@ const Notifs = (() => {
   function reglages() {
     const p = prefs(), coche = (n, t) => `<label class="pc-c"><input type="checkbox" name="${n}" ${p[n] ? 'checked' : ''}>${t}</label>`, opt = (v, t, x) => `<option value="${v}" ${String(v) === String(x) ? 'selected' : ''}>${t}</option>`;
     App.dialogue(`<form class="form" data-f="notifs"><h2 style="margin:0">Mes notifications</h2>
-      <fieldset class="nt-g"><legend>Je veux recevoir</legend>${coche('planning', 'Les rappels de mon planning : cours, révisions, examens')}${coche('encouragements', 'Des encouragements')}${coche('objectifs', 'Le point sur mon objectif de la semaine')}</fieldset>
+      <fieldset class="nt-g"><legend>Je veux recevoir</legend>${coche('planning', 'Les rappels de mon planning : cours, révisions, examens')}${coche('encouragements', 'Des encouragements')}${coche('objectifs', 'Le point sur mon objectif de la semaine')}<label class="pc-c"><input type="checkbox" name="veille" ${appareil()?.veille ? 'checked' : ''}>Veille juridique : chaque nouvelle édition (mercredi matin, dimanche 19 h), sur cet appareil</label></fieldset>
       <fieldset class="nt-g"><legend>Les jours</legend><div class="nt-j">${NOMS.map(([j, t]) => `<label><input type="checkbox" name="j${j}" ${p.jours.includes(+j) ? 'checked' : ''}>${t}</label>`).join('')}</div></fieldset>
       <div class="duo"><label class="champ">Pas avant<input type="time" name="debut" required value="${p.debut}"></label><label class="champ">Pas après<input type="time" name="fin" required value="${p.fin}"></label></div>
       <div class="duo"><label class="champ">Encouragements<select name="freq">${opt('jour', 'Chaque jour', p.freq)}${opt('2j', 'Un jour sur deux', p.freq)}${opt('semaine', 'Une fois par semaine', p.freq)}</select></label><label class="champ">À quelle heure<input type="time" name="heure" required value="${p.heure}"></label></div>
@@ -153,11 +175,14 @@ const Notifs = (() => {
       if (x.encouragements && (mn(v.heure) < mn(v.debut) || mn(v.heure) > mn(v.fin))) throw Error('L’heure des encouragements doit être comprise entre tes heures de début et de fin.');
       x.pause = v.pause === 'garder' ? prefs().pause : +v.pause ? Date.now() + +v.pause * JOUR : 0;
       Donnees.maj(d => { d.notifs = { ...d.notifs, ...x }; });
+      if (appareil()) poser({ ...appareil(), veille: !!v.veille }); // réglage de l’appareil, pas du compte
       $('#dlg').close(); App.rendre(); synchroniser(true).then(() => toast('Préférences enregistrées'), e => toast(e.message));
     },
   };
   const A = {
-    'nt-activer': activer,
+    'nt-activer': b => activer(b),
+    'nt-veille': b => activer(b, true),
+    async 'nt-veille-off'() { await arreterVeille().catch(() => {}); App.rendre(); toast('Tu ne seras plus prévenu des nouvelles veilles'); },
     'nt-regler': reglages,
     'nt-reprendre'() { Donnees.maj(d => { d.notifs = { ...d.notifs, pause: 0 }; }); App.rendre(); synchroniser(true).catch(e => toast(e.message)); },
     'nt-desactiver'() { App.dialogue('<h2>Désactiver les notifications ?</h2><p>Tu ne recevras plus de notification sur cet appareil, et ton abonnement sera supprimé du service d’envoi. Tes préférences sont gardées si tu les réactives.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="nt-desactiver-oui">Désactiver</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
@@ -173,5 +198,5 @@ const Notifs = (() => {
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (typeof e.data?.ouvrir === 'string' && e.data.ouvrir.startsWith('#/')) location.hash = e.data.ouvrir; });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') synchroniser().catch(() => {}); });
-  return { carte, planifier, A, F, ouvert };
+  return { carte, veilleCarte, planifier, A, F, ouvert };
 })();

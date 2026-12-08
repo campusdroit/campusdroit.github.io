@@ -17,9 +17,9 @@ const Legal = (() => {
       <aside class="lateral"><nav class="carte somm" aria-label="Informations légales"><h2>Informations légales</h2>${L().pages.map(x => `<a href="#/${x.id}"${x.id === id ? ' aria-current="page"' : ''}>${esc(x.titre)}</a>`).join('')}</nav></aside></div>`;
   }
   /* Sans compte : la page s’affiche seule, avec un retour vers la connexion. */
-  const seule = id => `<div class="legal-seule"><header><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><a class="btn gris" href="#/">Retour à la connexion</a></header><main id="vue">${PAGES.includes(id) ? vue(id) : Vues[id]()}</main>${pied()}</div>`;
+  const seule = (id, ...x) => `<div class="legal-seule"><header><a class="logo" href="#/"><img src="img/logo.svg" alt="">CampusDroit</a><a class="btn gris" href="#/">Retour à la connexion</a></header><main id="vue">${PAGES.includes(id) ? vue(id) : Vues[id](...x)}</main>${pied()}</div>`;
   /* Message court, sur la page de connexion */
   const encart = () => `<div class="confid"><strong>Ta confidentialité compte</strong><p>Ton compte, tes fiches, tes cours importés et tes résultats sont enregistrés dans ton propre navigateur. Il n’y a pas de base de données centrale : l’administratrice n’a pas accès à ces contenus. Pas de publicité, pas de suivi, pas de cookie. Tu gardes le contrôle de tes données et de tes sauvegardes.</p><a href="#/confidentialite">En savoir plus</a></div>`;
-  return { PAGES, vue, seule, pied, encart, titre: id => ({ aide: 'Aide et avis', soutenir: 'Soutenir CampusDroit' })[id] || page(id)?.titre };
+  return { PAGES, vue, seule, pied, encart, titre: id => ({ aide: 'Aide et avis', soutenir: 'Soutenir CampusDroit', veille: 'Veille juridique' })[id] || page(id)?.titre };
 })();
 Legal.PAGES.forEach(id => { Vues[id] = () => Legal.vue(id); });
