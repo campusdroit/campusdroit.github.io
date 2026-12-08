@@ -584,3 +584,6 @@ html[data-plein] .plein-sortie{display:inline-flex;position:fixed;top:max(14px,e
 #mn-fin h2{font-size:21px;color:var(--encre);margin:2px 0 4px}#mn-fin p{margin:0 0 14px}#mn-fin .actions{display:flex;flex-wrap:wrap;gap:8px}
 @keyframes mnFin{from{opacity:0;transform:translate(-50%,-12px)}}@media (prefers-reduced-motion:reduce){#mn-fin{animation:none}}
 @media print{#mn-fin{display:none!important}}
+
+/* Lexique d’anglais (contenu/anglais-juridique.js) : cartes compactes sur mobile */
+@media(max-width:700px){.fx-table.lex-en td::before{display:none}.fx-table.lex-en tr{margin-bottom:8px;border-radius:12px}.fx-table.lex-en th,.fx-table.lex-en td{padding:8px 12px}}
