@@ -15,7 +15,7 @@ F('suretes-defenses-caution', 'Les moyens de défense de la caution', 14, 'Deux 
 - **Division** (art. 2306) : partager entre cautions, sauf solidarité ou renonciation.
 - **Subrogation** (art. 2314) : la caution est déchargée si le créancier lui fait perdre un droit préférentiel par sa faute. Exemple : hypothèque non inscrite.`],
  ['4. Le temps', `- Dette principale non exigible : pas de paiement immédiat.
-- Le délai accordé volontairement au débiteur profite à la caution, qui a d’autres choix (art. 2320).
+- La prorogation accordée par le créancier ne décharge pas la caution ; au terme initial, elle peut payer et se retourner contre le débiteur, ou demander une sûreté judiciaire (art. 2320).
 - La déchéance du terme du débiteur ne s’étend pas automatiquement à la caution, sauf clause.
 - En sauvegarde et redressement, la caution personne physique profite de la suspension des poursuites jusqu’au plan ou à la liquidation (art. L. 622-28 C. com.).
 - Le juge peut accorder des délais de paiement (art. 1343-5 C. civ.).`],
@@ -48,7 +48,7 @@ Le créancier peut aussi attendre grâce à un droit de rétention, s’il en a 
  ['L’attribution judiciaire', `Art. 2347 pour le gage. Le créancier garde le bien en paiement. Si sa valeur dépasse la dette, il paie une différence appelée **soulte**. Si elle est inférieure, le reste de la dette survit.
 Elle évite parfois le classement des créanciers. Elle est possible en liquidation judiciaire pour le créancier gagiste (art. L. 642-20-1 C. com.).`],
  ['Le pacte commissoire', `Art. 2348. La propriété passe au créancier si le débiteur ne paie pas. Une évaluation par expert est nécessaire, sauf cotation. L’excédent est rendu ou consigné.
-**Interdictions** : crédit à la consommation, résidence principale pour l’hypothèque (art. 2452), procédure collective (art. L. 622-7 C. com.).`],
+**Interdictions** : crédit à la consommation (art. L. 312-38 C. consom.), résidence principale pour l’hypothèque (art. 2452), procédure collective (art. L. 622-7 C. com.).`],
  ['Exemple', `Dette : 50 000 €. Bien évalué : 65 000 €. Le créancier devient propriétaire mais rend 15 000 €. Si le bien vaut 40 000 €, il reste créancier de 10 000 €.`],
 ], ['Voie parée : vendre sans formes, interdit en principe.', 'Attribution : avec le juge.', 'Pacte commissoire : sans juge, mais avec expert.', 'Toujours calculer la soulte.'], [['Art. 2346 à 2348 C. civ.', 'Réalisation du gage.'], ['Art. 2450 à 2452 C. civ.', 'Attribution et pacte pour l’hypothèque.'], ['Art. L. 622-7 C. com.', 'Interdiction du pacte en procédure.']], ['Confondre voie parée et pacte commissoire.', 'Oublier la résidence principale.', 'Laisser le créancier garder toute la plus-value.'], [['Voie parée ou pacte : lequel transfère la propriété ?', 'Le pacte commissoire.'], ['Dette de 20, bien de 30 : soulte ?', '10.'], ['Pourquoi un expert ?', 'Pour éviter un enrichissement injuste.']]);
 
@@ -116,7 +116,7 @@ F('suretes-effets-hypotheque', 'Les effets de l’hypothèque', 12, 'Préférenc
  ['Le droit de préférence', `Le rang dépend de la **date d’inscription**. Exemple : immeuble vendu 180. Banque A, premier rang, 120. Banque B, deuxième rang, 90. A reçoit 120, B reçoit 60 et conserve 30 comme créancier ordinaire, avant prise en compte des privilèges.`],
  ['Le droit de suite', `Le débiteur peut vendre. Le créancier inscrit peut suivre l’immeuble chez l’acquéreur (art. 2454). Celui-ci peut payer, laisser saisir ou utiliser la **purge**, qui libère l’immeuble des inscriptions.`],
  ['Devenir propriétaire', `Attribution judiciaire ou pacte commissoire, avec évaluation et soulte. Exclu pour la **résidence principale** du constituant (art. 2451 et 2452).`],
- ['L’hypothèque rechargeable', `Art. 2416. Un immeuble professionnel peut servir à garantir de nouveaux crédits professionnels dans la limite prévue à l’origine. Il faut une clause, un nouvel acte notarié et une publicité. Pour les autres créanciers, la date de rechargement compte selon les cas.`],
+ ['L’hypothèque rechargeable', `Art. 2416. Une hypothèque constituée à des fins professionnelles peut garantir de nouvelles créances professionnelles dans la limite prévue à l’origine. Il faut une clause, un nouvel acte notarié et une publicité. Rang : celui de l’inscription initiale ; entre les créanciers de cette hypothèque, et face aux hypothèques légales ou judiciaires, la date de publication des rechargements (art. 2420).`],
  ['Les trois origines', `Légale, judiciaire ou conventionnelle. Une inscription judiciaire provisoire protège pendant le procès, puis doit être confirmée après le titre exécutoire.`],
 ], ['Préférence : prix. Suite : immeuble.', 'Premier inscrit, premier payé.', 'Résidence principale protégée contre l’attribution.'], [['Art. 2385 à 2488 C. civ.', 'Hypothèques.'], ['Art. 2416 C. civ.', 'Hypothèque rechargeable.'], ['Art. 2454 C. civ.', 'Droit de suite.']], ['Croire que l’immeuble hypothéqué ne peut pas être vendu.', 'Oublier l’inscription.'], [['Deux grands droits ?', 'Préférence et suite.'], ['Rôle de la purge ?', 'Libérer l’immeuble des inscriptions.'], ['L’attribution est-elle possible sur la résidence principale ?', 'Non.']]);
 

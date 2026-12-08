@@ -16,7 +16,7 @@ CD.fiche({
       <ul><li>qu’elle s’engage en qualité de caution ;</li><li>à payer au créancier ce que lui doit le débiteur en cas de défaillance ;</li><li>dans la limite d’un montant en principal et accessoires, exprimé <strong>en toutes lettres et en chiffres</strong>.</li></ul>
       <p>En cas de différence, le montant écrit en toutes lettres l’emporte (art. 2297).</p>` },
     { titre: 'III. La protection pendant la vie du contrat', html: `
-      <p><strong>Mise en garde</strong> (art. 2299) : le créancier professionnel alerte la caution personne physique lorsque l’engagement du débiteur est inadapté à ses capacités financières. Sanction : déchéance à hauteur du préjudice subi.</p>
+      <p><strong>Mise en garde</strong> (art. 2299) : le créancier professionnel alerte la caution personne physique lorsque l’engagement du débiteur est inadapté aux capacités financières de ce débiteur. Sanction : déchéance à hauteur du préjudice subi.</p>
       <p><strong>Proportionnalité</strong> (art. 2300) : l’engagement manifestement disproportionné aux revenus et au patrimoine de la caution, lors de sa conclusion, est <strong>réduit</strong> au montant à hauteur duquel elle pouvait s’engager.</p>
       <p><strong>Information</strong> : annuelle, avant le 31 mars (art. 2302), et dès le premier incident de paiement non régularisé dans le mois de l’exigibilité (art. 2303).</p>` },
   ],
