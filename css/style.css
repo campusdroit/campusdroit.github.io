@@ -10,6 +10,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 :focus-visible{outline:2.500px solid var(--accent);outline-offset:2px}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Bouton qui ouvre directement le sélecteur de fichiers (fiable aussi dans l’app installée sur Mac) */
+.btn-fichier{position:relative;cursor:pointer}.btn-fichier:has(input:focus-visible){outline:2.500px solid var(--accent);outline-offset:2px}
 .saut{position:fixed;left:12px;top:-60px;background:#000;color:#fff;padding:10px 16px;border-radius:10px;z-index:99}.saut:focus{top:12px}
 
 /* Structure */
