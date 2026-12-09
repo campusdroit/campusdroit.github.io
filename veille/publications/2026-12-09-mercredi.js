@@ -10,11 +10,11 @@
   "du": "2026-12-02",
   "au": "2026-12-09"
  },
- "correction": "Édition enrichie et réorganisée en cinq axes le 9 décembre après-midi (droit international et comparé, actualité générale, rubriques « À ne pas manquer », « Comprendre l'actualité » et « À surveiller »). Les sujets du matin sont conservés et leurs références ont été revérifiées.",
+ "correction": "Édition enrichie et réorganisée en cinq axes le 9 décembre après-midi. Le 9 décembre au soir, vérification sur les sources officielles (Légifrance et Judilibre, par leur accès officiel) : décret de convocation des électeurs recherché au Journal officiel, ajout de deux arrêts de la Cour de cassation (assemblée plénière du 4 décembre ; chambre commerciale du 9 décembre). Les points qui dépendent d'EUR-Lex, de la CIJ ou de sources étrangères restent signalés « non vérifié ».",
  "archive": false,
  "programme": null,
  "source": "suivi/veille/editions/2026-12-09-mercredi.md",
- "introduction": "Point intermédiaire de la veille de CampusDroit pour la semaine du 2 au 9 décembre 2026, réorganisé en cinq axes : droit des affaires, propriété intellectuelle et numérique, autres branches du droit, droit international et comparé, puis actualité générale.\n\nL'**Union européenne** domine la semaine juridique : interdiction des applications d'IA de « nudification » (AI Act), première désignation de services de cloud comme contrôleurs d'accès (DMA), griefs préliminaires contre Meta (DSA) et un arrêt du Tribunal sur les compétences de la Commission en matière de quotas d'émission. Hors Union, deux grands sujets pour l'ouverture comparative : l'arrêt au fond de la Cour internationale de Justice dans l'affaire Gambie c. Myanmar (rendu le 19 novembre, présenté ici pour la première fois) et la révision constitutionnelle indienne sur la représentation des femmes.\n\nEn **droit français**, l'Autorité de la concurrence avance sur deux dossiers, le Conseil constitutionnel a rendu deux QPC en procédure pénale, et l'Assemblée a adopté en première lecture la réforme de la loi de 1895 sur les fraudes artistiques.\n\nL'**actualité générale** est marquée par la fin de la procédure budgétaire sous le régime du 49.3, la contestation des dates de la présidentielle de 2027 et, en Allemagne, l'élection d'un premier ministre-président issu de l'AfD.\n\nSources : Légifrance et EUR-Lex n'ont pas pu être lus automatiquement ce jour (protection anti-robots), y compris depuis le Mac. Les références ont été vérifiées sur les sites officiels du Conseil constitutionnel, de la CJUE, de la Commission européenne, de l'Autorité de la concurrence, de la CNIL et du Sénat ; ce qui n'a pas pu l'être est signalé « non vérifié ». Les arrêts de la Cour de cassation de la période seront examinés dimanche.",
+ "introduction": "Point intermédiaire de la veille de CampusDroit pour la semaine du 2 au 9 décembre 2026, réorganisé en cinq axes : droit des affaires, propriété intellectuelle et numérique, autres branches du droit, droit international et comparé, puis actualité générale.\n\nL'**Union européenne** domine la semaine juridique : interdiction des applications d'IA de « nudification » (AI Act), première désignation de services de cloud comme contrôleurs d'accès (DMA), griefs préliminaires contre Meta (DSA) et un arrêt du Tribunal sur les compétences de la Commission en matière de quotas d'émission. Hors Union, deux grands sujets pour l'ouverture comparative : l'arrêt au fond de la Cour internationale de Justice dans l'affaire Gambie c. Myanmar (rendu le 19 novembre, présenté ici pour la première fois) et la révision constitutionnelle indienne sur la représentation des femmes.\n\nEn **droit français**, l'assemblée plénière de la Cour de cassation opère un revirement sur le contrôle de la loi d'un autre État membre appliquée dans le champ du droit de l'Union, l'Autorité de la concurrence avance sur deux dossiers, le Conseil constitutionnel a rendu deux QPC en procédure pénale, et l'Assemblée a adopté en première lecture la réforme de la loi de 1895 sur les fraudes artistiques.\n\nL'**actualité générale** est marquée par la fin de la procédure budgétaire sous le régime du 49.3, la contestation des dates de la présidentielle de 2027 et, en Allemagne, l'élection d'un premier ministre-président issu de l'AfD.\n\nSources : les références ont été vérifiées sur les sites officiels du Conseil constitutionnel, de la CJUE, de la Commission européenne, de l'Autorité de la concurrence, de la CNIL et du Sénat ; le 9 décembre au soir, le Journal officiel (Légifrance) et les arrêts de la Cour de cassation (Judilibre) ont été consultés par leur accès officiel. EUR-Lex n'a pas pu être lu automatiquement : ce qui en dépend, comme ce qui n'a pu être confirmé par une source officielle, est signalé « non vérifié ».",
  "synthese": "Semaine dominée par le **droit européen du numérique** (AI Act, DMA, DSA) et par une décision historique de la **Cour internationale de Justice**. En droit interne, deux QPC rappellent la méthode du contrôle de l'égalité et le poids de la faculté d'exonération laissée au juge ; l'Autorité de la concurrence avance sur deux dossiers. Côté actualité générale, la fin de la procédure budgétaire sous 49.3 et le débat sur les dates de la présidentielle structurent la vie politique française.",
  "articles": [
   {
@@ -90,6 +90,50 @@
     "auteur": "Autorité de la concurrence",
     "support": "Autorité de la concurrence, communiqué de presse",
     "date": "2026-12-07"
+   }
+  },
+  {
+   "type": "decision",
+   "titre": "Clause de résiliation anticipée d'un contrat à durée déterminée : pas une condition potestative",
+   "sections": {
+    "resume": "Un contrat de location de véhicule avec chauffeur, conclu pour un an, permettait au locataire d'y mettre fin « à tout moment » moyennant un préavis d'un mois. Le loueur soutenait que cette clause était une condition potestative, à réputer non écrite (art. 1304-2 C. civ.). La Cour de cassation rejette le pourvoi : une clause qui donne seulement à une partie la faculté de mettre fin au contrat sans condition ne fait pas dépendre l'exécution d'un événement que cette partie peut seule provoquer ou empêcher ; elle touche la durée de l'obligation, non son existence.",
+    "faits": "Le 27 février 2020, un loueur conclut avec un transporteur un contrat de location d'un véhicule industriel avec chauffeur pour un an à compter du 2 mars 2020, « sauf résiliation anticipée ». Le 15 juillet 2020, le locataire résilie avec un préavis d'un mois.",
+    "procedure": "Le loueur demande une indemnité de rupture anticipée ; la cour d'appel de Nîmes (7 juin 2024) le déboute. Pourvoi du loueur, de son administrateur et de son mandataire judiciaires.",
+    "probleme": "La clause permettant à une partie de résilier à tout moment un contrat à durée déterminée est-elle une condition potestative, ou prive-t-elle de sa substance l'obligation essentielle du débiteur ?",
+    "solution": "Rejet. La clause « n'affectait pas l'existence même de l'obligation mais seulement sa durée » : elle ne peut être qualifiée de condition potestative et l'article 1304-2 du code civil, issu de l'ordonnance du 10 février 2016, n'est pas applicable. La durée ne fixant que la période pendant laquelle les parties sont tenues, elle n'affecte pas l'essence de l'obligation du locataire, qui est de payer le prix en contrepartie de la mise à disposition du véhicule et du conducteur (moyen fondé sur l'article 1170 du code civil, également écarté).",
+    "portee": "Arrêt publié au Bulletin qui distingue la condition (événement futur et incertain dont dépend la naissance ou l'anéantissement de l'obligation) de la faculté de résiliation (qui n'agit que sur la durée), en droit issu de la réforme de 2016.",
+    "commentaire": "Analyse de CampusDroit : bon exemple pour un cours de droit des obligations (modalités de l'obligation, art. 1304 et suivants, et clause privant de sa substance l'obligation essentielle, art. 1170). L'arrêt ne dit pas que toute clause de résiliation est licite : il écarte seulement les deux fondements invoqués."
+   },
+   "references": [
+    "C. civ., art. 1304-2 et 1170",
+    "C. transports, art. L. 3223-1"
+   ],
+   "sources": [
+    {
+     "titre": "Cour de cassation : arrêt n° 24-18.179 du 9 décembre 2026 (texte intégral, Judilibre)",
+     "url": "https://www.courdecassation.fr/decision/6b192dc76c2e177812c63c2e",
+     "note": ""
+    }
+   ],
+   "id": "clause-de-resiliation-anticipee-d-un-contrat-a-duree-determi",
+   "matiere": "contrats-affaires",
+   "themes": [
+    "condition potestative",
+    "résiliation unilatérale",
+    "contrat à durée déterminée",
+    "obligation essentielle",
+    "réforme de 2016"
+   ],
+   "importance": "a-connaitre",
+   "axe": "1",
+   "partie": null,
+   "region": null,
+   "verifie": "2026-12-09",
+   "champs": {
+    "juridiction": "Cour de cassation, chambre commerciale, financière et économique (formation restreinte)",
+    "date": "2026-12-09",
+    "reference": "n° 24-18.179, publié au Bulletin (ECLI:FR:CCASS:2026:CO00648)",
+    "parties": "Transports Delblond et autres c/ Transports Laperrière - groupe Mazet"
    }
   },
   {
@@ -491,6 +535,56 @@
   },
   {
    "type": "decision",
+   "titre": "Loi étrangère et droit de l'Union : la Cour de cassation étend son contrôle (assemblée plénière)",
+   "sections": {
+    "resume": "Revirement de jurisprudence. Jusqu'ici, la Cour de cassation jugeait que les juges du fond appliquent et interprètent souverainement la loi étrangère. Après l'arrêt de la CJUE du 19 mai 2026 (C-350/24) rendu sur son renvoi préjudiciel, l'assemblée plénière décide que, lorsque le juge français applique la loi d'un autre État membre entrant dans le champ du droit de l'Union, elle contrôle désormais que cette loi a été interprétée conformément au droit de l'Union. Elle casse l'arrêt qui avait appliqué au litige d'une salariée la règle anglaise de preuve des discriminations sans respecter la directive 2006/54/CE.",
+    "faits": "Une salariée, engagée en 2007 par une banque française et travaillant au Royaume-Uni, sous contrat régi par la loi anglaise, saisit en 2013 la juridiction prud'homale en invoquant une discrimination en raison du sexe et un harcèlement moral.",
+    "procedure": "La cour d'appel de Versailles (27 mai 2021) rejette ses demandes. La chambre sociale renvoie le pourvoi à l'assemblée plénière (18 octobre 2023), qui saisit la CJUE de questions préjudicielles (3 mai 2024). La CJUE répond le 19 mai 2026 (C-350/24), arrêt rectifié par ordonnance du 8 juillet 2026.",
+    "probleme": "La Cour de cassation peut-elle contrôler l'interprétation par les juges du fond de la loi d'un autre État membre qui transpose une directive, alors qu'elle juge traditionnellement que l'interprétation de la loi étrangère relève de leur pouvoir souverain ?",
+    "solution": "Oui. Il est « nécessaire de faire évoluer la jurisprudence interne » lorsque le juge français applique une loi émanant d'un autre État membre ; l'évolution du contrôle s'étend à l'ensemble du droit interne de l'État membre applicable au litige entrant dans le champ du droit de l'Union. Cassation totale, renvoi devant la cour d'appel de Paris.",
+    "motivation": "- Le droit de l'Union reste applicable : selon la CJUE, l'accord de retrait du Royaume-Uni n'a pas remis en cause l'application de l'article 19 de la directive 2006/54/CE (charge de la preuve) à un litige en cours à la fin de la période de transition (31 décembre 2020) portant sur des faits antérieurs.\n- Primauté et interprétation conforme : le juge d'un État membre qui applique le droit d'un autre État membre doit, comme pour son propre droit, l'interpréter conformément au droit de l'Union (art. 288 TFUE) ; le contrôle du juge de cassation ne peut être limité au motif que la loi étrangère serait un élément de fait (CJUE, C-350/24, point 101).\n- Au fond (art. 3 C. civ. et art. 136 de l'Equality Act 2010) : la cour d'appel avait constaté que les salariés expatriés étaient « essentiellement des hommes » ; elle ne pouvait exiger en plus la preuve de candidatures féminines. Ces éléments suffisaient à établir une apparence de discrimination, faisant peser sur l'employeur la preuve contraire.",
+    "portee": "Arrêt d'assemblée plénière publié au Rapport, qui abandonne, dans le champ du droit de l'Union, la jurisprudence selon laquelle l'interprétation de la loi étrangère échappe au contrôle de la Cour de cassation (1re Civ., 13 janvier 1993, n° 91-14.415 ; 1re Civ., 20 décembre 2000, n° 98-23.099, cités par l'arrêt). Hors du champ du droit de l'Union, l'arrêt ne dit rien : la solution classique paraît demeurer (analyse de CampusDroit).",
+    "consequences": "Devant la Cour de cassation, un moyen peut désormais critiquer l'interprétation, par les juges du fond, de la loi d'un autre État membre au regard d'une directive. En contentieux de la discrimination, la règle de preuve en deux temps de la directive s'impose aussi quand la loi applicable est celle d'un autre État membre.",
+    "commentaire": "Analyse de CampusDroit : arrêt majeur pour le droit international privé (office du juge et statut de la loi étrangère), le droit de l'Union (primauté, interprétation conforme, confiance mutuelle) et le droit du travail (preuve de la discrimination). À lire avec l'arrêt de la CJUE du 19 mai 2026, présenté ici comme antécédent, non comme une nouveauté de la semaine."
+   },
+   "references": [
+    "C. civ., art. 3",
+    "TFUE, art. 288 ; accord de retrait du Royaume-Uni, art. 126 et 127",
+    "Directive 2006/54/CE du 5 juillet 2006, art. 19, § 1",
+    "CJUE, 19 mai 2026, HJ, C-350/24"
+   ],
+   "sources": [
+    {
+     "titre": "Cour de cassation : arrêt d'assemblée plénière n° 21-21.615 du 4 décembre 2026 (texte intégral, Judilibre)",
+     "url": "https://www.courdecassation.fr/decision/6b1305d46c2e17781294c752",
+     "note": ""
+    }
+   ],
+   "id": "loi-etrangere-et-droit-de-l-union-la-cour-de-cassation-etend",
+   "matiere": "international",
+   "themes": [
+    "loi étrangère",
+    "office du juge",
+    "interprétation conforme",
+    "primauté du droit de l'Union",
+    "charge de la preuve",
+    "discrimination",
+    "Brexit"
+   ],
+   "importance": "essentielle",
+   "axe": "4",
+   "partie": "international",
+   "region": null,
+   "verifie": "2026-12-09",
+   "champs": {
+    "juridiction": "Cour de cassation, assemblée plénière",
+    "date": "2026-12-04",
+    "reference": "n° 21-21.615, publié au Bulletin et au Rapport (ECLI:FR:CCASS:2026:PL00693)",
+    "parties": "Mme Q. c/ Crédit agricole Corporate & Investment Bank"
+   }
+  },
+  {
+   "type": "decision",
    "titre": "CIJ : le Myanmar jugé responsable d'un génocide contre les Rohingya",
    "sections": {
     "resume": "Le 19 novembre 2026, la Cour internationale de Justice a jugé, par neuf voix contre six, que le Myanmar a commis un génocide contre le groupe des Rohingya lors des « opérations de nettoyage » menées par son armée en 2016-2017 dans le nord de l'État de Rakhine. C'est la première fois que la Cour déclare un État responsable de la commission d'un génocide. Elle retient aussi la violation des obligations de prévenir et de punir, et ouvre la voie à la réparation (restitution, à défaut indemnisation). L'arrêt est définitif et sans appel. Analyse faite à partir de sources secondaires concordantes : le communiqué et l'arrêt n'ont pas pu être téléchargés (accès refusé au robot).",
@@ -686,7 +780,7 @@
     "faits": "- Le gouvernement a retenu le 18 avril 2027 pour le premier tour et le 2 mai 2027 pour le second tour de l'élection présidentielle (Le Club des juristes, Public Sénat).\n- Par une lettre du 4 décembre 2026 adressée aux membres du Conseil constitutionnel, Bruno Retailleau (LR), candidat, demande de retenir les 11 et 25 avril 2027 (Le Club des juristes).\n- Le 9 décembre, le porte-parole du gouvernement, Mathieu Lefèvre, a indiqué que le président de la République avait demandé au ministre de l'Intérieur, Laurent Nuñez, d'organiser de « nouvelles consultations » des candidats et des partis afin de « dégager un consensus » (Public Sénat, France 24).",
     "declarations": "- Bruno Retailleau soutient qu'un second tour le lendemain du 1er-Mai porterait atteinte au déroulement et à la sincérité du scrutin (selon Le Club des juristes).\n- Raphaël Glucksmann figure parmi les responsables qui ont critiqué ce choix (Public Sénat).\n- Mathieu Lefèvre a refusé de « préjuger » du résultat des consultations (Public Sénat).",
     "controverses": "Le choix du 2 mai est critiqué en raison de la proximité des défilés du 1er-Mai ; l'option des 11 et 25 avril tomberait pendant des vacances de Pâques, inconvénient que M. Retailleau dit accepter.",
-    "incertitudes": "Possibilité réelle de modifier les dates ; suite donnée par le Conseil constitutionnel, qui contrôle la régularité des opérations de l'élection présidentielle mais n'a jamais eu à se prononcer sur ce motif selon les juristes cités ; publication et contenu du décret de convocation des électeurs (non vérifié)."
+    "incertitudes": "Possibilité réelle de modifier les dates ; suite donnée par le Conseil constitutionnel, qui contrôle la régularité des opérations de l'élection présidentielle mais n'a jamais eu à se prononcer sur ce motif selon les juristes cités ; date de publication et contenu du décret de convocation des électeurs : aucun décret de ce type ne figure parmi les lois, ordonnances et décrets publiés au Journal officiel du 2 au 9 décembre 2026 (recherche Légifrance du 9 décembre au soir)."
    },
    "sources": [
     {
@@ -776,6 +870,10 @@
    "texte": "Premier « contrôleur d'accès » du cloud au titre du DMA"
   },
   {
+   "id": "loi-etrangere-et-droit-de-l-union-la-cour-de-cassation-etend",
+   "texte": "Revirement : la Cour de cassation contrôle désormais l'application de la loi d'un autre État membre conforme au droit de l'Union"
+  },
+  {
    "id": "qpc-l-enquete-sociale-avant-detention-provisoire-d-un-parent",
    "texte": "Détention provisoire d'un parent : l'enquête sociale devient obligatoire dans tous les cas"
   },
@@ -835,7 +933,8 @@
   "Inde : ratification de la 132e révision par les États, puis assentiment présidentiel (état exact non vérifié).",
   "Fraudes artistiques : deuxième lecture au Sénat (date non fixée à notre connaissance).",
   "Concurrence : suite de l'instruction SESAM-Vitale ; notification formelle et examen de l'opération Lactalis / Triballat (affaire 26-208).",
-  "Arrêts de la Cour de cassation du 2 au 9 décembre : examen dans la veille de dimanche 13 décembre."
+  "Présidentielle 2027 : publication au Journal officiel du décret de convocation des électeurs (non publié au 9 décembre).",
+  "Affaire Q. c/ Crédit agricole CIB : nouvel examen par la cour d'appel de Paris, cour de renvoi après l'arrêt d'assemblée plénière du 4 décembre."
  ],
  "publie": "2026-12-09",
  "corrige": "2026-12-09"
