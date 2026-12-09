@@ -545,6 +545,22 @@ mark.vl-nv{background:#fff1dc;color:#8a4b00;border-radius:4px;padding:0 3px}
 .vl-fin{margin-top:30px;margin-bottom:34px;border-top:1px solid var(--ligne);padding-top:18px}.vl-fin p{font-size:13.500px;color:var(--doux);max-width:75ch}.vl-fin .actions{margin-top:14px}.vl-pn{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
 .vl-lat a{overflow-wrap:anywhere;line-height:1.35}.vl-lat{max-height:calc(100vh - 40px);overflow:auto}
 html[data-mode=sombre] .vl-t-texte{background:color-mix(in srgb,var(--vert) 18%,#1f1f23)}html[data-mode=sombre] .vl-t-doctrine{background:color-mix(in srgb,#7c5ce0 22%,#1f1f23);color:#cdbcff}html[data-mode=sombre] .vl-nvt,html[data-mode=sombre] mark.vl-nv{background:#3a2a12;color:#ffcf8a}html[data-mode=sombre] .vl-alerte strong{color:#ff9a6b}
+.vl-a1{--ax:#1f5eff}.vl-a2{--ax:#6d4ad8}.vl-a3{--ax:#1c7a4c}.vl-a4{--ax:#0b7285}.vl-a5{--ax:#b4530a}
+.vl-pa{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;background:var(--ax,var(--doux));color:#fff;font-size:11.500px;font-weight:600;line-height:1;margin-right:7px;vertical-align:1px}
+.vl-axes{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.vl-axes::-webkit-scrollbar{display:none}.vl-axes a{flex:none;white-space:nowrap;padding:0 16px}.vl-axes a[aria-current]{background:var(--encre);color:#fff}
+.vl-axe-tete{border-left:4px solid var(--ax);background:var(--carte);border-radius:14px;padding:14px 18px;margin-bottom:12px}.vl-axe-tete h2{font-size:19px;display:flex;align-items:center}.vl-axe-tete p{margin-top:6px;color:var(--doux);font-size:14px;max-width:75ch}
+.tag.vl-imp-essentielle{background:#d9480f;color:#fff}.tag.vl-imp-importante{background:#fff1dc;color:#8a4b00}.tag.vl-imp-a-connaitre{background:var(--fond);color:var(--doux)}
+.vl-ligne .tags{align-items:center}
+.vl-inc{margin-top:26px;border:2px solid var(--encre);border-radius:16px;padding:18px 22px}.vl-inc h2{font-size:19px;margin-bottom:8px}.vl-inc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.vl-inc li a{display:grid;gap:3px;padding:9px 10px;border-radius:10px;color:var(--encre)}.vl-inc li a:hover{background:var(--fond)}.vl-inc li strong{font-weight:600;overflow-wrap:anywhere}.vl-inc li span:not(.tags):not(.tag):not(.vl-pa){font-size:14.500px;color:var(--doux)}.vl-inc .tags{display:flex;align-items:center;gap:6px}
+.vl-axe>h2{border-top-color:var(--ax,var(--encre))}.vl-axe>h2 small{display:flex;align-items:center;color:var(--ax,var(--accent-f))}
+.vl-axe5{margin-top:56px;background:color-mix(in srgb,#b4530a 5%,var(--carte));border-radius:18px;padding:4px clamp(14px,3vw,26px) 10px;margin-left:clamp(8px,2vw,30px)!important;margin-right:clamp(8px,2vw,30px)!important}.vl-axe5>h2{margin-top:6px}.vl-axe5-sur{margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#b4530a}.vl-axe5 .vl-art{background:var(--carte)}
+.vl-actu .vl-faits{border-left:3px solid #1c7a4c;padding-left:15px}.vl-actu .vl-faits h5{color:#1c7a4c}.vl-actu .vl-decl{background:var(--fond);border-radius:12px;padding:2px 15px 6px}.vl-actu .vl-decl .rich{font-style:italic}.vl-actu .vl-interp{border-left:3px dashed var(--ligne);padding-left:15px}.vl-actu .vl-incert{border-left:3px solid #e8a33d;padding-left:15px}.vl-actu .vl-incert h5{color:#8a4b00}
+.vl-pm{margin-top:12px;font-size:14.500px}
+.vl-comp,.vl-surv{margin-top:42px;padding-top:16px;border-top:2px solid var(--encre)}.vl-comp>h2,.vl-surv>h2{font-size:clamp(21px,2.600vw,26px);margin-bottom:10px;scroll-margin-top:20px}.vl-comp,.vl-surv,.vl-inc{scroll-margin-top:20px}
+.vl-dos{border:1px solid var(--ligne);border-radius:16px;padding:20px clamp(16px,3vw,28px);margin-bottom:16px}.vl-dos>h3{font-size:clamp(18px,2.100vw,21px)}
+.vl-surv ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}
+.vl-lat-axe{display:flex!important;align-items:center;margin-top:8px}
+html[data-mode=sombre] .vl-axe5{background:color-mix(in srgb,#b4530a 10%,var(--carte))}html[data-mode=sombre] .tag.vl-imp-importante{background:#3a2a12;color:#ffcf8a}html[data-mode=sombre] .vl-axes a[aria-current]{background:var(--accent);color:#fff}html[data-mode=sombre] .vl-actu .vl-faits h5{color:var(--vert)}
 @media(max-width:700px){.vl-filtres .sel{flex:1 1 calc(50% - 8px);min-width:0}.vl-filtres .vl-q{flex-basis:100%}.vl-art{padding:18px 15px}.vl-pn .btn{padding:9px 15px}}
 @media print{.vl-doc>:not(.vl-couv){margin-left:0;margin-right:0}.vl-art{break-inside:avoid-page}}
 /* Favoris et lecture en plein écran des fiches */

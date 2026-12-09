@@ -13,8 +13,8 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.7',
-  maj: '6 décembre 2026',
+  version: '1.8',
+  maj: '9 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
@@ -23,7 +23,7 @@ CD.guide = {
     ['creer', 'Créer tes fiches', 'Import de cours, cours importés, rédaction'],
     ['espace', 'Espace de travail', 'Plusieurs documents côte à côte'],
     ['progresser', 'S’entraîner et progresser', 'Exercices, résultats'],
-    ['ressources', 'Ressources juridiques', 'Jurisprudence, lexique, méthodes'],
+    ['ressources', 'Ressources juridiques', 'Jurisprudence, veille, lexique, méthodes'],
     ['organiser', 'S’organiser', 'Planning, minuteur, notes'],
     ['donnees', 'Compte et données', 'Sauvegarde, sécurité, paramètres'],
     ['appareils', 'Appareils et application', 'Ordinateur, tablette, téléphone'],
@@ -529,6 +529,33 @@ CD.guide = {
         ['p', 'La méthodologie présente les méthodes communes à tous les parcours : cas pratique, consultation, fiche d’arrêt, commentaire d’arrêt, notule, dissertation, note de synthèse, et les autres épreuves. Commence par la méthode générale, puis lis celle de ta matière quand elle existe.'],
         ['img', 'methodes', 'La page Méthodologie.'],
         ['conseil', 'Relis la méthode juste avant un exercice : le bouton **Méthode** l’ouvre depuis l’exercice lui-même.'],
+      ],
+    },
+    {
+      id: 'veille', cat: 'ressources', titre: 'La veille juridique',
+      resume: 'L’actualité du droit en cinq axes, et un point d’actualité générale.',
+      blocs: [
+        ['ou', 'Menu **Veille juridique**. Elle se lit sans compte.'],
+        ['p', 'Chaque **mercredi**, un point sur l’essentiel ; chaque **dimanche**, une grande veille plus approfondie. Les informations urgentes sont publiées sans attendre.'],
+        ['h', 'Les cinq axes'],
+        ['liste', [
+          '**1. Droit des affaires et économie** : sociétés, contrats, concurrence, banque et finance, fiscalité, entreprises en difficulté, consommation…',
+          '**2. Propriété intellectuelle, numérique et technologies** : droit d’auteur, marques et brevets, IA, données personnelles, cybersécurité, plateformes…',
+          '**3. Autres branches du droit** : pénal, civil et famille, travail, public, constitutionnel, libertés, environnement, santé.',
+          '**4. Droit international et comparé** : A. Union européenne, B. droit international, C. droits étrangers (classés par région).',
+          '**5. Actualité générale** : les grands événements politiques, économiques et de société de la semaine, présentés à part.',
+        ]],
+        ['p', 'Chaque axe a sa couleur et son numéro. Les onglets en haut de la page affichent **toute la veille** ou **un seul axe** : par exemple seulement l’international, ou seulement l’actualité générale. Les menus filtrent aussi par **importance**, par matière, par type, par date et, pour l’axe 4, par partie et par **région**.'],
+        ['h', 'Lire une édition'],
+        ['liste', [
+          '**À ne pas manquer**, en tête : les actualités majeures de l’édition. Touche une ligne pour aller à l’article.',
+          'Chaque article porte un badge d’importance : **Essentielle**, **Importante** ou **À connaître**.',
+          'Dans l’actualité générale, les **faits établis**, les **déclarations** des acteurs et les **interprétations** sont séparés. CampusDroit ne prend aucune position politique.',
+          '**Comprendre l’actualité** explique un ou deux sujets complexes (contexte, acteurs, enjeux, conséquences possibles) ; **À surveiller** liste les prochaines échéances.',
+        ]],
+        ['p', 'Sous chaque édition : **Télécharger en PDF** (toute l’édition, avec sommaire) et **Télécharger en PowerPoint** (une diapositive par article et une diapositive-titre par axe, pour garder seulement la partie qui t’intéresse). L’étoile ajoute une édition ou un article à tes **favoris**, gardés sur cet appareil.'],
+        ['astuce', 'Pour être prévenu de chaque nouvelle veille, touche **Me prévenir** sur la page de la veille (pas besoin de compte).'],
+        ['attention', 'La veille résume l’actualité. Avant de citer une décision ou un texte, vérifie-le sur la source officielle indiquée sous l’article. Une mention « non vérifié » signale une information à confirmer.'],
       ],
     },
 
