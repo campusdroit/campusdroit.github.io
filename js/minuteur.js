@@ -66,7 +66,7 @@ const Minuteur = (() => {
   function afficher() {
     const m = etat(), r = reste(m), f = format(r);
     $$('[data-mn=temps]').forEach(e => { e.textContent = f; });
-    $$('.puce:not(.es-ajout)').forEach(e => { e.classList.toggle('marche', m.etat === 'marche'); e.setAttribute('aria-label', `Minuteur, ${f}`); });
+    $$('a.puce[href="#/minuteur"]').forEach(e => { e.classList.toggle('marche', m.etat === 'marche'); e.setAttribute('aria-label', `Minuteur, ${f}`); });
     const b = $('[data-mn=bouton]'); if (b) b.textContent = m.etat === 'marche' ? 'Mettre en pause' : m.etat === 'pause' ? 'Reprendre' : 'Démarrer';
     const a = $('[data-mn=arc]'); if (a) a.style.strokeDashoffset = 578 * (1 - r / m.duree);
     document.title = (m.etat === 'marche' ? f + ' · ' : '') + 'CampusDroit';
