@@ -131,18 +131,19 @@ const Veille = (() => {
     if (hors.length) groupes.push({ ax: { id: '', titre: 'Autres sujets' }, mats: [{ m: '', t: '', l: hors }] });
     const somm = groupes.map(g => `<li><a href="#vl-axe-${g.ax.id}" data-ancre="vl-axe-${g.ax.id}">${g.ax.id ? `Axe ${g.ax.id} · ` : ''}${esc(g.ax.titre)}</a><ul>${g.mats.flatMap(x => x.l).map(a => `<li><a href="#vl-${a.id}" data-ancre="vl-${a.id}">${esc(a.titre)}</a> <small>${TYPES[a.type][0]}</small></li>`).join('')}</ul></li>`).join('');
     const i = pubs().indexOf(r), prec = pubs()[i + 1], suiv = pubs()[i - 1];
+    const opts = `<div class="actions noprint">${(r.formats || []).includes('pdf') ? `<button class="btn" data-a="vl-fichier" data-id="${id}" data-format="pdf">${ic('imprimer')} Télécharger en PDF</button>` : ''}${(r.formats || []).includes('pptx') ? `<button class="btn gris" data-a="vl-fichier" data-id="${id}" data-format="pptx">Télécharger en PowerPoint</button>` : ''}${etoile(id, 'Ajouter l’édition aux favoris')}<button class="btn gris" data-a="imprimer">Imprimer</button></div>`;
     setTimeout(() => { const c = q.get('a') && document.getElementById('vl-' + q.get('a')); if (c) c.scrollIntoView({ block: 'start' }); }, 30);
     return `<div class="lecture vl-lecteur"><article class="carte vl-doc" data-mat="">
       <header class="vl-couv${p.urgent ? ' vl-urg' : ''}"><span class="vl-sur">CampusDroit · Veille juridique</span><span class="vl-genre">${genre(p)}</span><h1>${esc(p.titre)}</h1>
         <p class="vl-date">${jour(p.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${p.periode ? ` · période du ${jour(p.periode.du, { day: 'numeric', month: 'long' })} au ${jour(p.periode.au)}` : ''}</p>
-        <p class="vl-meta">${compte(p.articles)}${p.corrige ? ` · mise à jour le ${jour(p.corrige)}` : ''}</p></header>
+        <p class="vl-meta">${compte(p.articles)}${p.corrige ? ` · mise à jour le ${jour(p.corrige)}` : ''}</p>${opts}</header>
       ${p.correction ? `<p class="note vl-corr"><strong>Mise à jour${p.corrige ? ` du ${jour(p.corrige)}` : ''} :</strong> ${ligne(p.correction)}</p>` : ''}
       ${p.introduction ? `<section class="vl-intro"><h2 class="sr">Introduction</h2><div class="rich">${rich(p.introduction)}</div></section>` : ''}
       ${p.articles.length > 1 ? `<nav class="vl-sommaire" aria-label="Sommaire de la publication"><h2>Sommaire</h2><ol>${somm}</ol></nav>` : ''}
       ${groupes.map(g => `<section class="vl-axe"><h2 id="vl-axe-${g.ax.id}">${g.ax.id ? `<small>Axe ${g.ax.id}</small>` : ''}${esc(g.ax.titre)}</h2>${g.mats.map(x => `${x.t ? `<h3 class="vl-mat">${esc(x.t)}</h3>` : ''}${x.l.map(a => article(p, a)).join('')}`).join('')}</section>`).join('')}
       ${p.synthese ? `<section class="vl-synth"><h2>Synthèse</h2><div class="rich">${rich(p.synthese)}</div></section>` : ''}
       <footer class="vl-fin"><p>Publiée le ${jour(p.publie)}${p.corrige ? `, mise à jour le ${jour(p.corrige)}` : ''}. Les informations sont à jour à la date de vérification indiquée sous chaque article. Avant de citer une décision ou un texte, consulte toujours la source officielle.</p>
-        <div class="actions noprint">${(r.formats || []).includes('pdf') ? `<button class="btn" data-a="vl-fichier" data-id="${id}" data-format="pdf">${ic('imprimer')} Télécharger en PDF</button>` : ''}${(r.formats || []).includes('pptx') ? `<button class="btn gris" data-a="vl-fichier" data-id="${id}" data-format="pptx">Télécharger en PowerPoint</button>` : ''}${etoile(id, 'Ajouter l’édition aux favoris')}<button class="btn gris" data-a="imprimer">Imprimer</button></div>
+        ${opts}
         <nav class="vl-pn noprint" aria-label="Autres publications">${prec ? `<a class="btn clair" href="#/veille/${prec.id}">${ic('gauche')}Précédente</a>` : '<span></span>'}${suiv ? `<a class="btn clair" href="#/veille/${suiv.id}">Suivante${ic('droite')}</a>` : ''}</nav></footer>
     </article>${p.articles.length > 1 ? `<aside class="lateral noprint"><nav class="carte somm vl-lat" aria-label="Sommaire"><h2>Sommaire</h2>${groupes.flatMap(g => g.mats.flatMap(x => x.l)).map(a => `<a href="#vl-${a.id}" data-ancre="vl-${a.id}">${esc(a.titre)}</a>`).join('')}</nav></aside>` : ''}</div>`;
   }
