@@ -179,7 +179,7 @@ const Veille = (() => {
         ${g.mats.map(x => `${x.t ? `<h3 class="vl-mat">${esc(x.t)}</h3>` : ''}${x.l.map(a => article(p, a)).join('')}`).join('')}</section>`; };
 
     const i = pubs().indexOf(r), prec = pubs()[i + 1], suiv = pubs()[i - 1];
-    const opts = `<div class="actions noprint">${(r.formats || []).includes('pdf') ? `<button class="btn" data-a="vl-fichier" data-id="${id}" data-format="pdf">${ic('imprimer')} Télécharger en PDF</button>` : ''}${(r.formats || []).includes('pptx') ? `<button class="btn gris" data-a="vl-fichier" data-id="${id}" data-format="pptx">Télécharger en PowerPoint</button>` : ''}${etoile(id, 'Ajouter l’édition aux favoris')}<button class="btn gris" data-a="imprimer">Imprimer</button></div>`;
+    const opts = `<div class="actions noprint">${(r.formats || []).includes('pdf') ? `<button class="btn" data-a="vl-fichier" data-id="${id}" data-format="pdf">${ic('imprimer')} Télécharger en PDF</button>` : ''}${(r.formats || []).includes('pptx') ? `<button class="btn gris" data-a="vl-fichier" data-id="${id}" data-format="pptx">Télécharger en PowerPoint</button>` : ''}${etoile(id, 'Ajouter l’édition aux favoris')}<button class="btn gris" data-a="imprimer">Imprimer</button><button class="btn gris" data-a="plein-vl">${ic('plein')} Plein écran</button></div>`;
     setTimeout(() => { const c = q.get('a') && document.getElementById('vl-' + q.get('a')); if (c) c.scrollIntoView({ block: 'start' }); }, 30);
     return `<div class="lecture vl-lecteur"><article class="carte vl-doc" data-mat="">
       <header class="vl-couv${p.urgent ? ' vl-urg' : ''}"><span class="vl-sur">CampusDroit · Veille juridique</span><span class="vl-genre">${genre(p)}</span><h1>${esc(p.titre)}</h1>

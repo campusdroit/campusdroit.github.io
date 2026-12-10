@@ -19,7 +19,7 @@ const TRACES = {
   minuteur: '<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l2.500 1.500M9.500 2.500h5"/>',
   performances: '<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="m7 14 3-3.500 3 2.500 4-5"/>',
   parametres: '<circle cx="12" cy="12" r="3"/><path d="m12 2.800 2 2.700 3.300-.7.700 3.300 2.800 1.900-1.700 2.900.7 3.300-3.400.700L14.500 20h-5l-1.900-3.100-3.400-.7.700-3.300L3.200 10 6 8.100l.7-3.300 3.300.7z"/>',
-  fleche: '<path d="M4 12h16M14 6l6 6-6 6"/>', gauche: '<path d="m14.500 6-6 6 6 6"/>', droite: '<path d="m9.500 6 6 6-6 6"/>', bas: '<path d="m5 9 7 7 7-7"/>',
+  fleche: '<path d="M4 12h16M14 6l6 6-6 6"/>', gauche: '<path d="m14.500 6-6 6 6 6"/>', droite: '<path d="m9.500 6 6 6-6 6"/>', bas: '<path d="m5 9 7 7 7-7"/>', haut: '<path d="m6 15 6-6 6 6"/>', fermer: '<path d="M6 6l12 12M18 6 6 18"/>',
   recherche: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>', cloche: '<path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20h4"/>',
   horloge: '<circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M12 7v5l3 2" stroke="#000"/>', rythme: '<rect x="3" y="4" width="18" height="16" rx="4" fill="currentColor"/><path d="M5.500 12.500h3l2-3.500 3 6 2-2.500h3" stroke="#000"/>',
   journal: '<path d="M5 4.500h11.500A1.500 1.500 0 0 1 18 6v12.500a1.500 1.500 0 0 0 1.500 1.500H6a2.500 2.500 0 0 1-2.500-2.500V6A1.500 1.500 0 0 1 5 4.500z"/><path d="M18 9h1.500A1.500 1.500 0 0 1 21 10.500v8a1.500 1.500 0 0 1-1.500 1.500M7 8.500h7M7 12h7M7 15.500h4"/>',
@@ -124,4 +124,38 @@ const Fichier = (() => {
   const memo = {};
   const charger = url => memo[url] ||= fetch(url).then(r => { if (!r.ok) throw Error(); return r.blob(); }).catch(() => { delete memo[url]; throw Error('Fichier indisponible. Vérifie ta connexion.'); });
   return { ios, fenetre, partageable: () => !!navigator.canShare && partageable(new Blob(['x'], { type: 'application/pdf' }), 'x.pdf'), enregistrer, partager, charger };
+})();
+
+/* Durée d’entraînement d’un exercice, calculée d’après le travail demandé (et non d’après sa seule catégorie) :
+   longueur de l’énoncé ou de la décision, nombre de questions, ampleur du corrigé attendu.
+   Les examens blancs (e.epreuve) gardent leur durée réelle d’examen ; l’étudiant peut toujours changer la durée proposée. */
+const Chrono = (() => {
+  const txt = h => String(h || '').replace(/<[^>]+>/g, ' ');
+  const arr = (m, pas = 5) => Math.max(pas, Math.round(m / pas) * pas);
+  const lim = (m, a, b) => Math.min(b, Math.max(a, m));
+  /* Nombre de questions posées : éléments de liste s’il y en a, sinon points d’interrogation ; au plus 10. */
+  const questions = e => lim((String(e.enonce || '').match(/<li/g) || []).length || (txt(e.enonce).match(/\?/g) || []).length, 1, 10);
+  const QCM_SEC = [30, 45, 60];
+  const qcmSec = () => { const s = +Donnees.data()?.qcmSec; return QCM_SEC.includes(s) ? s : 30; };
+  function estimer(e) {
+    if (e.epreuve || e.type === 'oral') return e.duree;
+    const L = txt(e.enonce).length, C = (e.corrige || []).reduce((s, c) => s + txt(c.html).length, 0);
+    switch (e.type) {
+      case 'qcm': return Math.max(1, Math.ceil((e.questions?.length || 1) * qcmSec() / 60));
+      /* Cas pratique : lecture et analyse des faits (selon leur longueur) + 6 min par question + raisonnement attendu (selon l’ampleur
+         du corrigé). 3 questions simples ≈ 40 min ; dossier long à plusieurs questions jusqu’à 2 h. */
+      case 'cas': return lim(arr(5 + L / 250 + questions(e) * 6 + C / 300), 10, 120);
+      /* Question de cours : notion précise 15 à 20 min ; sujet de réflexion (plan détaillé) 1 h. */
+      case 'question': return /réflexion|dissertation/i.test(e.titre + txt(e.enonce)) ? 60 : lim(arr(10 + C / 400 + (questions(e) - 1) * 8), 10, 60);
+      /* Commentaire (fiche d’arrêt + plan détaillé) : 1 h, plus si la décision est longue. */
+      case 'commentaire': return lim(arr(60 + L / 200), 60, 90);
+      /* Notule : faits, procédure, problème, solution et courte analyse. */
+      case 'notule': return lim(arr(20 + L / 100), 20, 45);
+      default: return e.duree;
+    }
+  }
+  /* Durée en conditions d’examen, quand elle diffère nettement de l’entraînement (sujets de 3 h, par exemple). */
+  const examen = e => !e.epreuve && e.type !== 'qcm' && e.duree >= estimer(e) + 30 ? e.duree : 0;
+  const choisie = e => e.epreuve ? e.duree : +Donnees.data()?.durees?.[e.id] || estimer(e);
+  return { estimer, examen, choisie, qcmSec, QCM_SEC };
 })();

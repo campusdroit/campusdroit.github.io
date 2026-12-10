@@ -1,6 +1,6 @@
 /* Navigation, cadre de l'application et actions de l'utilisateur. */
 /* Contenu d’exercice réaffiché (question suivante, carte retournée) : abréviations écrites en entier (js/abrev.js). */
-function remplirExo(sel, html) { const z = $(sel); z.innerHTML = html; Abrev.developper(z); }
+function remplirExo(sel, html) { const z = $(sel); z.innerHTML = html; Abrev.developper(z); if (sel === '#qcm') App.minuterQcm(); }
 function toast(t) { const d = document.createElement('div'); d.textContent = t; $('#toasts').append(d); setTimeout(() => d.remove(), 4500); }
 const App = (() => {
   /* Menu : quatre grands usages, repliables. [icône, adresse, intitulé] ; l’adresse sert aussi de repère de rubrique active. */
@@ -48,7 +48,7 @@ const App = (() => {
       <nav class="bas" aria-label="Navigation mobile">${[['accueil', '', 'Accueil'], ['matieres', 'matieres', 'Matières'], ['fiches', 'fiches', 'Fiches'], ['exercices', 'exercices', 'Exercices']].map(x => lienNav(x)).join('')}<button data-a="plus">${ic('menu')}Plus</button></nav>`;
   }
   function rendre() {
-    if (route().p !== 'fiche') Plein.fermer(1); // le plein écran ne concerne que la lecture d’une fiche
+    Plein.suivre(); // le plein écran se ferme quand on change de page
     MatPerso.sync(); // matières personnelles du compte connecté (aucune sans connexion)
     Notifs.planifier(); // met à jour les rappels prévus (connexion, déconnexion, planning, réglages)
     Theme.appliquer(); Assistant.visible(!!Donnees.compte() && route().p !== 'admin'); if (!Donnees.compte()) { Minuteur.contexte(null); const lp = (Legal.PAGES.includes(route().p) || route().p === 'aide' || route().p === 'soutenir' && Soutien.ouvert() || route().p === 'veille') && route().p; document.title = lp ? Legal.titre(lp) + ' · CampusDroit' : 'CampusDroit'; $('#racine').innerHTML = lp ? Legal.seule(lp, route().id, route().q) : Vues.porte(porte); if (lp) scrollTo(0, 0); return; }
@@ -75,9 +75,10 @@ const App = (() => {
     Progres.apresRendu(p, id); if (p === 'document') Docs.monter(id);
     if (['fiche', 'exercice', 'examen'].includes(p)) Abrev.developper();
     Annot.appliquer();
+    Cherche.apresRendu(p, q);
     Nav.apres(neuf);
   }
-  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, JSON.stringify(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...(Donnees.compte() ? Docs.recherche() : []), ...(Donnees.compte() ? Carnet.recherche() : []), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
+  const index = () => [...CD.fiches.map(f => [f.titre, 'Fiche, ' + matiere(f.matiere).titre, '#/fiche/' + f.id, Cherche.texte(f)]), ...CD.exercices.map(e => [e.titre, TYPES[e.type].nom + ', ' + matiere(e.matiere).titre, '#/exercice/' + e.id, e.titre + TYPES[e.type].nom + matiere(e.matiere).titre]), ...CD.matieres.map(m => [m.titre, 'Matière, semestre ' + m.semestre, '#/matiere/' + m.id, m.titre]), ...toutesDecisions().map(a => [a.ref, 'Décision, ' + (a.theme || ''), lienJuris(a), a.solution || '']), ...CD.articles.map(a => [a.ref, 'Article', '#/jurisprudence?vue=articles&id=' + a.id, 'article ' + a.n + ' ' + Refs.CODE[a.c][0]]), ...Methodes.recherche(), ...Redaction.recherche(), ...(Donnees.compte() ? Docs.recherche() : []), ...(Donnees.compte() ? Carnet.recherche() : []), ...CD.lexique.map(x => [x.t, 'Lexique', x.fiche ? '#/fiche/' + x.fiche : '#/lexique', x.t]), ...[...NAV, ['', 'aide', 'Aide et avis'], ['', 'parametres/recompenses', 'Mes récompenses et badges']].map(n => [n[2], 'Page', '#/' + n[1], n[2]])];
   function compterMots(t) { const m = $(`[data-mots="${t.dataset.k}"]`), n = t.value.trim().split(/\s+/).filter(Boolean).length; if (m) m.textContent = n ? pluriel(n, 'mot') : ''; }
   function fermerMenus(sauf) { $$('.menu').forEach(m => { if (m !== sauf) m.hidden = true; }); $$('[data-a=menu]').forEach(b => b.setAttribute('aria-expanded', 'false')); }
   function parent() { // rubrique de secours quand il n’y a pas d’écran précédent
@@ -103,7 +104,7 @@ const App = (() => {
   const A = {
     demo() { Donnees.demo(); Etat.jour = 0; location.hash = '#/'; rendre(); },
     porte(b) { porte = b.dataset.v; rendre(); },
-    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0 }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
+    sortir() { const demo = Donnees.compte()?.demo; Minuteur.solder(); $('#dlg').open && $('#dlg').close(); Admin.fermer(); Donnees.deconnecter(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); Object.assign(Etat, { qcm: null, flash: null, oral: {}, jour: 0, semaine: 0, fq: '' }); porte = demo ? 'inscription' : 'connexion'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
     menu(b) { const m = $('#m-' + b.dataset.v), o = m.hidden; fermerMenus(); m.hidden = !o; b.setAttribute('aria-expanded', o); if (o && b.dataset.v === 'notifs') { Donnees.maj(d => { d.notifsVues = cleNotifs(notifs()); }); b.classList.remove('neuf'); } },
     plus() { const bas = ['', 'matieres', 'fiches', 'exercices']; dialogue(`<h2>Plus</h2>${[...GROUPES, ['', [NAV[NAV.length - 1]]]].map(([g, l]) => { l = l.filter(x => !bas.includes(x[1])); return l.length ? `${g ? `<h3 class="ng-h">${g}</h3>` : ''}<nav class="nav">${l.map(x => lienNav(x, 1)).join('')}</nav>` : ''; }).join('')}<div class="actions" style="margin-top:16px"><button class="btn gris" data-a="fermer">Fermer</button></div>`); },
     fermer() { $('#dlg').close(); },
@@ -119,19 +120,21 @@ const App = (() => {
       if (route().p === 'fiches') rendre(); else { const t = on ? 'Retirer des favoris' : 'Ajouter aux favoris'; $$(`[data-a=fav][data-id="${id}"]`).forEach(x => { x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', t); x.dataset.bulle = t; }); }
       toast(on ? 'Fiche ajoutée à tes favoris' : 'Fiche retirée de tes favoris'); },
     format(b) { Formats.choisir(b.dataset.v); },
-    plein() { Plein.ouvrir(); }, 'plein-sortie'() { Plein.fermer(); },
+    plein() { Plein.ouvrir(); }, 'ch-ouvrir'() { $('.ch-barre') ? Cherche.fermer() : Cherche.ouvrir(); }, 'ch-prec'() { Cherche.aller(-1); }, 'ch-suiv'() { Cherche.aller(1); }, 'ch-fermer'() { Cherche.fermer(); $('[data-a=ch-ouvrir]')?.focus(); }, 'plein-ex'() { Plein.ouvrir('ex'); }, 'plein-vl'() { Plein.ouvrir('veille'); }, 'plein-sortie'() { Plein.fermer(); },
     'flash-tourner'() { Etat.flash.r = !Etat.flash.r; remplirExo('#flash', Vues.flash(fi())); $('.flash').focus(); },
     'flash-suite'(b) { const s = Etat.flash; s.ok += +b.dataset.ok; s.i++; s.r = false; remplirExo('#flash', Vues.flash(fi())); $('#flash button').focus(); },
     'flash-debut'() { Etat.flash = { i: 0, r: false, ok: 0 }; remplirExo('#flash', Vues.flash(fi())); },
     'qcm-erreurs'() { const e = ex(), k = Donnees.data().erreurs?.[e.id] || [], q = e.questions.filter(x => k.includes(cleQ(x))); Etat.qcm = { i: 0, rep: [], ...(q.length && { q }) }; remplirExo('#qcm', Vues.qcm(e)); },
-    'qcm-debut'() { Etat.qcm = { i: 0, rep: [] }; remplirExo('#qcm', Vues.qcm(ex())); },
+    'qcm-debut'() { Etat.qcm = { i: 0, rep: [], ...(Etat.qcm?.sec && { sec: Etat.qcm.sec }) }; remplirExo('#qcm', Vues.qcm(ex())); },
+    'qcm-chrono'() { Etat.qcm = { i: 0, rep: [], sec: Chrono.qcmSec() }; remplirExo('#qcm', Vues.qcm(ex())); $('#qcm').scrollIntoView({ behavior: 'smooth', block: 'start' }); toast(`QCM chronométré : ${Chrono.qcmSec()} s par question`); },
+    'duree-examen'(b) { const e = ex(), m = +b.dataset.min; Donnees.maj(d => { (d.durees ||= {})[e.id] = m; }); const i = $('[data-duree-ex]'); if (i) i.value = m; toast(`Durée réglée sur ${duree(m * 60)}`); },
     corrige(b) { const c = $('#corrige'); if (c.hidden) Nav.etape(() => { const x = $('#corrige'); if (x) x.hidden = true; $('[data-a=corrige]')?.setAttribute('aria-expanded', 'false'); }, () => !$('#corrige')?.hidden); c.hidden = false; b.setAttribute('aria-expanded', 'true'); c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); },
     note(b) {
       Etat.notes[b.dataset.i] = +b.dataset.v; $$(`[data-a=note][data-i="${b.dataset.i}"]`).forEach(x => x.setAttribute('aria-pressed', x === b));
       total();
     },
     enregistrer(b) { resultat(ex(), +b.dataset.score); b.disabled = true; $$('[data-a=note]').forEach(x => { x.disabled = true; }); b.textContent = 'Note enregistrée'; toast('Note ajoutée à tes performances'); },
-    chrono(b) { const e = ex(); Minuteur.lancer(+b.dataset.min, TYPES[e.type].nom, e.matiere); },
+    chrono(b) { const e = ex(); Minuteur.lancer(+b.dataset.min || Chrono.choisie(e), TYPES[e.type].nom, e.matiere); },
     tirer(b) { const e = ex(), n = e.sujets.length; Oral.arreter(); let s; do s = Math.floor(Math.random() * n); while (n > 1 && s === Etat.oral[e.id]); Etat.oral[e.id] = s; rendre(); },
     mode(b) { Minuteur.choisir(b.dataset.v); rendre(); },
     mn() { Minuteur.basculer(); }, 'mn-reinit'() { Minuteur.reinit(); },
@@ -216,6 +219,8 @@ const App = (() => {
     const t = ev.target;
     if (t.dataset.periode) { Etat.per[t.dataset.periode] = +t.value; Vues.remplirAccueil(); }
     if (t.dataset.filtre) { const { p, q } = route(); t.value ? q.set(t.dataset.filtre, t.value) : q.delete(t.dataset.filtre); const { id } = route(); location.hash = `#/${p}${id ? '/' + id : ''}?${q}`; }
+    if (t.dataset.dureeEx) { const m = Math.min(300, Math.max(5, Math.round(+t.value) || 0)); t.value = m; Donnees.maj(d => { (d.durees ||= {})[t.dataset.dureeEx] = m; }); }
+    if ('qcmSec' in t.dataset) { Donnees.maj(d => { d.qcmSec = +t.value; }); const b = $('[data-a=qcm-chrono]'); if (b) b.lastChild.textContent = ` Chronométrer ${duree(Chrono.estimer(ex()) * 60)}`; if (Etat.qcm?.sec) Etat.qcm.sec = +t.value; }
     if ('mnSon' in t.dataset) { Donnees.maj(d => { d.sonnerie = t.checked; }); if (t.checked) Minuteur.essai(); }
     if ('mnMat' in t.dataset) { Minuteur.solder(); Minuteur.poser({ ...Minuteur.etat(), matiere: t.value }); }
     if ('import' in t.dataset && t.files[0]) lireSauvegarde(t.files[0]).finally(() => { t.value = ''; });
@@ -229,11 +234,13 @@ const App = (() => {
     const t = ev.target;
     if (t.dataset.note) Donnees.maj(d => { (d.fiches[t.dataset.note] ||= {}).note = t.value; });
     if (t.dataset.rep) { Donnees.maj(d => { const r = d.reponses[t.dataset.rep] ||= {}; (r.champs ||= {})[t.dataset.k] = t.value; r.maj = Date.now(); }); compterMots(t); }
+    if ('chListe' in t.dataset) { clearTimeout(t._t); t._t = setTimeout(() => { Etat.fq = t.value; const z = $('#fl-res'), d = document.createElement('div'); if (!z) return; d.innerHTML = Vues.fiches(null, route().q); z.innerHTML = d.querySelector('#fl-res').innerHTML; $('#fl-liste').hidden = t.value.trim().length > 1; }, 220); }
     if (t.id === 'rech') {
       const r = $('.res'), s = sansAccent(t.value.trim()); r.hidden = !s; if (!s) return;
       const l = index()
         .filter(x => sansAccent(x[0] + x[1] + x[3]).includes(s)).sort((a, b) => sansAccent(b[0]).includes(s) - sansAccent(a[0]).includes(s)).slice(0, 8);
-      r.innerHTML = l.map(x => `<a href="${x[2]}">${x[0]}<small>${x[1]}</small></a>`).join('') || `<p>Aucun résultat pour « ${esc(t.value)} ».</p>`;
+      /* Fiche trouvée par son contenu (et non par son titre) : elle s’ouvrira sur le mot cherché. */
+      r.innerHTML = l.map(x => `<a href="${x[2]}${x[2].startsWith('#/fiche/') && !sansAccent(x[0]).includes(s) ? '?q=' + encodeURIComponent(t.value.trim()) : ''}">${x[0]}<small>${x[1]}</small></a>`).join('') || `<p>Aucun résultat pour « ${esc(t.value)} ».</p>`;
     }
   });
   document.addEventListener('keydown', ev => {
@@ -246,8 +253,31 @@ const App = (() => {
   document.addEventListener('pointerover', ev => { const t = ev.target.closest('[data-bulle]'); b.hidden = !t; if (!t) return; b.textContent = t.dataset.bulle; const r = t.getBoundingClientRect(), l = b.offsetWidth / 2 + 6; b.style.left = Math.min(innerWidth - l, Math.max(l, r.left + r.width / 2)) + 'px'; b.style.top = Math.max(45, r.top) + 'px'; });
   window.addEventListener('hashchange', () => { b.hidden = true; rendre(); });
   let t, l = innerWidth; window.addEventListener('resize', () => { if (innerWidth === l) return; l = innerWidth; clearTimeout(t); t = setTimeout(() => { if (Donnees.compte() && route().p === 'accueil') { $('#jour').innerHTML = Vues.jour(); Vues.remplirAccueil(); } }, 120); });
+  /* Rotation de l’écran (iPad, iPhone) : menus et résultats ouverts sont refermés (leur position ne vaut plus),
+     puis Safari est obligé de recalculer la place des éléments fixes (barre du bas, boutons flottants). */
+  let rot = 0; const apresRotation = () => { clearTimeout(rot); rot = setTimeout(() => { fermerMenus(); if ($('.res')) $('.res').hidden = true; $('#bulle') && ($('#bulle').hidden = true); if (scrollX) scrollTo(0, scrollY); window.dispatchEvent(new Event('scroll')); }, 260); };
+  window.addEventListener('orientationchange', apresRotation); screen.orientation?.addEventListener?.('change', apresRotation);
   window.addEventListener('stockage-plein', () => toast('Enregistrement impossible : la mémoire du navigateur est pleine ou bloquée.'));
-  return { rendre, dialogue, total, index, resultatPublic: resultat, demarrer() { Modifs.appliquer(); rendre(); } };
+  /* QCM chronométré : un compte à rebours par question ; à zéro, la question est comptée « sans réponse » et la suivante s’affiche. */
+  let qcmIv = null;
+  function minuterQcm() {
+    clearInterval(qcmIv); qcmIv = null;
+    const s = Etat.qcm, e = route().p === 'exercice' && ex(); if (!s?.sec || !e || e.type !== 'qcm') return;
+    const Q = s.q || e.questions; if (s.i >= Q.length || s.rep[s.i]) return;
+    if (s.finI !== s.i || Date.now() - s.fin > 3000) { s.finI = s.i; s.fin = Date.now() + s.sec * 1000; }
+    const maj = () => {
+      const z = $('[data-qcm-reste]'); if (!z || Etat.qcm !== s) { clearInterval(qcmIv); return; }
+      const r = Math.max(0, Math.ceil((s.fin - Date.now()) / 1000)); z.textContent = r + ' s'; z.closest('.qcm-temps').classList.toggle('urgent', r <= 5);
+      if (r > 0) return;
+      clearInterval(qcmIv); const q = Q[s.i], kq = cleQ(q);
+      s.rep[s.i] = { choix: [], ok: false, vide: true };
+      Donnees.maj(d => { const l = ((d.erreurs ||= {})[e.id] || []).filter(x => x !== kq); l.push(kq); d.erreurs[e.id] = l; }); Progres.reponseQcm(e, q, [], false);
+      s.i++; if (s.i === Q.length && !s.q) resultat(e, s.rep.filter(x => x.ok).length / s.i * 100);
+      remplirExo('#qcm', Vues.qcm(e)); ($('#qq') || $('#qcm .btn'))?.focus({ preventScroll: true });
+    };
+    maj(); qcmIv = setInterval(maj, 250);
+  }
+  return { rendre, dialogue, total, index, minuterQcm, resultatPublic: resultat, demarrer() { Modifs.appliquer(); rendre(); } };
 })();
 App.demarrer();
 

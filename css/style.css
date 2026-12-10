@@ -603,3 +603,55 @@ html[data-plein] .plein-sortie{display:inline-flex;position:fixed;top:max(14px,e
 
 /* Lexique d’anglais (contenu/anglais-juridique.js) : cartes compactes sur mobile */
 @media(max-width:700px){.fx-table.lex-en td::before{display:none}.fx-table.lex-en tr{margin-bottom:8px;border-radius:12px}.fx-table.lex-en th,.fx-table.lex-en td{padding:8px 12px}}
+/* ---------- Stabilité de l’affichage (iPad, iPhone, rotation) ----------
+   Hauteurs : 100dvh suit la hauteur réellement visible (barres de Safari comprises) et se recalcule à chaque rotation ; 100vh reste en secours.
+   Largeur : aucun élément ne doit élargir la page, sinon Safari dézoome et les éléments fixes (barre du bas) se décalent. */
+body{min-height:100dvh;overflow-x:clip}
+.app{min-height:100dvh}
+.cote{height:calc(100dvh - 36px)}
+.atelier>.enonce{max-height:calc(100dvh - 36px)}
+@media(min-width:1121px){.app:has(.tdb){height:100dvh}}
+/* Le fond en « background-attachment: fixed » n’est pas géré par Safari iOS (repeints et décalages pendant le défilement). */
+@supports (-webkit-touch-callout:none){body{background-attachment:scroll}}
+/* Barre du bas : le contenu garde toujours une marge suffisante, zone de sécurité de l’écran comprise. */
+@media(max-width:1120px){.app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}.bas{transform:translateZ(0)}}
+/* ---------- Plein écran étendu : exercices et veille (js/plein.js) ---------- */
+html[data-plein] [data-a=plein-ex],html[data-plein] [data-a=plein-vl],html[data-plein] .titre .actions,html[data-plein] .exam-bloc,html[data-plein=ex] .atelier>section:not(.enonce),html[data-plein=ex] #corrige,html[data-plein=ex] .atelier~.note,html[data-plein] .nav-retour,html[data-plein] .vl-lat,html[data-plein] .annonce{display:none!important}
+html[data-plein=ex] #vue,html[data-plein=veille] #vue{max-width:1500px;margin:auto}
+html[data-plein=ex] .atelier{display:block;max-width:900px;margin:auto}
+html[data-plein=ex] .atelier>.enonce{position:static;max-height:none;overflow:visible;padding:clamp(20px,4vw,44px)}
+html[data-plein=ex] .enonce .rich,html[data-plein=ex] .integral{font-size:17px;line-height:1.7}
+html[data-plein=ex] .titre{margin-inline:auto;max-width:900px}
+html[data-plein=veille] .lecture{max-width:960px}
+/* Commentaire et notule : énoncé à gauche, arrêt intégral à droite (tablette en paysage et ordinateur) ; l’un sous l’autre sur téléphone. */
+@media(min-width:900px){
+html[data-plein=ex] .atelier:has(.integral:not([hidden])){max-width:none}
+html[data-plein=ex] .enonce:has(.integral:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 clamp(20px,3vw,40px);align-items:start}
+html[data-plein=ex] .enonce:has(.integral:not([hidden]))>*{grid-column:1}
+html[data-plein=ex] .enonce:has(.integral:not([hidden]))>.decision{grid-column:2;grid-row:1/span 20;position:sticky;top:max(14px,env(safe-area-inset-top));max-height:calc(100dvh - 90px);overflow:auto;padding-left:clamp(16px,2.500vw,32px);border-left:1px solid var(--ligne);margin:0}
+}
+#plein-sortie{display:none}html[data-plein] #plein-sortie{display:inline-flex}
+/* Durée d’un exercice, modifiable ; QCM chronométré */
+.chrono-ex{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.duree-ex{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 5px;border-radius:24px;background:var(--carte);font-size:14px;color:var(--doux)}
+.duree-ex input{width:62px;height:34px;border:0;border-radius:17px;background:var(--fond);text-align:center;font:inherit;font-size:16px;font-weight:600;color:var(--encre);-moz-appearance:textfield}
+.duree-ex input:focus-visible{outline:2px solid var(--accent)}
+.chrono-ex .sel{min-height:44px;font-size:14px;width:auto;max-width:none;flex:none}
+.lien-ex{flex-basis:100%;border:0;background:none;padding:2px 6px;text-align:left;font-size:13px;color:var(--accent-f);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.qcm-temps{display:flex;align-items:center;gap:7px;margin:-16px 0 18px;font-size:14px;color:var(--doux)}.qcm-temps .i{width:16px;height:16px}.qcm-temps b{color:var(--encre);font-variant-numeric:tabular-nums}.qcm-temps.urgent b{color:#c62828}
+/* ---------- Recherche dans les fiches (js/cherche.js) : résultats en orange souligné, distincts des surlignages personnels ---------- */
+::highlight(ch-tout){background:#ffd27a;color:#1a1200}
+::highlight(ch-actif){background:#ff8a00;color:#fff}
+mark.ch-ext{background:#ffd27a;color:#1a1200;border-radius:3px;padding:0 1px}
+.ch-barre{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:5;clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px;padding:6px;border-radius:24px;background:var(--carte);border:1px solid var(--ligne);box-shadow:0 8px 24px #0000001a}
+.ch-q{flex:1 1 200px;display:flex;align-items:center;gap:9px;min-height:40px;padding:0 12px;border-radius:20px;background:var(--fond)}.ch-q .i{width:17px;height:17px;flex:none;color:var(--doux)}
+.ch-q input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--encre)}
+.ch-n{font-size:13px;color:var(--doux);min-width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.ch-barre .puce{width:40px;height:40px;padding:0;justify-content:center}.ch-barre .puce[disabled]{opacity:.4}
+.ch-alt{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}.ch-alt:empty{display:none}
+.ch-liste{display:flex;align-items:center;gap:10px;min-height:48px;margin:0 0 14px;padding:0 16px;border-radius:24px;background:var(--carte);border:1px solid var(--ligne)}.ch-liste:focus-within{box-shadow:0 0 0 2px var(--accent)}.ch-liste .i{width:18px;height:18px;color:var(--doux);flex:none}
+.ch-liste input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--encre)}
+.ch-res{display:grid;gap:10px;margin-bottom:var(--ecart)}.ch-res a{display:block;padding:15px 18px}.ch-res h3{font-size:16px;margin:3px 0 5px}.ch-res p{font-size:14px;color:var(--texte);overflow-wrap:anywhere}.ch-m{font-size:12px;color:var(--doux)}
+.ch-total{margin:0 2px 10px}
+html[data-mode=sombre] ::highlight(ch-tout){background:#8a5a00;color:#fff}html[data-mode=sombre] mark.ch-ext{background:#8a5a00;color:#fff}
+@media print{.ch-barre{display:none}}

@@ -58,6 +58,7 @@ const Formats = (() => {
     $$('.f-classique').forEach(e => { e.hidden = v !== 'classique'; });
     $$('.f-alt').forEach(e => { e.hidden = e.dataset.vue !== v; });
     $$('[data-a=format]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    Cherche.relancer(); // recherche en cours dans la fiche : elle porte sur la version affichée
     const c = avant && cible(v, avant.p);
     if (c) scrollBy(0, c.getBoundingClientRect().top - avant.y); else if (scrollY > ($('.fx-sel')?.offsetTop || 0)) $('.fx-sel')?.scrollIntoView();
   }

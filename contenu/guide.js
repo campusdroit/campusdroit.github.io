@@ -13,8 +13,8 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.8',
-  maj: '9 décembre 2026',
+  version: '1.9',
+  maj: '10 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
@@ -154,6 +154,13 @@ CD.guide = {
       blocs: [
         ['ou', 'Menu **Fiches**, ou la page d’une matière.'],
         ['p', 'La page **Fiches** liste toutes les fiches. Deux menus permettent de filtrer : **par matière** et **par avancement** (Nouvelles, À revoir, En cours, Acquises).'],
+        ['h', 'Retrouver un mot dans les fiches'],
+        ['etapes', [
+          'En haut de la page **Fiches**, tape un mot ou une expression dans **Rechercher un mot ou une expression dans les fiches**.',
+          'La recherche porte sur **tout le contenu** des fiches, pas seulement leurs titres. Chaque résultat indique le nombre d’occurrences et montre un extrait, mot surligné.',
+          'Touche une fiche : elle s’ouvre **directement sur le mot cherché**, surligné en orange. Utilise les flèches pour passer d’une occurrence à l’autre.',
+        ]],
+        ['p', 'Sans accent, la recherche trouve aussi les mots accentués : « cedant » trouve « cédant ». Tape l’accent pour ne trouver que la forme accentuée. La recherche en haut de l’écran ouvre elle aussi la fiche sur le mot cherché.'],
         ['img', 'fiches', 'La liste des fiches, avec les filtres par matière et par avancement.'],
         ['h', 'Ce que contient une fiche'],
         ['liste', [
@@ -167,6 +174,8 @@ CD.guide = {
         ['liste', [
           '**Où en es-tu ?** : marque la fiche **À revoir**, **En cours** ou **Acquise**. Ce statut sert aux filtres, aux rappels et à tes statistiques.',
           '**Sommaire** : touche un titre pour y aller directement.',
+          '**Loupe** (en haut de la fiche) : cherche un mot dans la fiche ouverte. Le compteur indique « 2 sur 5 » ; les flèches, ou la touche **Entrée**, passent à l’occurrence suivante. La croix efface la recherche. Si le mot n’apparaît que dans la version **Schéma** ou **Tableau**, un bouton te propose de l’afficher. Les résultats sont surlignés en orange, à part de tes propres surlignages, qui ne sont jamais modifiés.',
+          '**Plein écran** (à côté de la loupe) : la fiche seule, sans les menus. Pratique quand tu travailles sur papier à côté de l’écran. **Quitter le plein écran**, en haut à droite, ou la touche **Échap**, rétablit l’affichage habituel.',
           '**Mes notes** : écris tes remarques. Elles s’enregistrent automatiquement.',
           '**S’entraîner** : les exercices liés à la fiche.',
           '**Télécharger en PDF** et **Imprimer la fiche**. Dans l’application installée, voir [[application|Installer l’application]] pour enregistrer ou partager le PDF.',
@@ -422,12 +431,22 @@ CD.guide = {
         ['h', 'Faire un exercice écrit'],
         ['etapes', [
           'Ouvre l’exercice et lis l’énoncé. **Revoir la fiche** et **Méthode** restent accessibles.',
-          'Touche **Lancer** pour démarrer le chronomètre à la durée de l’épreuve.',
+          'Vérifie la **durée proposée** à côté du bouton **Lancer** : elle est calculée selon le travail demandé (longueur de l’énoncé, nombre de questions, raisonnement attendu). Tu peux la modifier ; ton choix est gardé pour cet exercice. Touche **Lancer** pour démarrer le chronomètre.',
           'Rédige dans **Ma copie**, rubrique par rubrique. Ta copie s’enregistre automatiquement sur cet appareil.',
           'Touche **Voir le corrigé** et compare avec ta copie.',
           'Dans **Évalue ton travail**, réponds **Non, En partie ou Oui** pour chaque critère : la note sur 20 se calcule. Touche **Enregistrer ma note**.',
         ]],
         ['img', 'exercice', 'Un cas pratique : l’énoncé, le chronomètre et ta copie.'],
+        ['h', 'Les durées : entraînement ou conditions d’examen'],
+        ['liste', [
+          'Les exercices d’entraînement sont **courts et ciblés** : par exemple environ 40 minutes pour un cas pratique de trois questions simples, 15 à 20 minutes pour une question de cours précise, environ 1 heure pour un commentaire.',
+          'Quand le sujet correspond à une épreuve plus longue, le lien **En conditions d’examen** (sous le bouton **Lancer**) règle la durée réelle de l’épreuve, par exemple 3 heures.',
+          'Les **examens blancs** gardent toujours la durée d’un vrai examen universitaire.',
+        ]],
+        ['h', 'Le QCM chronométré'],
+        ['p', 'Choisis le temps par question (**30 s**, **45 s** ou **1 min**), puis touche **Chronométrer** : la durée totale se calcule selon le nombre de questions. Quand le temps d’une question est écoulé, la question suivante s’affiche et la question est comptée **sans réponse** dans ton résultat et dans tes erreurs à retravailler. Sans chronomètre, le QCM fonctionne comme avant.'],
+        ['h', 'Lire l’énoncé en plein écran'],
+        ['p', 'Le bouton **Plein écran** d’un exercice affiche **l’énoncé seul**, en grand, sans les menus : idéal pour rédiger sur papier. Pour un **commentaire** ou une **notule**, le texte intégral de l’arrêt, quand il est disponible, s’affiche **à côté de l’énoncé** sur tablette et ordinateur (en dessous sur téléphone). Ta copie et ton chronomètre ne sont pas touchés : touche **Quitter le plein écran** pour les retrouver.'],
         ['img', 'correction', 'Après le corrigé, la grille d’auto-évaluation calcule ta note.'],
         ['h', 'Les oraux'],
         ['etapes', [
@@ -554,6 +573,7 @@ CD.guide = {
           '**Comprendre l’actualité** explique un ou deux sujets complexes (contexte, acteurs, enjeux, conséquences possibles) ; **À surveiller** liste les prochaines échéances.',
         ]],
         ['p', 'Sous chaque édition : **Télécharger en PDF** (toute l’édition, avec sommaire) et **Télécharger en PowerPoint** (une diapositive par article et une diapositive-titre par axe, pour garder seulement la partie qui t’intéresse). L’étoile ajoute une édition ou un article à tes **favoris**, gardés sur cet appareil.'],
+        ['p', 'Le bouton **Plein écran** d’une édition l’affiche dans un espace de lecture agrandi, sans les menus. **Quitter le plein écran**, en haut à droite, rétablit l’affichage habituel.'],
         ['astuce', 'Pour être prévenu de chaque nouvelle veille, touche **Me prévenir** sur la page de la veille (pas besoin de compte).'],
         ['attention', 'La veille résume l’actualité. Avant de citer une décision ou un texte, vérifie-le sur la source officielle indiquée sous l’article. Une mention « non vérifié » signale une information à confirmer.'],
       ],
