@@ -13,8 +13,8 @@
    ['img', fichier, légende, 'mobile'?]          capture réelle (img/guide/fichier.jpg)
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
-  version: '1.9',
-  maj: '10 décembre 2026',
+  version: '2.0',
+  maj: '12 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
@@ -509,6 +509,32 @@ CD.guide = {
           'Dans un cas pratique, un commentaire, une question de cours ou une notule, **Analyser ma copie** compare ta copie aux points attendus du corrigé, directement sur ton appareil. Cette analyse t’aide à repérer des oublis ; elle ne remplace pas la lecture du corrigé.',
         ]],
         ['conseil', 'Les **badges** récompensent la régularité : retrouve-les dans **Paramètres → Objectif et récompenses**.'],
+      ],
+    },
+    {
+      id: 'carte-memo', cat: 'progresser', titre: 'Carte mentale et mémorisation active',
+      resume: 'Visualiser les relations entre juridictions, textes et notions, puis les retenir avec la répétition espacée.',
+      blocs: [
+        ['ou', 'Page de la matière, bloc **Carte mentale et mémorisation active**. Disponible pour l’instant en **Droit international et comparé de la propriété industrielle** et en **Droit des marchés financiers**.'],
+        ['h', 'La carte mentale'],
+        ['p', 'Elle montre comment s’articulent les éléments du cours : juridictions, conventions, textes européens et nationaux, offices, autorités, acteurs, marchés, instruments, obligations, sanctions et décisions. Tout est tiré des fiches de la matière.'],
+        ['liste', [
+          '**Fais glisser** pour te déplacer ; **pince** ou utilise **+** et **−** pour zoomer (molette sur ordinateur).',
+          'Touche le **+** à droite d’un élément pour **déplier** sa branche, le **−** pour la replier. **Vue générale** affiche toute la carte, **Replier** revient aux grandes branches.',
+          'Touche un élément : sa **fiche détaillée** s’ouvre (rôle, compétences, fondement, dates, points à retenir). Ses **relations** sont tracées en pointillés sur la carte et listées dans la fiche : touche-en une pour y aller.',
+          '**Rechercher** trouve une juridiction, un texte ou une notion, même dans les détails.',
+          '**Comparer avec…** puis touche un second élément : leur relation directe, les éléments liés aux deux et leur place dans la carte s’affichent côte à côte.',
+        ]],
+        ['astuce', 'Sur téléphone, touche le bouton **plein écran** en haut à droite de la carte pour avoir plus de place.'],
+        ['attention', 'Les mentions en orange (« À vérifier », « Piège », « Ne pas confondre ») signalent un point incertain ou une confusion fréquente relevés dans tes fiches.'],
+        ['h', 'La mémorisation active'],
+        ['p', 'Ce ne sont pas des QCM : tu dois **retrouver la réponse de mémoire** avant de la voir. Plusieurs formats : retrouver une convention ou une juridiction, un fondement, une date, compléter une définition, distinguer deux notions, reconstituer les étapes d’une opération, trouver les conséquences d’une situation…'],
+        ['etapes', [
+          'Touche **Séance du jour** (notions à revoir et quelques nouvelles), **Cibler mes lacunes**, ou choisis une **séance ciblée** par type d’exercice ou par thème.',
+          'Écris ta réponse, ou formule-la de tête, puis touche **Voir la correction** : réponse attendue, explication, éléments à retenir et nuances.',
+          'Indique si la notion est **maîtrisée**, **partiellement maîtrisée** ou **non maîtrisée**. Si tu as écrit ta réponse, CampusDroit indique combien d’éléments clés elle contient ; c’est toi qui décides.',
+        ]],
+        ['p', 'Les notions suivent le même calendrier que les [[revisions|révisions]] de tes fiches : une notion non maîtrisée revient le lendemain, une notion maîtrisée de plus en plus tard. Chaque réponse compte aussi pour la fiche d’où vient la notion et pour ton diagnostic. La page montre ta progression, les notions à revoir, ton historique et tes connaissances acquises.'],
       ],
     },
 

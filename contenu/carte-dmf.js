@@ -1,6 +1,6 @@
 /* Carte mentale et mémorisation active : Droit des marchés financiers.
    Contenu tiré exclusivement des fiches dmf-* (contenu/dmf-fiches.js). Les points incertains sont signalés « Selon le cours » ou « À vérifier ».
-   Outils réservés au compte administrateur pour l’instant (js/carte-mentale.js). */
+   */
 (() => {
   const N = [], M = [];
   const n = (id, p, type, t, fiche, d = {}, liens = []) => N.push({ id, p, type, t, fiche, d, liens });

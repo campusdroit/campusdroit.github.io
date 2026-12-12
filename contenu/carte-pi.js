@@ -1,6 +1,6 @@
 /* Carte mentale et mémorisation active : Droit international et comparé de la propriété industrielle.
    Contenu tiré exclusivement des fiches pii-* (contenu/pii-fiches.js). Les points que les fiches signalent comme incertains
-   sont repris avec la mention « À vérifier ». Outils réservés au compte administrateur pour l’instant (js/carte-mentale.js). */
+   sont repris avec la mention « À vérifier ». */
 (() => {
   const N = [], M = [];
   /* n(id, parent, type, libellé, fiche, détails, relations [id, verbe]) */

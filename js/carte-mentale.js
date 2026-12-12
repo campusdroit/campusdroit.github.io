@@ -1,6 +1,6 @@
 /* Cartes mentales interactives et mémorisation active (répétition espacée), par matière.
    Contenus : contenu/carte-pi.js et contenu/carte-dmf.js (CD.cartesMentales).
-   Visibles pour le compte administrateur seulement, pour l’instant : c’est un masquage d’interface, le contenu pédagogique n’a rien de confidentiel.
+   Ouverts à tous les comptes, dans les matières qui ont une carte (CD.cartesMentales).
    La répétition espacée n’est pas un second système : elle utilise le moteur des révisions intelligentes (Progres.noterNotion),
    les données sont rangées dans d.notions et chaque réponse est aussi signalée à la fiche d’origine. */
 const CarteMentale = (() => {
@@ -8,9 +8,8 @@ const CarteMentale = (() => {
   const EXOS = { conv: 'Retrouver la convention', jur: 'Retrouver la juridiction', assoc: 'Associer à son domaine', fond: 'Fondement juridique', date: 'Dates et durées', def: 'Définition', cond: 'Conditions d’application', dist: 'Distinguer deux notions', role: 'Rôle d’un acteur', comp: 'Compétences d’une autorité', regime: 'Régime juridique', oblig: 'Obligations applicables', compl: 'Compléter', etapes: 'Étapes d’une opération', consq: 'Conséquences juridiques', pourquoi: 'Pourquoi ce mécanisme' };
   const NIV = ['Non maîtrisée', 'Partiellement maîtrisée', 'Maîtrisée'];
   const NW = 196, NH = 46, DX = 250, DY = 58;
-  const admin = () => { const c = Donnees.compte(); return !!c?.admin && !c.demo; };
   const carte = m => CD.cartesMentales?.[m];
-  const dispo = m => admin() && !!carte(m);
+  const dispo = m => !!Donnees.compte() && !!carte(m);
   const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ');
   const typeDe = (m, t) => [carte(m).types?.[t] || TYPES[t]?.[0] || t, TYPES[t]?.[1] || 'var(--doux)'];
   const auj = () => Donnees.jour(new Date());
@@ -274,11 +273,11 @@ const CarteMentale = (() => {
     },
   };
 
-  /* Bloc d’accès sur la page de la matière (administrateur seulement). */
+  /* Bloc d’accès sur la page de la matière. */
   function pourMatiere(m) {
     if (!dispo(m)) return '';
     const st = stats(m);
-    return `<section class="carte cm-acces"><div class="et"><span class="pic">${ic('rythme')}</span><div><h2>Carte mentale et mémorisation active <span class="tag">Administrateur</span></h2><p>Visualise les relations entre les éléments du cours, puis mémorise-les avec la répétition espacée.</p></div></div><div class="actions"><a class="btn" href="#/carte/${m}">Ouvrir la carte mentale</a><a class="btn gris" href="#/memo/${m}">Mémorisation active${st.dues ? ` · ${st.dues} à revoir` : ''}</a></div></section>`;
+    return `<section class="carte cm-acces"><div class="et"><span class="pic">${ic('rythme')}</span><div><h2>Carte mentale et mémorisation active</h2><p>Visualise les relations entre les éléments du cours, puis mémorise-les avec la répétition espacée.</p></div></div><div class="actions"><a class="btn" href="#/carte/${m}">Ouvrir la carte mentale</a><a class="btn gris" href="#/memo/${m}">Mémorisation active${st.dues ? ` · ${st.dues} à revoir` : ''}</a></div></section>`;
   }
 
   return { vue, monter, memo, pourMatiere, A, essai: { index, disposer, selection } };
