@@ -30,20 +30,37 @@ const Progres = (() => {
     return J(new Date((x.vu || Date.now()) + (x.statut === 'acquis' ? 15 : 1) * 864e5));
   }
   /* g : 0 je ne savais pas, 1 difficile, 2 bien, 3 facile. Les intervalles suivent 1, 3, 7, 15, 30 jours, raccourcis ou allongés. */
+  /* Calcul commun aux fiches et aux notions (mémorisation active) : met à jour l’objet rep et renvoie la prochaine date. */
+  function planifier(r, g, garder = 8) {
+    let n = r.n || 0, f = r.f || 1;
+    if (g === 0) { n = 0; f = Math.max(.6, f - .2); } else if (g === 1) { n = Math.max(0, n - 1); f = Math.max(.6, f - .1); } else if (g === 2) n += 1; else { n += 2; f = Math.min(1.6, f + .1); }
+    n = Math.min(n, PALIERS.length - 1);
+    const j = g === 0 ? 1 : Math.max(1, Math.round(PALIERS[n] * f * (g === 1 ? .6 : 1))), due = J(Donnees.plus(new Date(), j));
+    Object.assign(r, { n, f: Math.round(f * 100) / 100, j, due, der: Date.now(), h: [...(r.h || []), [Date.now(), g]].slice(-garder) });
+    return due;
+  }
   function noter(id, g) {
     let prochain;
     Donnees.maj(d => {
       const x = d.fiches[id] ||= { statut: 'encours', vu: Date.now() }, r = x.rep ||= { n: 0, f: 1 };
-      let n = r.n || 0, f = r.f || 1;
-      if (g === 0) { n = 0; f = Math.max(.6, f - .2); } else if (g === 1) { n = Math.max(0, n - 1); f = Math.max(.6, f - .1); } else if (g === 2) n += 1; else { n += 2; f = Math.min(1.6, f + .1); }
-      n = Math.min(n, PALIERS.length - 1);
-      const j = g === 0 ? 1 : Math.max(1, Math.round(PALIERS[n] * f * (g === 1 ? .6 : 1)));
-      prochain = J(Donnees.plus(new Date(), j));
-      Object.assign(r, { n, f: Math.round(f * 100) / 100, j, due: prochain, der: Date.now(), h: [...(r.h || []), [Date.now(), g]].slice(-8) });
-      x.statut = g === 0 ? 'revoir' : n >= 4 ? 'acquis' : x.statut === 'acquis' && g >= 2 ? 'acquis' : 'encours';
+      prochain = planifier(r, g);
+      x.statut = g === 0 ? 'revoir' : r.n >= 4 ? 'acquis' : x.statut === 'acquis' && g >= 2 ? 'acquis' : 'encours';
     });
     return prochain;
   }
+  /* Notions de la mémorisation active (cartes mentales) : même calendrier que les fiches, rangé dans d.notions.
+     Chaque réponse est aussi signalée à la fiche d’origine, pour que les révisions intelligentes et le diagnostic en tiennent compte. */
+  function noterNotion(id, g, fiche) {
+    let prochain;
+    Donnees.maj(d => {
+      const x = (d.notions ||= {})[id] ||= { rep: { n: 0, f: 1 } };
+      prochain = planifier(x.rep, g, 30);
+      x.statut = g === 0 ? 'revoir' : x.rep.n >= 4 ? 'acquis' : 'encours';
+    });
+    signaler(fiche, [15, 55, 85, 95][g]);
+    return prochain;
+  }
+  const notion = id => D().notions?.[id] || null;
   /* Choix fait à la main sur la fiche : « À revoir » la remet au jour même, « Acquise » l’espace. */
   function marquer(id, v) {
     Donnees.maj(d => { const x = d.fiches[id]; if (!x) return; if (v === 'revoir') (x.rep ||= { n: 0, f: 1 }).due = auj(); if (v === 'acquis' && !(x.rep?.n >= 3)) x.rep = { ...(x.rep || {}), n: 3, f: x.rep?.f || 1, due: apres(15) }; });
@@ -596,5 +613,5 @@ const Progres = (() => {
   /* Pour le tableau de bord et la cloche. */
   const resumeAccueil = () => { const n = nbDues(); return n ? [`${pluriel(n, 'fiche')} à réviser aujourd’hui`, 'Lancer la séance', '#/revisions/seance'] : null; };
 
-  return { A, F, vueBadges, noter, marquer, signaler, aReviser, nbDues, diagnostic, conseils, reponseQcm, boutonFaute, blocExamen, verrou, boutonAnalyse, boutonLexique, apresRendu, resultat, vider, verifierBadges, resumeAccueil, generer, analyser, examens, mesures };
+  return { A, F, vueBadges, noter, noterNotion, notion, quand, marquer, signaler, aReviser, nbDues, diagnostic, conseils, reponseQcm, boutonFaute, blocExamen, verrou, boutonAnalyse, boutonLexique, apresRendu, resultat, vider, verifierBadges, resumeAccueil, generer, analyser, examens, mesures };
 })();

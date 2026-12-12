@@ -12,7 +12,7 @@ const App = (() => {
     ['Organisation', [['planning', 'planning', 'Planning'], ['minuteur', 'minuteur', 'Minuteur'], ['performances', 'performances', 'Performances']]],
   ];
   const NAV = [...GROUPES.flatMap(g => g[1]), ['parametres', 'parametres', 'Paramètres']], cleNav = h => h || 'accueil';
-  const PARENT = { document: 'mes-cours', arret: 'jurisprudence', redaction: 'mes-cours', methode: 'methodes', explication: 'mes-cours', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices' };
+  const PARENT = { document: 'mes-cours', arret: 'jurisprudence', redaction: 'mes-cours', methode: 'methodes', explication: 'mes-cours', interrogation: 'matieres', parcours: 'parametres', aide: 'parametres', guide: 'parametres', confidentialite: 'parametres', soutenir: 'parametres', 'mentions-legales': 'parametres', cgu: 'parametres', admin: 'parametres', matiere: 'matieres', fiche: 'fiches', exercice: 'exercices', examen: 'exercices', carte: 'matieres', memo: 'matieres' };
   const MENU = 'campusdroit:menu', groupesOuverts = () => { try { return JSON.parse(localStorage.getItem(MENU)) || { Réviser: 1 }; } catch { return { Réviser: 1 }; } };
   const lienNav = ([i, h, t], fermer) => `<a href="#/${h}" data-nav="${cleNav(h)}" ${fermer ? 'data-a="fermer"' : ''}>${ic(i)}${t}</a>`;
   function menuLateral() {
@@ -72,7 +72,7 @@ const App = (() => {
     if (p === 'guide') Guide.ouvrirFaq();
     $$('[data-rep]').forEach(compterMots);
     Minuteur.afficher(); if (neuf) scrollTo(0, 0);
-    Progres.apresRendu(p, id); if (p === 'document') Docs.monter(id);
+    Progres.apresRendu(p, id); if (p === 'document') Docs.monter(id); if (p === 'carte') CarteMentale.monter(id);
     if (['fiche', 'exercice', 'examen'].includes(p)) Abrev.developper();
     Annot.appliquer();
     Cherche.apresRendu(p, q);
@@ -175,7 +175,7 @@ const App = (() => {
     supprimer() { dialogue('<h2>Supprimer ton compte ?</h2><p>Tes statistiques, tes notes et tes copies seront effacées de cet appareil. C’est définitif.</p><div class="actions" style="margin-top:20px"><button class="btn danger" data-a="supprimer-oui">Supprimer mon compte</button><button class="btn gris" data-a="fermer">Annuler</button></div>'); },
     'supprimer-oui'() { $('#dlg').close(); Minuteur.solder(); Admin.fermer(); Donnees.supprimerCompte(); Modifs.appliquer(); Assistant.vider(); Oral.vider(); Explication.vider(); Parcours.vider(); Progres.vider(); porte = 'inscription'; history.replaceState(null, '', '#/'); dernierHash = null; rendre(); },
   };
-  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A, MatPerso.A, Carnet.A, Arret.A, Veille.A);
+  Object.assign(A, Guide.A, Admin.A, Pdf.A, Oral.A, Explication.A, Parcours.A, Notifs.A, Progres.A, MatPerso.A, Carnet.A, Arret.A, Veille.A, CarteMentale.A);
   const F = {
     ...Admin.F, ...Parcours.F, ...Notifs.F, ...Progres.F, ...MatPerso.F, ...Annot.F, ...Carnet.F, ...Veille.F,
     inscription(v) { if (!v.prenom.trim() || !v.nom.trim()) throw Error('Indique ton prénom et ton nom.'); Donnees.inscrire(v); Donnees.proteger(); if (v.parcours) Parcours.initial(v.parcours); history.replaceState(null, '', v.parcours ? '#/parcours' : '#/'); rendre(); },
