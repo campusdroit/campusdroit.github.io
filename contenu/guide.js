@@ -618,6 +618,7 @@ CD.guide = {
           '**Plan du chapitre** : touche une partie pour y aller directement.',
           '**Transcription** : tout le texte du chapitre, découpé par partie. La phrase en cours est surlignée ; touche une phrase pour reprendre la vidéo à cet endroit. Décoche **Suivre la lecture** pour la parcourir librement.',
         ]],
+        ['p', '**Vérifie que tu as compris** : certaines vidéos proposent quelques questions, juste sous le lecteur. La réponse est expliquée tout de suite et ta note s’affiche à la fin. C’est facultatif, et tu peux recommencer autant que tu veux : rien n’est enregistré.'],
         ['p', 'La lecture **reprend là où tu t’es arrêté**, sur le même appareil. Les boutons en bas de la vidéo mènent au chapitre précédent ou suivant.'],
         ['attention', 'Les vidéos expliquent le cours mais ne le remplacent pas. Quand la vidéo signale une erreur ou une imprécision de la fiche, vérifie dans ton cours et sur la source officielle.'],
       ],
