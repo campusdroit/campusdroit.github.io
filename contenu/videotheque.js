@@ -48,6 +48,13 @@ CD.videotheque = [
     "duree": 308,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 7,
+    "titre": "Les produits imposables : imposé sans être payé",
+    "duree": 298,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
