@@ -27,6 +27,13 @@ CD.videotheque = [
     "duree": 588,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 4,
+    "titre": "Le droit de rétention : garder pour être payé",
+    "duree": 463,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
