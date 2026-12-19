@@ -55,6 +55,13 @@ CD.videotheque = [
     "duree": 396,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 8,
+    "titre": "L’hypothèque : la constituer",
+    "duree": 360,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
