@@ -34,6 +34,13 @@ CD.videotheque = [
     "duree": 463,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 5,
+    "titre": "Le gage : garantir avec un meuble",
+    "duree": 456,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
