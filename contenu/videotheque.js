@@ -62,6 +62,13 @@ CD.videotheque = [
     "duree": 360,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 9,
+    "titre": "L’hypothèque : préférence et suite",
+    "duree": 344,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
