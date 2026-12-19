@@ -41,6 +41,13 @@ CD.videotheque = [
     "duree": 326,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 6,
+    "titre": "Du bénéfice comptable au bénéfice fiscal",
+    "duree": 308,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
