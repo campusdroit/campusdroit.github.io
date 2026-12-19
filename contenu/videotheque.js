@@ -62,6 +62,13 @@ CD.videotheque = [
     "duree": 303,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 9,
+    "titre": "Les provisions : anticiper une perte",
+    "duree": 323,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
