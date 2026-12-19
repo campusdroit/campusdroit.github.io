@@ -55,6 +55,13 @@ CD.videotheque = [
     "duree": 306,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 8,
+    "titre": "Contester son impôt : dans quel ordre agir ?",
+    "duree": 327,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
