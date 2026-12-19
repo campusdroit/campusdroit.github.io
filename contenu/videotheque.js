@@ -20,6 +20,13 @@ CD.videotheque = [
     "duree": 292,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 3,
+    "titre": "La vérification de comptabilité, pas à pas",
+    "duree": 300,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
