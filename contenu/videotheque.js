@@ -1,6 +1,22 @@
 /* Vidéothèque : catalogue produit par outils/video/publier.py (ne pas modifier à la main). */
 CD.videotheque = [
  {
+  "id": "fiscal",
+  "titre": "Droit fiscal",
+  "matiere": "fiscal",
+  "description": "L’impôt des entreprises et des personnes expliqué par l’image : schémas animés, exemples chiffrés et synthèses.",
+  "prevus": 11,
+  "chapitres": [
+   {
+    "n": 1,
+    "titre": "Qui paie l’impôt sur les sociétés ?",
+    "duree": 346,
+    "affiche": true,
+    "questions": 5
+   }
+  ]
+ },
+ {
   "id": "suretes",
   "titre": "Droit des sûretés",
   "matiere": "suretes",
