@@ -13,6 +13,13 @@ CD.videotheque = [
     "duree": 346,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 2,
+    "titre": "Les cédules : ranger chaque revenu",
+    "duree": 302,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
