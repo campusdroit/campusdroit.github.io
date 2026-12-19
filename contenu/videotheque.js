@@ -27,6 +27,13 @@ CD.videotheque = [
     "duree": 318,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 4,
+    "titre": "Où paie-t-on ses impôts ? Le domicile fiscal",
+    "duree": 298,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
