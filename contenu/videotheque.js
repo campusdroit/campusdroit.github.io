@@ -41,6 +41,13 @@ CD.videotheque = [
     "duree": 334,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 6,
+    "titre": "Rectification : pourquoi il faut toujours répondre",
+    "duree": 301,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
