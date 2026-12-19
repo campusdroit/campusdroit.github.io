@@ -5,12 +5,19 @@ CD.videotheque = [
   "titre": "Droit des sûretés",
   "matiere": "suretes",
   "description": "Les mécanismes du droit des sûretés expliqués par l’image : schémas animés, cas pratiques et synthèses.",
-  "prevus": 1,
+  "prevus": 2,
   "chapitres": [
    {
     "n": 1,
     "titre": "Le cautionnement : payer la dette d’un autre",
     "duree": 522,
+    "affiche": true,
+    "questions": 5
+   },
+   {
+    "n": 2,
+    "titre": "La garantie autonome : payer d’abord, discuter ensuite",
+    "duree": 580,
     "affiche": true,
     "questions": 5
    }
