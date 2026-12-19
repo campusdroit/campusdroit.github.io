@@ -48,6 +48,13 @@ CD.videotheque = [
     "duree": 420,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 7,
+    "titre": "Les nantissements : garantir avec l’invisible",
+    "duree": 396,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
