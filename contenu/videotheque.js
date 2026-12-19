@@ -27,6 +27,13 @@ CD.videotheque = [
     "duree": 300,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 4,
+    "titre": "FEC, contrôle inopiné, ESFP : reconnaître le bon contrôle",
+    "duree": 308,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
