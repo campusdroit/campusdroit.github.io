@@ -20,6 +20,13 @@ CD.videotheque = [
     "duree": 302,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 3,
+    "titre": "Les BIC : quand devient-on commerçant pour l’impôt ?",
+    "duree": 318,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
