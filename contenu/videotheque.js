@@ -55,6 +55,13 @@ CD.videotheque = [
     "duree": 298,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 8,
+    "titre": "Les charges déductibles : que peut-on vraiment déduire ?",
+    "duree": 303,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
