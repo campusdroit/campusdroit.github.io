@@ -76,6 +76,13 @@ CD.videotheque = [
     "duree": 310,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 11,
+    "titre": "L’impôt sur les sociétés : taux et déficits",
+    "duree": 304,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
