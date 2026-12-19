@@ -69,6 +69,13 @@ CD.videotheque = [
     "duree": 344,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 10,
+    "titre": "Les sûretés-propriétés : rester propriétaire pour être payé",
+    "duree": 383,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
