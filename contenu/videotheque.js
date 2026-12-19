@@ -41,6 +41,13 @@ CD.videotheque = [
     "duree": 456,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 6,
+    "titre": "Le gage : se faire payer",
+    "duree": 420,
+    "affiche": true,
+    "questions": 5
    }
   ]
  }
