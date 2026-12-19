@@ -1,6 +1,22 @@
 /* Vidéothèque : catalogue produit par outils/video/publier.py (ne pas modifier à la main). */
 CD.videotheque = [
  {
+  "id": "compta",
+  "titre": "Comptabilité et contrôle fiscal",
+  "matiere": "compta",
+  "description": "Le rôle de la comptabilité et le contrôle fiscal expliqués par l’image : étapes, délais, garanties et synthèses.",
+  "prevus": 8,
+  "chapitres": [
+   {
+    "n": 1,
+    "titre": "À quoi sert la comptabilité ?",
+    "duree": 297,
+    "affiche": true,
+    "questions": 5
+   }
+  ]
+ },
+ {
   "id": "fiscal",
   "titre": "Droit fiscal",
   "matiere": "fiscal",
