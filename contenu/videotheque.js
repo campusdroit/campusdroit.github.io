@@ -5,7 +5,7 @@ CD.videotheque = [
   "titre": "Droit des sûretés",
   "matiere": "suretes",
   "description": "Les mécanismes du droit des sûretés expliqués par l’image : schémas animés, cas pratiques et synthèses.",
-  "prevus": 2,
+  "prevus": 10,
   "chapitres": [
    {
     "n": 1,
@@ -18,6 +18,13 @@ CD.videotheque = [
     "n": 2,
     "titre": "La garantie autonome : payer d’abord, discuter ensuite",
     "duree": 580,
+    "affiche": true,
+    "questions": 5
+   },
+   {
+    "n": 3,
+    "titre": "La lettre d’intention et le porte-fort : promettre, puis indemniser",
+    "duree": 588,
     "affiche": true,
     "questions": 5
    }
