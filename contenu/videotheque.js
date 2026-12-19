@@ -69,6 +69,13 @@ CD.videotheque = [
     "duree": 323,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 10,
+    "titre": "L’impôt sur le revenu : le mythe des tranches",
+    "duree": 310,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
