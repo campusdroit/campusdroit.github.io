@@ -48,6 +48,13 @@ CD.videotheque = [
     "duree": 301,
     "affiche": true,
     "questions": 5
+   },
+   {
+    "n": 7,
+    "titre": "Redressement fiscal : délais, motifs et majorations",
+    "duree": 306,
+    "affiche": true,
+    "questions": 5
    }
   ]
  },
