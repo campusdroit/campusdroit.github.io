@@ -101,7 +101,7 @@ CD.developper('compta-rectification', [
 **L’intervention d’un tiers.** Une autre personne peut bloquer physiquement le contrôle. Le texte permet de tenir compte de cette impossibilité. La sanction doit toutefois être motivée selon les règles applicables à la personne concernée.
 **Sanction lourde.** La majoration de 100 % double pratiquement les droits concernés. Elle ne sanctionne pas le désaccord avec l’agent, mais l’impossibilité de contrôler.`,
 `**Un revenu calculé à partir des signes extérieurs.** Le texte donne un barème à certains éléments : résidences, véhicules, personnel de maison, bateaux. Il ne s’agit pas de juger librement le goût du contribuable.
-**Le seuil et le tiers.** La somme obtenue doit atteindre la limite légale et dépasser d’au moins un tiers le revenu net global pris en compte. La version de l’article actuellement intégrée au site mentionne 54 299 €. Le cours donne 53 817 € pour 2025. Utilise la limite de l’année demandée.
+**Le seuil et le tiers.** La somme obtenue doit atteindre la limite légale et dépasser d’au moins un tiers le revenu net global pris en compte. Elle est de 54 299 € pour les revenus de 2025. Le cours donne l’ancien montant : 53 817 €. Utilise la limite de l’année demandée.
 **Une défense possible.** Une personne retraitée gagne peu, mais utilise une épargne déjà taxée pour payer sa maison et sa voiture. Elle démontre l’origine du capital et les retraits.`
 ]);
 CD.developper('compta-proposition', [
