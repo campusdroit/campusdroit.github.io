@@ -2,6 +2,8 @@
    Il garde seulement une copie des fichiers publics du site, pour ouvrir l'application sans connexion.
    Règle : le réseau d'abord. En ligne, l'étudiant reçoit toujours la dernière version publiée ; la copie ne sert que hors connexion. */
 const CACHE = 'campusdroit-fichiers', NOTIFS = 'campusdroit-notifs';
+/* D’autres applications peuvent être publiées sous la même adresse : elles ne sont jamais copiées, vidées ni ouvertes d’ici. */
+const AILLEURS = /^\/tatakae(\/|$)/;
 
 /* Notifications : le serveur envoie un simple « réveil », sans texte. Le texte vient de la copie locale préparée par js/notifs.js.
    Veille juridique : si l’appareil l’a demandée, on interroge le serveur (/veille) sur la dernière veille annoncée (titre public). */
@@ -24,7 +26,7 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const h = /^#\/[\w/-]*$/.test(e.notification.data?.url || '') ? e.notification.data.url : '#/';
   e.waitUntil((async () => {
-    const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
+    const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true })).find(x => !AILLEURS.test(new URL(x.url).pathname));
     if (w) { await w.focus().catch(() => {}); w.postMessage({ ouvrir: h }); return; }
     await self.clients.openWindow(new URL(h, self.registration.scope).href);
   })());
@@ -39,7 +41,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
   self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== CACHE && k !== NOTIFS) await caches.delete(k);
+  for (const k of await caches.keys()) if (k !== CACHE && k !== NOTIFS && !k.startsWith('elan-')) await caches.delete(k);
   await self.clients.claim();
 })()));
 
@@ -54,6 +56,7 @@ self.addEventListener('fetch', e => {
   if (q.method !== 'GET') return; // envois (avis, IA) : jamais interceptés
   const local = u.origin === location.origin;
   if (!local) return; // GitHub, formulaires, modèles de transcription : non concernés
+  if (AILLEURS.test(u.pathname)) return;
   if (local && u.pathname.endsWith('/sw.js')) return;
   if (u.pathname.includes('/videos/')) return; // vidéos : lues en continu depuis le site, jamais copiées sur l’appareil
   e.respondWith((async () => {
