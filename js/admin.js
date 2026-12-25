@@ -30,8 +30,9 @@ const Admin = (() => {
   async function changerMdp(ancien, neuf) { if (!Donnees.compte()?.admin || !Donnees.verifier(Donnees.session(), ancien)) return; const c = await sortirCle(ancien); await ranger(c, neuf); cle = c; }
 
   /* ---------- GitHub ---------- */
-  async function api(chemin, o = {}, c = cle) {
-    const r = await fetch(`https://api.github.com/repos/${depot()}${chemin}`, { ...o, cache: 'no-store', headers: { Accept: o.accept || 'application/vnd.github+json', Authorization: 'Bearer ' + c, 'X-GitHub-Api-Version': '2022-11-28', ...(o.body && { 'Content-Type': 'application/json' }) } }).catch(() => { throw Error('GitHub ne répond pas. Vérifie ta connexion, puis réessaie.'); });
+  const api = (chemin, o = {}, c = cle) => git(`/repos/${depot()}${chemin}`, o, c);
+  async function git(chemin, o = {}, c = cle) {
+    const r = await fetch(`https://api.github.com${chemin}`, { ...o, cache: 'no-store', headers: { Accept: o.accept || 'application/vnd.github+json', Authorization: 'Bearer ' + c, 'X-GitHub-Api-Version': '2022-11-28', ...(o.body && { 'Content-Type': 'application/json' }) } }).catch(() => { throw Error('GitHub ne répond pas. Vérifie ta connexion, puis réessaie.'); });
     if (r.status === 401) throw Error('GitHub refuse cette clé : elle est fausse ou expirée. Crée une nouvelle clé.');
     if (r.status === 403 || r.status === 429) throw Error('GitHub bloque la demande. Vérifie que la clé permet d’écrire dans le site, ou réessaie dans quelques minutes.');
     return r;
@@ -176,8 +177,8 @@ const Admin = (() => {
     const s = plat(F0.q), l = Modifs.liste(F0.t).filter(x => (!F0.m || x.o.matiere === F0.m) && (!s || plat(titreDe(x.o)).includes(s)) && (!F0.e || x.etat));
     return (l.slice(0, 60).map(x => `<div class="lc"><a href="#/admin/modifier?c=${encodeURIComponent(x.cle)}"><strong>${titreDe(x.o)}</strong><span>${[x.o.type && NOMS[x.o.type], matiere(x.o.matiere).titre, x.etat && x.etat + (x.attente ? ', à publier' : '')].filter(Boolean).join(' · ')}</span></a><a class="btn gris" href="#/admin/modifier?c=${encodeURIComponent(x.cle)}">Modifier</a></div>`).join('') || '<p>Aucun contenu trouvé.</p>') + (l.length > 60 ? `<p class="nb">${l.length - 60} autres. Précise ta recherche.</p>` : '');
   }
-  function porte() {
-    const c = Donnees.compte(), tete = titre('Administration', 'Réservé à la personne qui gère CampusDroit.');
+  function porte(t = 'Administration', s = 'Réservé à la personne qui gère CampusDroit.') {
+    const c = Donnees.compte(), tete = titre(t, s);
     if (c.demo) return tete + '<section class="carte"><p>Crée ton compte, puis reviens ici.</p></section>';
     if (!depot()) return tete + '<section class="carte"><p>L’administration s’ouvre sur le site en ligne, pas sur cette copie.</p></section>';
     if (c.admin) return tete + '<section class="carte" style="max-width:520px"><form class="form" data-f="ad-ouvrir"><h2>Déverrouiller</h2><label class="champ">Ton mot de passe CampusDroit<input name="mdp" type="password" autocomplete="current-password" required></label><div class="actions"><button class="btn">Ouvrir</button><button type="button" class="btn gris" data-a="ad-oublier">Retirer la clé de cet appareil</button></div></form></section>';
@@ -188,6 +189,7 @@ const Admin = (() => {
     return titre('Administration', 'Modifie les contenus, vérifie-les, puis publie-les.') + `<div class="deux"><section class="carte form" style="align-content:start"><h2>Publication</h2><div id="ad-etat" class="form">${etatHtml()}</div></section>
       <section class="carte"><form class="form" data-f="ad-annonce"><h2>Annonce aux étudiants</h2><label class="champ">Message en haut du site<textarea name="texte" rows="3" maxlength="300" placeholder="Par exemple : nouvelle fiche sur l’hypothèque.">${esc(a?.texte || '')}</textarea><small>Laisse vide pour ne rien afficher.</small></label><div><button class="btn gris">Enregistrer l’annonce</button></div></form></section></div>
       <section class="carte form" style="margin-top:var(--ecart)"><h2>Parcours et épreuves</h2><p>${Parcours.liste().map(p => esc(p.nom) + (p.ferme ? ' (fermé)' : '')).join(', ') || 'Aucun parcours'}</p><div class="actions"><a class="btn clair" href="#/admin/parcours">Gérer les parcours</a></div></section>
+      <section class="carte form" style="margin-top:var(--ecart)"><h2>Mon espace personnel</h2><p>Recherche d’alternance : tâches, candidatures et ressources. Visible par toi seule.</p><div class="actions"><a class="btn clair" href="#/alternance">Ouvrir Alternance</a></div></section>
       <section class="carte form" style="margin-top:var(--ecart)"><h2>Contenus</h2><div class="ad-f"><label class="champ">Type<select data-ad="t">${[['fiche', 'Fiches'], ['exercice', 'Exercices'], ['mot', 'Lexique'], ['arret', 'Jurisprudence']].map(([v, t]) => `<option value="${v}" ${F0.t === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="champ">Matière<select data-ad="m">${optsMatieres(F0.m, 'Toutes')}</select></label><label class="champ">Titre<input type="search" data-ad="q" value="${esc(F0.q)}" placeholder="Rechercher"></label></div><label class="ad-c"><input type="checkbox" data-ad="e" ${F0.e ? 'checked' : ''}> Seulement les contenus modifiés, ajoutés ou masqués</label>
       <div class="actions">${['fiche', 'qcm', 'cas', 'commentaire', 'question', 'notule', 'oral', 'mot', 'arret'].filter(g => F0.t === 'exercice' ? TYPES[g] : g === F0.t).map(g => `<a class="btn clair" href="#/admin/nouveau?g=${g}">Ajouter : ${NOMS[g]}</a>`).join('')}</div><div id="ad-liste" class="form">${listeHtml()}</div></section>`;
   }
@@ -274,5 +276,5 @@ const Admin = (() => {
   document.addEventListener('mousedown', e => { if (e.target.closest('[data-a=ed-cmd]')) e.preventDefault(); }); // garde la sélection
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#/"],[data-a=sortir]'); if (dirty && a && a.target !== '_blank') { if (confirm('Quitter sans enregistrer tes changements ?')) dirty = false; else { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
   window.addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
-  return { A, F, ouvrir, fermer, changerMdp, bandeau, nettoyer, essai: { relire, SCHEMAS, genre, champ } };
+  return { A, F, git, porte, ouvert: () => !!cle, proprietaire: () => depot().split('/')[0], ouvrir, fermer, changerMdp, bandeau, nettoyer, essai: { relire, SCHEMAS, genre, champ } };
 })();

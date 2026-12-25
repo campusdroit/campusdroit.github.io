@@ -147,6 +147,7 @@ const Donnees = (() => {
     d.derniere = cleA(d.derniere) ? d.derniere : '';
     d.favoris = [...new Set(d.favoris.filter(x => typeof x === 'string' && /^[\w-]{1,120}$/.test(x)))].slice(0, 1000);
     for (const k of ['fautes', 'examens', 'glossaire', 'perso', 'annot', 'lecture', 'favoris']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
+    if (!('alternance' in s) && data().alternance) d.alternance = data().alternance; // espace personnel de l’administratrice (js/alternance.js)
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }
