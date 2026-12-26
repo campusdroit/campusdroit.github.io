@@ -20,7 +20,7 @@ const Donnees = (() => {
      - pour changer la forme d’une donnée, augmenter VERSION et ajouter la conversion dans CONVERSIONS. */
   const VERSION = 2;
   const CONVERSIONS = { 2: d => { if (!d.sauvegarde) d.sauvegarde = 0; } };
-  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, sonnerie: true, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '', corbeille: [], docs: [], favoris: [], notions: {} });
+  const vide = () => ({ version: VERSION, sauvegarde: 0, temps: {}, tempsMat: {}, resultats: [], erreurs: {}, fiches: {}, reponses: {}, agenda: [], objectif: 10, minuteur: null, sonnerie: true, dernierComptage: 0, notifsVues: '', annonceVue: '', theme: '', cours: [], parcours: '', approfs: {}, voix: {}, redigees: [], notifs: {}, fautes: [], examens: [], glossaire: [], perso: {}, matieresPerso: [], mode: 'auto', annot: {}, lecture: {}, derniere: '', corbeille: [], docs: [], favoris: [], notions: {}, tuto: {} });
 
   /* SHA-256 en JavaScript : crypto.subtle n'existe pas quand le site est ouvert en http sur le réseau local. */
   const K = [], H0 = [];
@@ -148,6 +148,8 @@ const Donnees = (() => {
     d.favoris = [...new Set(d.favoris.filter(x => typeof x === 'string' && /^[\w-]{1,120}$/.test(x)))].slice(0, 1000);
     for (const k of ['fautes', 'examens', 'glossaire', 'perso', 'annot', 'lecture', 'favoris']) if (!(k in s)) d[k] = data()[k]; // une ancienne sauvegarde ne fait rien disparaître
     if (!('alternance' in s) && data().alternance) d.alternance = data().alternance; // espace personnel de l’administratrice (js/alternance.js)
+    /* Tutoriel de bienvenue (js/tutoriel.js) : terminé ou passé d’un côté ou de l’autre, il ne revient pas */
+    const ti = data().tuto || {}, ts = d.tuto; d.tuto = ['fini', 'passe'].includes(ti.etat) ? ti : ['encours', 'fini', 'passe'].includes(ts.etat) ? { etat: ts.etat, i: Math.min(20, Math.max(0, Math.round(+ts.i) || 0)), maj: +ts.maj || 0 } : {};
     d.objectif = Math.min(80, Math.max(1, Math.round(d.objectif) || 10)); d.minuteur = null;
     return d;
   }

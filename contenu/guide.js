@@ -14,7 +14,7 @@
    Dans les textes : **gras** et [[id-de-rubrique|texte du lien]]. */
 CD.guide = {
   version: '2.0',
-  maj: '13 décembre 2026',
+  maj: '26 décembre 2026',
   intro: 'Ce guide explique, pas à pas, comment utiliser chaque partie de CampusDroit : créer ton compte, réviser avec les fiches, importer tes cours, rédiger tes propres fiches, travailler dans l’espace de travail, t’entraîner et garder tes données en sécurité.',
   demo: 'Les captures d’écran viennent du vrai site, en mode démo : les statistiques, le planning et le nom « Alex Martin » qu’on y voit sont fictifs.',
   categories: [
@@ -64,7 +64,14 @@ CD.guide = {
           'Indique ton **prénom**, ton **nom** et ton **adresse e-mail**.',
           'Choisis un **mot de passe** d’au moins 8 caractères. Le bouton **Afficher** permet de vérifier ce que tu as tapé.',
           'Choisis ton **parcours** (DJCE, IP/IT, JAE, JAI ou Mag). Tu pourras le modifier plus tard.',
-          'Touche **Créer mon compte** : tu arrives sur ton tableau de bord.',
+          'Touche **Créer mon compte** : le tutoriel de bienvenue s’ouvre, puis tu arrives dans ton espace.',
+        ]],
+        ['h', 'Le tutoriel de bienvenue'],
+        ['p', 'À la création de ton compte, une visite guidée en huit étapes te montre l’essentiel directement dans l’application. Elle s’ouvre **une seule fois**. Avance avec **Suivant** et **Précédent**, ou touche **Passer le tutoriel**.'],
+        ['liste', [
+          'Tu la fermes avant la fin ? CampusDroit retient ton étape : touche **Reprendre** sur le tableau de bord.',
+          'Pour la revoir : **Paramètres**, rubrique **Guide et aide**, puis **Revoir le tutoriel de bienvenue**.',
+          'Son état fait partie de ta sauvegarde. Sur un nouvel appareil, touche **Importer ma sauvegarde** dès l’écran de bienvenue pour retrouver tes données sans refaire la visite.',
         ]],
         ['h', 'Te connecter'],
         ['etapes', [
@@ -683,7 +690,7 @@ CD.guide = {
           '**Objectif et récompenses** : ton **objectif de révision par semaine**, en heures, et **tes badges** : ceux que tu as obtenus et la progression vers les suivants.',
           '**Affichage et application** : la **couleur du site** (bleu, rose, vert, orange, jaune, violet ou beige), les **notifications** et l’installation de l’application (voir [[application|Installer l’application]]).',
           '**Mes données** : télécharger ou importer une sauvegarde (voir [[sauvegarde|Sauvegarder et restaurer tes données]]).',
-          '**Guide et aide** : ce guide et son PDF, l’envoi d’un message, et **Soutenir CampusDroit** (voir [[soutenir|Soutenir CampusDroit avec Wero]]).',
+          '**Guide et aide** : ce guide et son PDF, le **tutoriel de bienvenue** à revoir, l’envoi d’un message, et **Soutenir CampusDroit** (voir [[soutenir|Soutenir CampusDroit avec Wero]]).',
         ]],
         ['img', 'parametres', 'La page Paramètres et ses cinq rubriques.'],
         ['p', 'En bas de chaque page : **Confidentialité**, **Mentions légales**, **Conditions d’utilisation**, **Contact** et **Soutenir le projet**. Voir [[confidentialite|Confidentialité et données personnelles]].'],

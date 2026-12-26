@@ -26,7 +26,7 @@ CD.legal = {
           '**Ton compte** : prénom, nom, adresse e-mail et une empreinte de ton mot de passe (le mot de passe lui-même n’est pas conservé en clair). L’adresse e-mail sert seulement d’identifiant sur cet appareil : aucun e-mail ne t’est envoyé.',
           '**Ta progression** : temps de révision, résultats aux exercices, fiches lues ou maîtrisées, erreurs à revoir, réponses rédigées, objectif de la semaine, planning.',
           '**Tes contenus** : cours importés (le texte du cours, lu dans ton navigateur), fiches que tu as créées ou rédigées, y compris les images que tu y ajoutes, espace de travail.',
-          '**Tes réglages** : parcours choisi, thème d’affichage, annonces déjà lues.',
+          '**Tes réglages** : parcours choisi, thème d’affichage, annonces déjà lues, avancement du tutoriel de bienvenue.',
         ]],
         ['p', 'Le site enregistre aussi des éléments purement techniques, sans donnée personnelle : une copie des fichiers publics du site pour fonctionner hors connexion, et, si tu utilises la transcription de l’oral, une copie du modèle de reconnaissance vocale. Une indication temporaire (« sessionStorage ») peut servir à ouvrir la bonne question du guide ; elle disparaît à la fermeture de l’onglet.'],
         ['p', 'Quand tu importes un PDF, il est lu **dans ton navigateur** : le fichier n’est envoyé nulle part.'],
